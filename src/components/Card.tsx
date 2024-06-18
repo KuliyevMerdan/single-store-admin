@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Cell, Image, Button, Modal, Input } from '@telegram-apps/telegram-ui';
+import { Cell, Image, Button, Modal, Input, FileInput } from '@telegram-apps/telegram-ui';
 import { ModalClose } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalClose/ModalClose';
 import { ModalHeader } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalHeader/ModalHeader';
 import '@telegram-apps/telegram-ui/dist/styles.css';
@@ -9,8 +9,10 @@ import { updateProduct } from '../api'; // Adjust the import path as needed
 
 export const CardSection = ({ product, token }: { product: Product, token: string }) => {
   const [productData, setProductData] = useState(product);
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null); // Added image preview URL
 
-  const handleInputChange = (key: keyof Product, value: string | number) => {
+
+  const handleInputChange = (key: keyof Product, value: string | number | File) => {
     setProductData(prevData => ({
       ...prevData,
       [key]: value
@@ -34,9 +36,20 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
     }
   };
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      handleInputChange('image', e.target.files[0]);
+      setImagePreviewUrl(URL.createObjectURL(file)); // Set image preview URL
+    }
+  };
+
+
+  const imageUrl = `http://localhost:8888/static/${productData.imageUrl}`;
+
   return (
     <Cell
-      before={<Image size={96} src={productData.imageUrl} />}
+      before={<Image size={96} src={imageUrl} />}
       description={productData.description}
       style={{ padding: 25 }}
       after={
@@ -44,12 +57,28 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
           trigger={<Button size="s" >Edit</Button>} 
           header={<ModalHeader after={<ModalClose><Icon28Close style={{color: 'var(--tgui--plain_foreground)'}} /></ModalClose>}>Only iOS header</ModalHeader>}
         >
+                  <FileInput
+          label="Add photo"
+          onChange={handleFileChange}
+        />
+        {imagePreviewUrl && (
+          <Image
+            src={imagePreviewUrl}
+            size={96}
+            fallbackIcon={<Icon28Close />}
+          />
+        )}
           <Input header="Product Name" value={productData.name} placeholder="Product name" onChange={e => handleInputChange('name', e.target.value)} />
           <Input header="Stock" value={productData.stock} placeholder="Stock number" onChange={e => handleInputChange('stock', Number(e.target.value))} />
           <Input header="Price" value={productData.price} placeholder="Dollars" onChange={e => handleInputChange('price', Number(e.target.value))} />
           <Input header="Discount" value={productData.discount} placeholder="Discount" onChange={e => handleInputChange('discount', Number(e.target.value))} />
           <Input header="Description" value={productData.description} placeholder="Product description" max={200} onChange={e => handleInputChange('description', e.target.value)} />
-          <ModalClose><Button size="s" onClick={handleSave}>Save</Button></ModalClose>
+          <ModalClose>
+            <div style={{ display: 'flex', justifyContent: 'center', padding: 20 }}>
+              <Button size="s" onClick={handleSave}>Save</Button>
+            </div>
+            
+          </ModalClose>
         </Modal>
       }
     >

@@ -50,6 +50,46 @@ export const updateProduct = async (productId: any, formData: any, token: any) =
     return data
 }
 
+export const createProduct = async (formData: any, token: any) => {
+    const response = await fetch(`${HOST}/product/create`, {
+        method: 'POST',
+        headers: {
+            'Authorization': `Bearer ${token}`
+        },
+        body: formData
+    })
+    if(!response.ok){
+        throw new Error(`Error updating cart: ${response.statusText}`)
+    }
+    const data = await response.json()
+    console.log(response)
+    return data
+}
 
+export const fetchCategeries = async (tenant: string = '1') => {
+    const response = await fetch(`${HOST}/category/getall/${tenant}`)
+    if(!response.ok){
+        throw new Error(`Error while getting category: ${response.statusText}`)
+    }
+    const data = await response.json()
+    console.log(response)
+    return data
+}
 
+export const createCategory = async (formData: {shopId: number, name: string}, token: any) => {
+    const response = await fetch(`${HOST}/category/create`, {
+        method: 'POST',
+        headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+    })
+    if(!response.ok){
+        throw new Error(`Error updating cart: ${response.statusText}`)
+    }
+    const data = await response.json()
+    console.log(response)
+    return data
+}
 

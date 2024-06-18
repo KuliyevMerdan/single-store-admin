@@ -1,6 +1,7 @@
 export type Product = {
     "id": number,
     "name": string,
+    "image": File,
     "imageUrl": string,
     "price": number,
     "discount": number,
