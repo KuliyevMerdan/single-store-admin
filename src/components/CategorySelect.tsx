@@ -22,9 +22,7 @@ export const CategorySelect = ({ onSelect }: { onSelect: (category: string) => v
       };
 
     return(
-        <List style={{
-            background: 'var(--tgui--secondary_bg_color)'
-          }}>
+        <List>
               <Select header="Select Category" onSelect={handleChange} >
               {categories.map((category) => (
                 <option key={category.id}>

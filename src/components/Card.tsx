@@ -5,7 +5,7 @@ import { ModalHeader } from '@telegram-apps/telegram-ui/dist/components/Overlays
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import { Icon28Close } from '@telegram-apps/telegram-ui/dist/icons/28/close';
 import { Product } from '../types/Product';
-import { updateProduct } from '../api'; // Adjust the import path as needed
+import { updateProduct , imageUrl} from '../api'; // Adjust the import path as needed
 
 export const CardSection = ({ product, token }: { product: Product, token: string }) => {
   const [productData, setProductData] = useState(product);
@@ -45,11 +45,10 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
   };
 
 
-  const imageUrl = `http://localhost:8888/static/${productData.imageUrl}`;
 
   return (
     <Cell
-      before={<Image size={96} src={imageUrl} />}
+      before={<Image size={96} src={imageUrl + productData.imageUrl} />}
       description={productData.description}
       style={{ padding: 25 }}
       after={

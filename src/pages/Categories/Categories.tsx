@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Button, Cell, Divider, Input, List, Modal } from '@telegram-apps/telegram-ui';
-import { fetchCategeries , createCategory} from '../../api';
+import { fetchCategeries, createCategory } from '../../api';
 import { ModalHeader } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalHeader/ModalHeader';
 import { ModalClose } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalClose/ModalClose';
 import { Icon28Close } from '@telegram-apps/telegram-ui/dist/icons/28/close';
+import '@telegram-apps/telegram-ui/dist/styles.css';
 
-export const Categories = (token: any ) => {
+
+export const Categories = (token: any) => {
   const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
-  const [inputValues, setInputValues] = useState<{ name: string }>({
-    name: '',
-  })
+  const [inputValues, setInputValues] = useState<{ name: string }>({ name: '' });
 
   useEffect(() => {
     const loadCategories = async () => {
@@ -24,55 +24,45 @@ export const Categories = (token: any ) => {
     loadCategories();
   }, []);
 
-  const handleInputChange = (field: string, value: any) => {
-    setInputValues(prevValues => ({
-      ...prevValues,
-      [field]: value,
-    }));
+  const handleInputChange = (e: any) => {
+    setInputValues({ name: e.target.value });
   };
 
   const handleSubmit = async () => {
     const categoryData = {
       shopId: 1,
-      name: inputValues.name
+      name: inputValues.name,
     };
-    createCategory(categoryData, token)
-
-  }
+    await createCategory(categoryData, token);
+  };
 
   return (
-    <List
-      style={{
-        background: 'var(--tgui--secondary_bg_color)',
-        padding: 16
-      }}
-    >
-      <div
-        style={{
-          background: 'var(--tgui--bg_color)'
-        }}
-      >
+    <List style={{  padding: 16 }}>
         {categories.map(category => (
-          <Cell key={category.id}>
-            {category.name}
-          </Cell>
+          <Cell key={category.id}>{category.name}</Cell>
         ))}
         <Divider />
         <Cell>
           <Modal
-          trigger={<Button size='s'  >Add Category</Button>}
-          header={<ModalHeader after={<ModalClose><Icon28Close style={{color: 'var(--tgui--plain_foreground)'}} /></ModalClose>}> Add Category</ModalHeader>}
+            trigger={<Button size='s'>Add Category</Button>}
+            header={
+              <ModalHeader after={<ModalClose><Icon28Close style={{ color: 'var(--tgui--plain_foreground)' }} /></ModalClose>}>
+                Add Category
+              </ModalHeader>
+            }
           >
-            <Input header="Category" placeholder="Category Name" onChange={e => handleInputChange('name', e.target.value)}/>
-            <ModalClose>
-            <div style={{display: 'flex', justifyContent: 'center', padding: 20}}>
-              <Button size="s" onClick={handleSubmit}>Submit</Button>
-            </div>       
-          </ModalClose>
+            <div style={{ padding: 20 }}>
+              <Input
+                header="Category"
+                placeholder="Category Name"
+                onChange={handleInputChange}
+              />
+              <div style={{ display: 'flex', justifyContent: 'center', marginTop: 20 }}>
+                <Button size="s" onClick={handleSubmit}>Submit</Button>
+              </div>
+            </div>
           </Modal>
         </Cell>
-      </div>
     </List>
   );
 };
-

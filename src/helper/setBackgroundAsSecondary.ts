@@ -2,8 +2,8 @@ import {  getTelegramData } from '@telegram-apps/telegram-ui/dist/helpers/telegr
 
 export const setBackgroundAsSecondary = () => {
   const telegramData = getTelegramData();
-  if (!telegramData) {
-    return;
+  if (!telegramData || !telegramData.themeParams.secondary_bg_color) {
+    return 'var(--tg-theme-secondary-bg-color)'; 
   }
 
   telegramData.setBackgroundColor(telegramData.themeParams.secondary_bg_color);

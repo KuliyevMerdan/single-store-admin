@@ -13,7 +13,9 @@
     "@tabler/icons-react": "^3.5.0",
     "@telegram-apps/telegram-ui": "^2.1.4",
     "@tma.js/react-router-integration": "^4.0.2",
+    "@vitejs/plugin-basic-ssl": "^1.1.0",
     "@xelene/tgui": "^2.1.1",
+    "axios": "^1.7.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.23.1"

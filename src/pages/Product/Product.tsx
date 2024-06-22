@@ -10,6 +10,7 @@ import { ModalClose } from '@telegram-apps/telegram-ui/dist/components/Overlays/
 import { Icon28Close } from '@telegram-apps/telegram-ui/dist/icons/28/close';
 
 
+
 interface ProductsState {
   products: Product[];
   totalQuantity: number;
@@ -76,10 +77,7 @@ const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null); // 
     createProduct(formData, token)
 
   };
-
   
-  
-
   return (
     <List>
       <Section header="Manage Products">
@@ -88,7 +86,9 @@ const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null); // 
           />
         ))}
       </Section>
-      <Modal
+
+      <Section style={{ position: 'fixed', bottom: 20, left: '50%', transform: 'translateX(-50%)' }}>
+      <Modal 
       trigger={<Button size="l" stretched>Add a product</Button>}
       header={<ModalHeader after={<ModalClose><Icon28Close style={{color: 'var(--tgui--plain_foreground)'}} /></ModalClose>}>Only iOS header</ModalHeader>}
       >
@@ -117,6 +117,8 @@ const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null); // 
             </div>       
           </ModalClose>
       </Modal>
+      </Section>
     </List>
+    
   );
 };

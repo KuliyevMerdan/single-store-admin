@@ -1,11 +1,12 @@
 
-let HOST =  `http://localhost:8888`
+//let HOST =  `http://192.168.77.255:8888`
+let HOST = `http://localhost:8888`
 
 
 export async function fetchProductsPage(tenant: string = '1', pageNum: number = 1, filterParams: undefined | string = '', sortParams: string | undefined = ''){
 
     // let pageUrl = `https://dummyjson.com/products?limit=5&skip=${5*(pageNum-1)}`
-    let pageUrl = HOST + `/product/getlistbytenant/${tenant}?offset=${10*(pageNum-1)}&limit=10&sortBy=${sortParams.includes('price') ? 'price' : 'id'}&sortOrder=${sortParams.includes('desc') ? 'desc' : 'asc'}`
+    let pageUrl = HOST + `/product/getlistbyshop/${tenant}?offset=${10*(pageNum-1)}&limit=10&sortBy=${sortParams.includes('price') ? 'price' : 'id'}&sortOrder=${sortParams.includes('desc') ? 'desc' : 'asc'}`
     
     // let categoryUrl = url + `/category/${filterParams}?limit=10&skip=${10*(pageNum-1)}`
     let categoryUrl = HOST + `/product/getlist/${filterParams}?limit=10&offset=${10*(pageNum-1)}&sortBy=${sortParams.includes('price') ? 'price' : 'id'}&sortOrder=${sortParams.includes('desc') ? 'desc' : 'asc'}`
@@ -93,3 +94,32 @@ export const createCategory = async (formData: {shopId: number, name: string}, t
     return data
 }
 
+export const updateShop = async (shopId: any, formData: any, token: any) => {
+    const response = await fetch(`${HOST}/shop/update/${shopId}`, {
+        method: 'PATCH',
+        headers: {
+            'Authorization': `Bearer ${token}`
+        },
+        body: formData
+    })
+    if(!response.ok){
+        throw new Error(`Error updating cart: ${response.statusText}`)
+    }
+    const data = await response.json()
+    console.log(response)
+    return data
+}
+
+export const fetchShopInfo = async (shopId: any) => {
+    const response = await fetch(`${HOST}/shop/get/${shopId}`)
+    if(!response.ok){
+        throw new Error(`Error updating cart: ${response.statusText}`)
+    }
+    const data = await response.json()
+    console.log(response)
+    return data
+}
+
+export const imageUrl = `${HOST}/static/`;
+
+//export const fetchOrder = async ()

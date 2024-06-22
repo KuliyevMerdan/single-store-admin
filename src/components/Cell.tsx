@@ -47,12 +47,7 @@ type CellProps = {
               const navigate = useNavigate();
               
               return (
-                <List
-                style={{
-                  background: 'var(--tgui--secondary_bg_color)',
-                  padding: 10
-                  }}
-                  >
+                <List>
           {cells.map((cell) => (
         <Cell
           key={cell.id}
