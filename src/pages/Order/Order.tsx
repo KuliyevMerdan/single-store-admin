@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { SegmentedControl, Cell, Badge, Avatar, Button } from '@telegram-apps/telegram-ui';
+import { SegmentedControl, Cell, Badge, Button } from '@telegram-apps/telegram-ui';
 import { SegmentedControlItem } from '@telegram-apps/telegram-ui/dist/components/Navigation/SegmentedControl/components/SegmentedControlItem/SegmentedControlItem';
 import axios from 'axios';
+import { fetchOrderList , fetchOrderItemsList} from '../../api';
 
 interface Order {
   id: number;
@@ -19,14 +20,14 @@ interface OrderItem {
 }
 
 const OrderManagement = () => {
-  const [segment, setSegment] = useState('recent');
+  const [selectedSegment, setSegment] = useState('recent');
   const [orders, setOrders] = useState<Order[]>([]);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
   const [loading, setLoading] = useState(true);
 
   const SHOP_ID = 1;
-  const AUTH_TOKEN = 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MTkwNjU2NTUsImlhdCI6MTcxODk3OTI1NSwidXNlcl9pZCI6MTR9.284q2XP2Gh1mSowNF4ZilNfd-Rj7xJQout2Utvv3Xjs';
+  const AUTH_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MTkzMTgxMzUsImlhdCI6MTcxOTIzMTczNSwidXNlcl9pZCI6MTl9.DvVcJcnIukFum5LxlzoQtkmVWYX6vg7xC6yMt-2BtTc';
 
   useEffect(() => {
     fetchOrders();
@@ -35,10 +36,8 @@ const OrderManagement = () => {
   const fetchOrders = async () => {
     setLoading(true);
     try {
-      const response = await axios.get(`http://127.0.0.1:8888/order/getList/${SHOP_ID}`, {
-        headers: { Authorization: AUTH_TOKEN },
-      });
-      setOrders(response.data.order);
+      const data = await fetchOrderList(AUTH_TOKEN, SHOP_ID)
+      setOrders(data.orders); // Updated to use "orders"
     } catch (error) {
       console.error('Error fetching orders:', error);
     }
@@ -48,10 +47,8 @@ const OrderManagement = () => {
   const fetchOrderItems = async (orderId: number) => {
     setLoading(true);
     try {
-      const response = await axios.get(`http://127.0.0.1:8888/order/getList/item/${orderId}`, {
-        headers: { Authorization: AUTH_TOKEN },
-      });
-      setOrderItems(response.data.orderItems);
+      const data = await fetchOrderItemsList(AUTH_TOKEN, orderId);
+      setOrderItems(data.orderItems);
     } catch (error) {
       console.error('Error fetching order items:', error);
     }
@@ -118,40 +115,37 @@ const OrderManagement = () => {
       <SegmentedControl>
         <SegmentedControlItem
           onClick={() => handleSegmentChange('recent')}
-          selected={segment === 'recent'}
+          selected={selectedSegment === 'recent'}
         >
           Recent
         </SegmentedControlItem>
         <SegmentedControlItem
           onClick={() => handleSegmentChange('inProcess')}
-          selected={segment === 'inProcess'}
+          selected={selectedSegment === 'inProcess'}
         >
           In Process
         </SegmentedControlItem>
         <SegmentedControlItem
           onClick={() => handleSegmentChange('completed')}
-          selected={segment === 'completed'}
+          selected={selectedSegment === 'completed'}
         >
           Completed
         </SegmentedControlItem>
       </SegmentedControl>
 
       <div>
-        {orders
-          .filter(order => {
-            if (segment === 'recent') return order.status === '1';
-            if (segment === 'inProcess') return order.status === '2';
-            if (segment === 'completed') return order.status === '3';
+        {orders.filter(order => {
+            if (selectedSegment === 'recent') return order.status === 'pending';
+            if (selectedSegment === 'inProcess') return order.status === 'inProcess';
+            if (selectedSegment === 'completed') return order.status === 'completed';
             return false;
           })
           .map(order => (
             <Cell
               key={order.id}
-              after={<Badge type="number">1</Badge>}
-              before={<Avatar size={48} />}
-              description={`Total: $${order.total}`}
+              after={`Total: $${order.total}`}
               subhead={`Customer ID: ${order.customerId}`}
-              subtitle={`Created at: ${new Date(order.createdAt).toLocaleString()}`}
+              subtitle={`${new Date(order.createdAt).toLocaleString()}`}
               titleBadge={<Badge type="dot" />}
               onClick={() => handleOrderClick(order)}
             >

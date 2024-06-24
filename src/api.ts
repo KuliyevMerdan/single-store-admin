@@ -1,4 +1,3 @@
-
 //let HOST =  `http://192.168.77.255:8888`
 let HOST = `http://localhost:8888`
 
@@ -122,4 +121,28 @@ export const fetchShopInfo = async (shopId: any) => {
 
 export const imageUrl = `${HOST}/static/`;
 
-//export const fetchOrder = async ()
+export const fetchOrderList = async (token: any, shopId: any)=> {
+     const response = await fetch(`${HOST}/order/getlist/${shopId}`, {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${token}`  
+    },
+      });
+      if (!response.ok) {
+        throw new Error(`Error fetching products: ${response.statusText}`);
+      }
+      const data = await response.json();
+       return data
+}
+
+export const fetchOrderItemsList = async (token: any, orderId: any)=> {
+    const response = await fetch(`${HOST}/order/getList/item/${orderId}`, {
+       method: 'GET',
+       headers: { Authorization: `Bearer ${token}`  
+   },
+     });
+     if (!response.ok) {
+       throw new Error(`Error fetching order getlist item: ${response.statusText}`);
+     }
+     const data = await response.json();
+      return data
+}

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Button, Cell, Divider, Input, List, Modal } from '@telegram-apps/telegram-ui';
+import { Button, Cell, Divider, IconButton, Input, List, Modal } from '@telegram-apps/telegram-ui';
 import { fetchCategeries, createCategory } from '../../api';
 import { ModalHeader } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalHeader/ModalHeader';
 import { ModalClose } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalClose/ModalClose';
 import { Icon28Close } from '@telegram-apps/telegram-ui/dist/icons/28/close';
 import '@telegram-apps/telegram-ui/dist/styles.css';
+import { IconEdit, IconTrash } from '@tabler/icons-react';
 
 
 export const Categories = (token: any) => {
@@ -39,7 +40,21 @@ export const Categories = (token: any) => {
   return (
     <List style={{  padding: 16 }}>
         {categories.map(category => (
-          <Cell key={category.id}>{category.name}</Cell>
+          <Cell key={category.id} 
+          after={
+            <div>
+                 <IconButton mode='bezeled' size="s" style={{ marginRight: 10 }}>
+                    <IconEdit/>
+                  </IconButton>
+                  <IconButton mode='bezeled' size="s" >
+                    <IconTrash/>
+                </IconButton>
+            </div>
+          
+        }
+          >
+            {category.name}
+          </Cell>
         ))}
         <Divider />
         <Cell>
