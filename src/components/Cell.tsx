@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { Cell, IconContainer, List } from '@telegram-apps/telegram-ui';
 import { useNavigate } from 'react-router-dom';
 import {  IconBrandSuperhuman, IconCategoryPlus,  IconPackageExport, IconShoppingBag } from '@tabler/icons-react';
+import '@telegram-apps/telegram-ui/dist/styles.css';
 
 
 type CellProps = {
@@ -25,31 +26,31 @@ type CellProps = {
         icon: <IconCategoryPlus/>,
         text: 'Categories',
         subtitle: 'Manage product categories',
-        link: '/categories'
-        },
-        {
-          id: 3,
-          icon: <IconBrandSuperhuman />,
-          text: 'Products',
-          subtitle: 'Manage your products',
-          link: '/products'
-          },
-          {
-            id: 4,
-            icon: <IconPackageExport/>,
-            text: 'Orders',
-            subtitle: 'Manage customer orders',
-            link: '/orders'
-            }
-            ];
+       link: '/categories'
+      },
+      {
+         id: 3,
+        icon: <IconBrandSuperhuman />,
+        text: 'Products',
+        subtitle: 'Manage your products',
+        link: '/products'
+      },
+      {
+        id: 4,
+        icon: <IconPackageExport/>,
+        text: 'Orders',
+        subtitle: 'Manage customer orders',
+        link: '/orders'
+      }
+  ];
             
-            export const CellSection = () => {
-              const navigate = useNavigate();
-              
-              return (
-                <List>
+  export const CellSection = () => {
+      const navigate = useNavigate();        
+    return (
+      <List>
           {cells.map((cell) => (
         <Cell
+          className='cell'
           key={cell.id}
           before={<IconContainer>{cell.icon}</IconContainer>}
           subtitle={cell.subtitle}
@@ -58,6 +59,6 @@ type CellProps = {
           {cell.text}
         </Cell>
       ))}
-  </List>
+    </List>
   )
 };

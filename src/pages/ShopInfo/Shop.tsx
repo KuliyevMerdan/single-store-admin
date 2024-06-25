@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react';
-import { Banner, Avatar, InlineButtons, List, Textarea, Button } from '@telegram-apps/telegram-ui';
+import { useNavigate } from 'react-router-dom';
+import { Banner, Avatar, InlineButtons, List, Textarea, Button, Input, Tappable } from '@telegram-apps/telegram-ui';
 import { InlineButtonsItem } from '@telegram-apps/telegram-ui/dist/components/Blocks/InlineButtons/components/InlineButtonsItem/InlineButtonsItem';
-import '@telegram-apps/telegram-ui/dist/styles.css';
+import { BackButton } from '@twa-dev/sdk/react';
 import { IconCheck, IconEditCircle, IconUserCircle } from '@tabler/icons-react';
 import { updateShop, fetchShopInfo, imageUrl } from '../../api';
+import '@telegram-apps/telegram-ui/dist/styles.css';
+
 
 
 export const ShopInfo = (shopId: any, token : any) => {
     const [description, setDescription] = useState('');
     const [avatarSrc, setAvatarSrc] = useState<string | any | null>(null);
     const [shopName, setShopName] = useState('');
+    const [showInput, setShowInput] = useState(false);
 
     shopId = "1";
     token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MTg3OTk4MTgsImlhdCI6MTcxODcxMzQxOCwidXNlcl9pZCI6OH0.5t3XxuReNiF10wYty7GGArHLK6baUs0VLzSLjgZFRBg";
@@ -57,8 +61,22 @@ export const ShopInfo = (shopId: any, token : any) => {
         setDescription(event.target.value);
     };
 
+    const handleNameChange = async (event: any) => {
+        const formData = new FormData();
+        formData.append('shopName', event.target.value);
+        updateShop(shopId, formData, token)
+        setShopName(event.target.value);
+    };
+
+    const handleButtonClick = () => {
+        setShowInput(!showInput);
+    };
+
+    const navigate = useNavigate();
+
     return (
         <>
+        <BackButton onClick={() => navigate('/')} />
             <List >
                 <Banner
                     background={<img alt="Nasa streams" src="https://www.nasa.gov/wp-content/uploads/2023/10/streams.jpg?resize=1536,864" style={{ width: '100%' }} />}
@@ -78,18 +96,27 @@ export const ShopInfo = (shopId: any, token : any) => {
                 </Banner>
 
                 <InlineButtons mode="bezeled" style={{ padding: 25 }}>
-                    <InlineButtonsItem text="Edit Banner">
+                    <InlineButtonsItem text="Edit Name " 
+                    onClick={handleButtonClick}>
                         <IconEditCircle />
                     </InlineButtonsItem>
                     <InlineButtonsItem text="Edit Logo" onClick={triggerImageUpload}>
                         <IconUserCircle />
                     </InlineButtonsItem>
                 </InlineButtons>
-
+                {showInput && (
+                    <Input status="focused" 
+                    header="Input" 
+                    placeholder="Shop Name" 
+                    value={shopName} 
+                    onChange={e => setShopName(e.target.value)}
+                    after={<Tappable Component='div' style={{display: 'flex'}} onClick={handleNameChange}><IconCheck/></Tappable>}
+                    />
+                )}
                 <Textarea
                     status="focused"
                     header="Change Your Shop Description"
-                    style={{ display: "flex", width: '100%', height: '14em' }}
+                    style={{ display: "flex", width: '100%', height: '10em' }}
                     placeholder="Shop Description"
                     value={description}
                     onChange={e => setDescription(e.target.value)}

@@ -1,5 +1,5 @@
 //let HOST =  `http://192.168.77.255:8888`
-let HOST = `http://localhost:8888`
+let HOST = `https://sma.tmstart.live`
 
 
 export async function fetchProductsPage(tenant: string = '1', pageNum: number = 1, filterParams: undefined | string = '', sortParams: string | undefined = ''){
@@ -82,6 +82,22 @@ export const createCategory = async (formData: {shopId: number, name: string}, t
         headers: {
             'Authorization': `Bearer ${token}`,
             'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+    })
+    if(!response.ok){
+        throw new Error(`Error updating cart: ${response.statusText}`)
+    }
+    const data = await response.json()
+    console.log(response)
+    return data
+}
+
+export const updateCategory = async (categoryId: any, formData: {name: string}, token: any) => {
+    const response = await fetch(`${HOST}/category/update/${categoryId}`, {
+        method: 'PATCH',
+        headers: {
+            'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify(formData)
     })

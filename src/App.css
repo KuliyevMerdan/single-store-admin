@@ -1,0 +1,14 @@
+.cell:hover {
+    background-color: var(--tg-theme-secondary-bg-color);
+    /* cursor: pointer; */
+}
+
+.cell2:hover {
+    background: var(--tg-theme-bg-color);
+    /* cursor: pointer; */
+
+}
+
+.tgui-31f461ccfea23ec3 {
+    background: var(--tg-theme-secondary-bg-color);
+}

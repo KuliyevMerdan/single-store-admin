@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchCategeries } from "../api";
 import { Select,List } from "@telegram-apps/telegram-ui";
-
+import '@telegram-apps/telegram-ui/dist/styles.css';
 
 export const CategorySelect = ({ onSelect }: { onSelect: (category: string) => void }) => {    const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
     useEffect(() => {

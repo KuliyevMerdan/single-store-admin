@@ -10,13 +10,14 @@ import {
     Routes,
   } from 'react-router-dom';
 import OrderManagement from './pages/Order/Order';
+import './App.css'
 
 // Need to Change Browser Router into Telegram Router
 
 export const App = () => {
   
   return (
-    <AppRoot style={{background: 'var(--tgui--secondary_bg_color)'}}>
+    <AppRoot>
       <BrowserRouter> 
       <Routes>
           <Route path='/' element={<Dashboard/>}/>

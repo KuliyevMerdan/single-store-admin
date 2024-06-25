@@ -3,13 +3,13 @@ import { List, Modal, Section, Button, Input, FileInput, Image} from '@telegram-
 import { CardSection } from '../../components/Card'
 import {CategorySelect}  from '../../components/CategorySelect';
 import { fetchProductsPage, createProduct } from '../../api';
+import { useNavigate } from 'react-router-dom';
+import { BackButton } from '@twa-dev/sdk/react';
 import { Product } from '../../types/Product';
-import '@telegram-apps/telegram-ui/dist/styles.css';
 import { ModalHeader } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalHeader/ModalHeader';
 import { ModalClose } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalClose/ModalClose';
 import { Icon28Close } from '@telegram-apps/telegram-ui/dist/icons/28/close';
-
-
+import '@telegram-apps/telegram-ui/dist/styles.css';
 
 interface ProductsState {
   products: Product[];
@@ -77,9 +77,11 @@ const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null); // 
     createProduct(formData, token)
 
   };
+  const navigate = useNavigate();
   
   return (
     <List>
+      <BackButton onClick={() => navigate('/')} />
       <Section header="Manage Products">
         {productsState.products.map(product => (
           <CardSection key={product.id} product={product} token={""}

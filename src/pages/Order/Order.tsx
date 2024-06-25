@@ -1,8 +1,14 @@
 import { useState, useEffect } from 'react';
-import { SegmentedControl, Cell, Badge, Button } from '@telegram-apps/telegram-ui';
+import { useNavigate } from 'react-router-dom';
+import { SegmentedControl, Cell, Badge, Button , Spinner, Accordion, Headline } from '@telegram-apps/telegram-ui';
 import { SegmentedControlItem } from '@telegram-apps/telegram-ui/dist/components/Navigation/SegmentedControl/components/SegmentedControlItem/SegmentedControlItem';
+import { AccordionContent } from '@telegram-apps/telegram-ui/dist/components/Blocks/Accordion/components/AccordionContent/AccordionContent';
+import { AccordionSummary } from '@telegram-apps/telegram-ui/dist/components/Blocks/Accordion/components/AccordionSummary/AccordionSummary';
 import axios from 'axios';
-import { fetchOrderList , fetchOrderItemsList} from '../../api';
+import { fetchOrderList, fetchOrderItemsList } from '../../api';
+import '@telegram-apps/telegram-ui/dist/styles.css';
+import { BackButton } from '@twa-dev/sdk/react';
+
 
 interface Order {
   id: number;
@@ -22,9 +28,12 @@ interface OrderItem {
 const OrderManagement = () => {
   const [selectedSegment, setSegment] = useState('recent');
   const [orders, setOrders] = useState<Order[]>([]);
-  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [expandedOrderId, setExpandedOrderId] = useState<number | null>(null);
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
   const [loading, setLoading] = useState(true);
+
+  const navigate = useNavigate();
+
 
   const SHOP_ID = 1;
   const AUTH_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MTkzMTgxMzUsImlhdCI6MTcxOTIzMTczNSwidXNlcl9pZCI6MTl9.DvVcJcnIukFum5LxlzoQtkmVWYX6vg7xC6yMt-2BtTc';
@@ -36,7 +45,7 @@ const OrderManagement = () => {
   const fetchOrders = async () => {
     setLoading(true);
     try {
-      const data = await fetchOrderList(AUTH_TOKEN, SHOP_ID)
+      const data = await fetchOrderList(AUTH_TOKEN, SHOP_ID);
       setOrders(data.orders); // Updated to use "orders"
     } catch (error) {
       console.error('Error fetching orders:', error);
@@ -57,65 +66,75 @@ const OrderManagement = () => {
 
   const handleSegmentChange = (segment: string) => {
     setSegment(segment);
-    setSelectedOrder(null);
+    setExpandedOrderId(null);
     setOrderItems([]);
   };
 
   const handleOrderClick = (order: Order) => {
-    setSelectedOrder(order);
-    fetchOrderItems(order.id);
+    if (expandedOrderId === order.id) {
+      setExpandedOrderId(null);
+    } else {
+      setExpandedOrderId(order.id);
+      fetchOrderItems(order.id);
+    }
   };
 
   const handleApproveOrder = async () => {
-    if (!selectedOrder) {
+    if (!expandedOrderId) {
       console.error('No order selected');
       return;
     }
 
     setLoading(true);
     try {
-      await axios.patch(`http://127.0.0.1:8888/order/accept/${selectedOrder.id}`, {}, {
+      await axios.patch(`http://127.0.0.1:8888/order/accept/${expandedOrderId}`, {}, {
         headers: { Authorization: AUTH_TOKEN },
       });
-      console.log(`Order ${selectedOrder.id} approved`);
+      console.log(`Order ${expandedOrderId} approved`);
       fetchOrders(); // Refresh the order list
     } catch (error) {
       console.error('Error approving order:', error);
     }
     setLoading(false);
-    setSelectedOrder(null);
+    setExpandedOrderId(null);
   };
 
   const handleRejectOrder = async () => {
-    if (!selectedOrder) {
+    if (!expandedOrderId) {
       console.error('No order selected');
       return;
     }
 
     setLoading(true);
     try {
-      await axios.patch(`http://127.0.0.1:8888/order/reject/${selectedOrder.id}`, {}, {
+      await axios.patch(`http://127.0.0.1:8888/order/reject/${expandedOrderId}`, {}, {
         headers: { Authorization: AUTH_TOKEN },
       });
-      console.log(`Order ${selectedOrder.id} rejected`);
+      console.log(`Order ${expandedOrderId} rejected`);
       fetchOrders(); // Refresh the order list
     } catch (error) {
       console.error('Error rejecting order:', error);
     }
     setLoading(false);
-    setSelectedOrder(null);
+    setExpandedOrderId(null);
   };
 
   if (loading) {
-    return <div>Loading...</div>;
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+        <Spinner size="l" />
+      </div>
+    );
   }
 
   return (
     <div>
-      <SegmentedControl>
+      <BackButton onClick={() => navigate('/')}/>
+      <div style={{ margin: '0px 10px'}}>
+      <SegmentedControl style={{ background : 'var(--tg-theme-bg-color)' }}>
         <SegmentedControlItem
           onClick={() => handleSegmentChange('recent')}
-          selected={selectedSegment === 'recent'}
+          selected={selectedSegment === 'recent' }
         >
           Recent
         </SegmentedControlItem>
@@ -134,48 +153,60 @@ const OrderManagement = () => {
       </SegmentedControl>
 
       <div>
-        {orders.filter(order => {
+        {orders
+          .filter(order => {
             if (selectedSegment === 'recent') return order.status === 'pending';
             if (selectedSegment === 'inProcess') return order.status === 'inProcess';
             if (selectedSegment === 'completed') return order.status === 'completed';
             return false;
           })
           .map(order => (
-            <Cell
+            <Accordion
               key={order.id}
-              after={`Total: $${order.total}`}
-              subhead={`Customer ID: ${order.customerId}`}
-              subtitle={`${new Date(order.createdAt).toLocaleString()}`}
-              titleBadge={<Badge type="dot" />}
-              onClick={() => handleOrderClick(order)}
+              expanded={expandedOrderId === order.id}
+              onChange={() => handleOrderClick(order)}
             >
-              {`Order #${order.id}`}
-            </Cell>
+              <AccordionSummary>
+                <Cell
+                  after={`Total: $${order.total}`}
+                  subhead={`Customer ID: ${order.customerId}`}
+                  subtitle={`${new Date(order.createdAt).toLocaleString()}`}
+                  titleBadge={<Badge type="dot" />}
+                >
+                  {`Order #${order.id}`}
+                </Cell>
+              </AccordionSummary>
+              <AccordionContent>
+                <div className="order-details">
+                  {orderItems.map(item => (
+                    <Cell
+                      key={item.id}
+                      description={`Quantity: ${item.quantity}`}
+                      subhead={`Product ID: ${item.productId}`}
+                      subtitle={`Subtotal: $${item.subTotal}`}
+                    >
+                      {`Item #${item.id}`}
+                    </Cell>
+                  ))}
+                  <div className="order-info" style={{ margin: '10px' }}>
+                  <Headline
+                     weight="1"
+                    >
+                   User address 
+                  </Headline>
+                  </div>
+                  <div className="button" style={{ display: 'flex', justifyContent: 'center' }}>
+                  <Button size='s' onClick={handleApproveOrder} style={{ margin: '10px' }}>Confirm</Button>
+                  <Button size='s' onClick={handleRejectOrder} style={{ margin: '10px' }}>Reject</Button>
+                  </div>
+                </div>
+              </AccordionContent>
+            </Accordion>
           ))}
       </div>
-
-      {selectedOrder && (
-        <div className="order-details">
-          <h3>Order Details</h3>
-          <p><strong>Order ID:</strong> {selectedOrder.id}</p>
-          <p><strong>Customer ID:</strong> {selectedOrder.customerId}</p>
-          <p><strong>Total:</strong> ${selectedOrder.total}</p>
-          <h4>Items</h4>
-          {orderItems.map(item => (
-            <Cell
-              key={item.id}
-              description={`Quantity: ${item.quantity}`}
-              subhead={`Product ID: ${item.productId}`}
-              subtitle={`Subtotal: $${item.subTotal}`}
-            >
-              {`Item #${item.id}`}
-            </Cell>
-          ))}
-          <Button onClick={handleApproveOrder}>Confirm</Button>
-          <Button onClick={handleRejectOrder}>Reject</Button>
-        </div>
-      )}
     </div>
+    </div>
+    
   );
 };
 

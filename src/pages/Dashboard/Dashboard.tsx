@@ -7,7 +7,6 @@ import '@telegram-apps/telegram-ui/dist/styles.css';
 
  export const Dashboard = () => {
   return(
-
     <List style={{ padding: 16}}>
       <Section >
         <BannerSection />
