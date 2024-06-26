@@ -1,11 +1,13 @@
 import { useState } from 'react';
+import { CategorySelect } from './CategorySelect';
 import { Cell, Image, Button, Modal, Input, FileInput } from '@telegram-apps/telegram-ui';
 import { ModalClose } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalClose/ModalClose';
 import { ModalHeader } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalHeader/ModalHeader';
-import '@telegram-apps/telegram-ui/dist/styles.css';
 import { Icon28Close } from '@telegram-apps/telegram-ui/dist/icons/28/close';
 import { Product } from '../types/Product';
 import { updateProduct , imageUrl} from '../api'; // Adjust the import path as needed
+import '@telegram-apps/telegram-ui/dist/styles.css';
+
 
 export const CardSection = ({ product, token }: { product: Product, token: string }) => {
   const [productData, setProductData] = useState(product);
@@ -67,6 +69,7 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
             fallbackIcon={<Icon28Close />}
           />
         )}
+          <CategorySelect onSelect={(categoryId: any) => handleInputChange('categoryId', categoryId)} />
           <Input header="Product Name" value={productData.name} placeholder="Product name" onChange={e => handleInputChange('name', e.target.value)} />
           <Input header="Stock" value={productData.stock} placeholder="Stock number" onChange={e => handleInputChange('stock', Number(e.target.value))} />
           <Input header="Price" value={productData.price} placeholder="Dollars" onChange={e => handleInputChange('price', Number(e.target.value))} />

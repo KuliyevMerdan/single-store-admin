@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button, Cell, Divider, IconButton, Input, List, Modal } from '@telegram-apps/telegram-ui';
-import { fetchCategeries, createCategory, updateCategory } from '../../api';
+import { fetchCategories, createCategory, updateCategory } from '../../api';
 import { ModalHeader } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalHeader/ModalHeader';
 import { ModalClose } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalClose/ModalClose';
 import { Icon28Close } from '@telegram-apps/telegram-ui/dist/icons/28/close';
@@ -19,7 +19,7 @@ export const Categories = (token: any) => {
   useEffect(() => {
     const loadCategories = async () => {
       try {
-        const data = await fetchCategeries();
+        const data = await fetchCategories();
         setCategories(data.categories);
       } catch (error) {
         console.error('Failed to fetch categories:', error);

@@ -4,8 +4,7 @@ import { SegmentedControl, Cell, Badge, Button , Spinner, Accordion, Headline } 
 import { SegmentedControlItem } from '@telegram-apps/telegram-ui/dist/components/Navigation/SegmentedControl/components/SegmentedControlItem/SegmentedControlItem';
 import { AccordionContent } from '@telegram-apps/telegram-ui/dist/components/Blocks/Accordion/components/AccordionContent/AccordionContent';
 import { AccordionSummary } from '@telegram-apps/telegram-ui/dist/components/Blocks/Accordion/components/AccordionSummary/AccordionSummary';
-import axios from 'axios';
-import { fetchOrderList, fetchOrderItemsList } from '../../api';
+import { fetchOrderList, fetchOrderItemsList, acceptOrder, rejectOrder } from '../../api';
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import { BackButton } from '@twa-dev/sdk/react';
 
@@ -32,7 +31,7 @@ const OrderManagement = () => {
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
 
   const SHOP_ID = 1;
@@ -87,9 +86,7 @@ const OrderManagement = () => {
 
     setLoading(true);
     try {
-      await axios.patch(`http://127.0.0.1:8888/order/accept/${expandedOrderId}`, {}, {
-        headers: { Authorization: AUTH_TOKEN },
-      });
+     await acceptOrder(expandedOrderId, AUTH_TOKEN);
       console.log(`Order ${expandedOrderId} approved`);
       fetchOrders(); // Refresh the order list
     } catch (error) {
@@ -107,9 +104,7 @@ const OrderManagement = () => {
 
     setLoading(true);
     try {
-      await axios.patch(`http://127.0.0.1:8888/order/reject/${expandedOrderId}`, {}, {
-        headers: { Authorization: AUTH_TOKEN },
-      });
+      await rejectOrder(expandedOrderId, AUTH_TOKEN);
       console.log(`Order ${expandedOrderId} rejected`);
       fetchOrders(); // Refresh the order list
     } catch (error) {

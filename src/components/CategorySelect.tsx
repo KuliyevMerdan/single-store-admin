@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchCategeries } from "../api";
+import { fetchCategories } from "../api";
 import { Select,List } from "@telegram-apps/telegram-ui";
 import '@telegram-apps/telegram-ui/dist/styles.css';
 
@@ -7,7 +7,7 @@ export const CategorySelect = ({ onSelect }: { onSelect: (category: string) => v
     useEffect(() => {
         const loadCategories = async () => {
           try {
-            const data = await fetchCategeries();
+            const data = await fetchCategories();
             setCategories(data.categories);
           } catch (error) {
             console.error('Failed to fetch categories:', error);
