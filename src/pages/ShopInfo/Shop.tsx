@@ -1,136 +1,115 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Banner, Avatar, InlineButtons, List, Textarea, Button, Input, Tappable } from '@telegram-apps/telegram-ui';
 import { InlineButtonsItem } from '@telegram-apps/telegram-ui/dist/components/Blocks/InlineButtons/components/InlineButtonsItem/InlineButtonsItem';
 import { BackButton } from '@twa-dev/sdk/react';
 import { IconCheck, IconEditCircle, IconUserCircle } from '@tabler/icons-react';
-import { updateShop, fetchShopInfo, imageUrl } from '../../api';
+
+import { useUserStore } from '../../store/userStore';
+import { useShopStore } from '../../store/shopInfoStore';
+import SpinnerFull from '../../components/SpinnerFull/SpinnerFull';
+
 import '@telegram-apps/telegram-ui/dist/styles.css';
 
+export const ShopInfo = ({ shopId }: { shopId: any }) => {
+  const {
+    description,
+    avatarSrc,
+    shopName,
+    showInput,
+    loadShopInfo,
+    handleImageUpload,
+    handleDescriptionChange,
+    handleNameChange,
+    handleNameUpdate,
+    handleButtonClick,
+    isLoading,
+    isError,
+  } = useShopStore();
 
+  const token = useUserStore((state) => state.userCredentials.accessToken);
 
-export const ShopInfo = (shopId: any, token : any) => {
-    const [description, setDescription] = useState('');
-    const [avatarSrc, setAvatarSrc] = useState<string | any | null>(null);
-    const [shopName, setShopName] = useState('');
-    const [showInput, setShowInput] = useState(false);
+  useEffect(() => {
+    loadShopInfo(shopId);
+  }, [loadShopInfo, shopId]);
 
-    shopId = "1";
-    token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MTg3OTk4MTgsImlhdCI6MTcxODcxMzQxOCwidXNlcl9pZCI6OH0.5t3XxuReNiF10wYty7GGArHLK6baUs0VLzSLjgZFRBg";
+  const triggerImageUpload = () => {
+    const avatarUpload = document.getElementById('avatar-upload');
+    if (avatarUpload) {
+      avatarUpload.click();
+    }
+  };
 
-    useEffect(() => {
-        const loadShopInfo = async () => {
-            try{
-                const shopInfo = await fetchShopInfo(shopId);
-                setDescription(shopInfo.description);
-                setAvatarSrc(imageUrl + shopInfo.image);
-                setShopName(shopInfo.shopName);
-            } catch (error) {
-                console.error('Error fetching shop info:', error);
-            }
-        };
-        loadShopInfo();
-    }, []);
-    
+  const navigate = useNavigate();
 
-    const handleImageUpload = (event: any) => {
-        const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                setAvatarSrc(reader.result);
-            };
-            reader.readAsDataURL(file);
-        }
-        const formData = new FormData();
-        formData.append('image', file);
-        updateShop(shopId, formData, token)
-    };
+  if (isLoading) {
+    return <SpinnerFull />;
+  }
 
-    const triggerImageUpload = () => {
-        const avatarUpload = document.getElementById('avatar-upload');
-        if (avatarUpload) {
-             avatarUpload.click();
-        }
-    };
+  if (isError) {
+    return <div>Error loading shop info. Please try again later.</div>;
+  }
 
-    const handleDescriptionChange = async (event: any) => {
-        const formData = new FormData();
-        formData.append('description', event.target.value);
-        updateShop(shopId, formData, token)
-        setDescription(event.target.value);
-    };
+  return (
+    <>
+      <BackButton onClick={() => navigate('/dashboard')} />
+      <List>
+        <Banner
+          background={<img alt="Nasa streams" src="https://www.nasa.gov/wp-content/uploads/2023/10/streams.jpg?resize=1536,864" style={{ width: '100%' }} />}
+          header={shopName}
+          type="section"
+        >
+          <label htmlFor="avatar-upload">
+            <Avatar size={96} src={avatarSrc} />
+          </label>
+          <input
+            id="avatar-upload"
+            type="file"
+            accept="image/*"
+            style={{ display: 'none' }}
+            onChange={(event) => handleImageUpload(event, shopId, token)}
+          />
+        </Banner>
 
-    const handleNameChange = async (event: any) => {
-        const formData = new FormData();
-        formData.append('shopName', event.target.value);
-        updateShop(shopId, formData, token)
-        setShopName(event.target.value);
-    };
+        <InlineButtons mode="bezeled" style={{ padding: 25 }}>
+          <InlineButtonsItem text="Edit Name" onClick={handleButtonClick}>
+            <IconEditCircle />
+          </InlineButtonsItem>
+          <InlineButtonsItem text="Edit Logo" onClick={triggerImageUpload}>
+            <IconUserCircle />
+          </InlineButtonsItem>
+        </InlineButtons>
 
-    const handleButtonClick = () => {
-        setShowInput(!showInput);
-    };
+        {showInput && (
+          <Input
+            status="focused"
+            header="Input"
+            placeholder="Shop Name"
+            value={shopName}
+            onChange={(e) => handleNameChange(e)}
+            after={<Tappable Component="div" style={{ display: 'flex' }} onClick={() => handleNameUpdate({ target: { value: shopName } }, shopId, token)}><IconCheck /></Tappable>}
+          />
+        )}
 
-    const navigate = useNavigate();
+        <Textarea
+          status="focused"
+          header="Change Your Shop Description"
+          style={{ display: 'flex', width: '100%', height: '10em' }}
+          placeholder="Shop Description"
+          value={description}
+          onChange={(e) => handleDescriptionChange(e, shopId, token)}
+        />
 
-    return (
-        <>
-        <BackButton onClick={() => navigate('/')} />
-            <List >
-                <Banner
-                    background={<img alt="Nasa streams" src="https://www.nasa.gov/wp-content/uploads/2023/10/streams.jpg?resize=1536,864" style={{ width: '100%' }} />}
-                    header={shopName}
-                    type="section"
-                >
-                    <label htmlFor="avatar-upload">
-                        <Avatar size={96} src={avatarSrc} />
-                    </label>
-                    <input
-                        id="avatar-upload"
-                        type="file"
-                        accept="image/*"
-                        style={{ display: 'none' }}
-                        onChange={handleImageUpload}
-                    />
-                </Banner>
-
-                <InlineButtons mode="bezeled" style={{ padding: 25 }}>
-                    <InlineButtonsItem text="Edit Name " 
-                    onClick={handleButtonClick}>
-                        <IconEditCircle />
-                    </InlineButtonsItem>
-                    <InlineButtonsItem text="Edit Logo" onClick={triggerImageUpload}>
-                        <IconUserCircle />
-                    </InlineButtonsItem>
-                </InlineButtons>
-                {showInput && (
-                    <Input status="focused" 
-                    header="Input" 
-                    placeholder="Shop Name" 
-                    value={shopName} 
-                    onChange={e => setShopName(e.target.value)}
-                    after={<Tappable Component='div' style={{display: 'flex'}} onClick={handleNameChange}><IconCheck/></Tappable>}
-                    />
-                )}
-                <Textarea
-                    status="focused"
-                    header="Change Your Shop Description"
-                    style={{ display: "flex", width: '100%', height: '10em' }}
-                    placeholder="Shop Description"
-                    value={description}
-                    onChange={e => setDescription(e.target.value)}
-                />
-                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                    <Button
-                        style={{ width: '4em', marginRight: '1em', marginBottom: '1em' }}
-                        Component="div"
-                        onClick={() => { handleDescriptionChange({target: {value: ''}})}}
-                    >
-                        <IconCheck />
-                    </Button>
-                </div>
-            </List>
-        </>
-    );
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <Button
+            style={{ width: '4em', marginRight: '1em', marginBottom: '1em' }}
+            Component="div"
+            onClick={() => handleDescriptionChange({ target: { value: description } }, shopId, token)}
+          >
+            <IconCheck />
+          </Button>
+        </div>
+      </List>
+    </>
+  );
 };

@@ -20,7 +20,6 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
       [key]: value
     }));
   };
-  token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MTg1MzYwOTUsImlhdCI6MTcxODQ0OTY5NSwidXNlcl9pZCI6M30.hCTATySXPrwKCawDCVxXHmXCL7l5JGp2gW-gkSHXtfc"
 
   const handleSave = async () => {
     const formData = new FormData();
@@ -50,6 +49,7 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
 
   return (
     <Cell
+    className='cell'
       before={<Image size={96} src={imageUrl + productData.imageUrl} />}
       description={productData.description}
       style={{ padding: 25 }}

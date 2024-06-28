@@ -2,7 +2,7 @@ import { AppRoot } from '@telegram-apps/telegram-ui';
 import { Dashboard } from './pages/Dashboard/Dashboard';
 import { Products } from './pages/Product/Product';
 import { ShopInfo } from './pages/ShopInfo/Shop';
-import { Categories } from './pages/Categories/Categories';
+import { Categories } from './pages/Categories/Categories'
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import {
   BrowserRouter,
@@ -11,18 +11,22 @@ import {
   } from 'react-router-dom';
 import OrderManagement from './pages/Order/Order';
 import './App.css'
+import SplashScreen from './pages/SplashScreen/SplashScreen';
+import { useUserStore } from './store/userStore';
 
 // Need to Change Browser Router into Telegram Router
 
 export const App = () => {
+  const shopId = useUserStore((state)=> (state.shopId))
   
   return (
     <AppRoot>
       <BrowserRouter> 
       <Routes>
-          <Route path='/' element={<Dashboard/>}/>
+          <Route path='/' element={<SplashScreen/>}/>
+          <Route path='/dashboard' element={<Dashboard/>}/>
           <Route path='/products' element={<Products/>}/>
-          <Route path='/shop' element={<ShopInfo/>}/>
+          <Route path='/shop' element={<ShopInfo shopId={shopId}/>}/>
           <Route path='/categories' element={<Categories/>}/>
           <Route path='/orders' element={<OrderManagement/>}/>
           <Route path='*' element={<div>404 Not Found</div>}/>
