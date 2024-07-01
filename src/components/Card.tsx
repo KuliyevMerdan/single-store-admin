@@ -1,18 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CategorySelect } from './CategorySelect';
 import { Cell, Image, Button, Modal, Input, FileInput } from '@telegram-apps/telegram-ui';
 import { ModalClose } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalClose/ModalClose';
 import { ModalHeader } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalHeader/ModalHeader';
 import { Icon28Close } from '@telegram-apps/telegram-ui/dist/icons/28/close';
 import { Product } from '../types/Product';
-import { updateProduct , imageUrl} from '../api'; // Adjust the import path as needed
+import { updateProduct, deleteProduct, imageUrl } from '../api'; // Adjust the import path as needed
+import WebApp from '@twa-dev/sdk';
 import '@telegram-apps/telegram-ui/dist/styles.css';
-
+import { useProductsStore } from '../store/productStore';
 
 export const CardSection = ({ product, token }: { product: Product, token: string }) => {
   const [productData, setProductData] = useState(product);
-  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null); // Added image preview URL
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
+  const [isSaveDisabled, setIsSaveDisabled] = useState(true);
 
+  const { setReload } = useProductsStore();
 
   const handleInputChange = (key: keyof Product, value: string | number | File) => {
     setProductData(prevData => ({
@@ -21,13 +24,24 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
     }));
   };
 
+  useEffect(() => {
+    const { name, stock, price, discount, description, categoryId } = productData;
+    setIsSaveDisabled(!name || !stock || !price || !discount || !description || !categoryId);
+  }, [productData]);
+
   const handleSave = async () => {
+    if (isSaveDisabled) {
+      return;
+    }
     const formData = new FormData();
     formData.append('name', productData.name);
     formData.append('stock', productData.stock.toString());
     formData.append('price', productData.price.toString());
     formData.append('discount', productData.discount.toString());
     formData.append('description', productData.description);
+    if (productData.image instanceof File) {
+      formData.append('image', productData.image);
+    }
 
     try {
       await updateProduct(productData.id, formData, token);
@@ -40,35 +54,50 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
-      handleInputChange('image', e.target.files[0]);
-      setImagePreviewUrl(URL.createObjectURL(file)); // Set image preview URL
+      handleInputChange('image', file);
+      setImagePreviewUrl(URL.createObjectURL(file));
     }
   };
 
-
+  const handleDelete = () => {
+    WebApp.showPopup({
+      title: "Confirm Deletion",
+      message: "Are you sure you want to delete this item?",
+      buttons: [
+        { id: 'ok', type: 'ok' },
+        { id: 'cancel', type: 'cancel' },
+      ],
+    }, async (buttonId) => {
+      if (buttonId === 'ok') {
+          await deleteProduct(productData.id, token);
+          console.log('Product deleted successfully');
+          setReload(true); // Trigger reload in Products component
+      }
+    });
+  };
 
   return (
     <Cell
-    className='cell'
+      className='cell'
       before={<Image size={96} src={imageUrl + productData.imageUrl} />}
       description={productData.description}
       style={{ padding: 25 }}
       after={
         <Modal 
-          trigger={<Button size="s" >Edit</Button>} 
+          trigger={<Button size="s">Edit</Button>} 
           header={<ModalHeader after={<ModalClose><Icon28Close style={{color: 'var(--tgui--plain_foreground)'}} /></ModalClose>}>Only iOS header</ModalHeader>}
         >
-                  <FileInput
-          label="Add photo"
-          onChange={handleFileChange}
-        />
-        {imagePreviewUrl && (
-          <Image
-            src={imagePreviewUrl}
-            size={96}
-            fallbackIcon={<Icon28Close />}
+          <FileInput
+            label="Add photo"
+            onChange={handleFileChange}
           />
-        )}
+          {imagePreviewUrl && (
+            <Image
+              src={imagePreviewUrl}
+              size={96}
+              fallbackIcon={<Icon28Close />}
+            />
+          )}
           <CategorySelect onSelect={(categoryId: any) => handleInputChange('categoryId', categoryId)} />
           <Input header="Product Name" value={productData.name} placeholder="Product name" onChange={e => handleInputChange('name', e.target.value)} />
           <Input header="Stock" value={productData.stock} placeholder="Stock number" onChange={e => handleInputChange('stock', Number(e.target.value))} />
@@ -77,9 +106,10 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
           <Input header="Description" value={productData.description} placeholder="Product description" max={200} onChange={e => handleInputChange('description', e.target.value)} />
           <ModalClose>
             <div style={{ display: 'flex', justifyContent: 'center', padding: 20 }}>
-              <Button size="s" onClick={handleSave}>Save</Button>
+              <Button style={{ margin: 10 }} size="s" onClick={handleSave} disabled={isSaveDisabled}>Save</Button>
+              <Button style={{ margin: 10, backgroundColor: 'red' }} size="s" 
+              onClick={handleDelete}>Delete</Button>
             </div>
-            
           </ModalClose>
         </Modal>
       }

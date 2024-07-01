@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 export default defineConfig({
   plugins: [react(), basicSsl()],
   server: {
-    host: 'sma.internal',
+    host: '0.0.0.0',
     https: {
       cert: readFileSync(resolve('sma.internal.pem')),
       key: readFileSync(resolve('sma.internal-key.pem')),

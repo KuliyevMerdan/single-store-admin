@@ -1,35 +1,44 @@
 import { useEffect, useState } from "react";
 import { fetchCategories } from "../api";
-import { Select,List } from "@telegram-apps/telegram-ui";
+import { Select, List } from "@telegram-apps/telegram-ui";
 import '@telegram-apps/telegram-ui/dist/styles.css';
+import { useUserStore } from "../store/userStore";
+import './component.css'
 
-export const CategorySelect = ({ onSelect }: { onSelect: (category: string) => void }) => {    const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
-    useEffect(() => {
-        const loadCategories = async () => {
-          try {
-            const data = await fetchCategories();
-            setCategories(data.categories);
-          } catch (error) {
-            console.error('Failed to fetch categories:', error);
-          }
-        };
-    
-        loadCategories();
-      }, []);
 
-      const handleChange = (e: any) => {
-        onSelect(e.target.value);
-      };
+export const CategorySelect = ({ onSelect }: { onSelect: (categoryId: number) => void }) => { 
+  const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
+  const shopId = useUserStore((state) => state.shopId); 
+  
+  useEffect(() => {
+    const loadCategories = async () => {
+      try {
+        const data = await fetchCategories(shopId);
+        console.log('Fetched categories:', data);
+        setCategories(data.categories);
+      } catch (error) {
+        console.error('Failed to fetch categories:', error);
+      }
+    };
 
-    return(
-        <List>
-              <Select header="Select Category" onSelect={handleChange} >
-              {categories.map((category) => (
-                <option key={category.id}>
-                  {category.name}
-                  </option>
-              ))}
-              </Select>
-        </List>
-    )
+    loadCategories();
+  }, [shopId]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const selectedCategoryId = e.target.value;
+    console.log('Selected Category ID:', selectedCategoryId);
+    onSelect(Number(selectedCategoryId));
+  };
+
+  return (
+    <List>
+      <Select header="Select Category" onChange={handleChange}>
+        {categories.map((category) => (
+          <option key={category.id} value={category.id}>
+            {category.name}
+          </option>
+        ))}
+      </Select>
+    </List>
+  );
 };

@@ -1,7 +1,7 @@
 import React, { ChangeEvent, useEffect, useState } from 'react';
 import { List, Modal, Section, Button, Input, FileInput, Image, Pagination } from '@telegram-apps/telegram-ui';
 import { CardSection } from '../../components/Card';
-import { CategorySelect } from '../../components/CategorySelect';
+import { CategorySelectForCreate } from '../../components/CategorySelectForCreate';
 import { useNavigate } from 'react-router-dom';
 import { BackButton } from '@twa-dev/sdk/react';
 import { ModalHeader } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalHeader/ModalHeader';
@@ -10,6 +10,7 @@ import { Icon28Close } from '@telegram-apps/telegram-ui/dist/icons/28/close';
 
 import { useUserStore } from '../../store/userStore';
 import { useProductsStore } from '../../store/productStore';
+import WebApp from '@twa-dev/sdk';
 
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import './Product.css';
@@ -23,6 +24,9 @@ export const Products: React.FC = () => {
   const shopId = useUserStore((state) => state.shopId);
 
   const {
+    inputValues,
+    reload,
+    setReload,
     products,
     imagePreviewUrl,
     loadProducts,
@@ -36,7 +40,7 @@ export const Products: React.FC = () => {
 
   useEffect(() => {
     loadProducts(shopId, 1, '', '');
-  }, [loadProducts, shopId]);
+  }, [loadProducts, shopId, reload]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -51,6 +55,21 @@ export const Products: React.FC = () => {
       setTotalPages(Math.ceil(totalQuantity / 4));
     }
   }, [isLoading, totalQuantity]);
+
+  const handleProductSubmit = async () => {
+    if (inputValues.name && inputValues.stock && inputValues.price && inputValues.categoryId && inputValues.description && inputValues.image) {
+      await handleSubmit(shopId, token);
+      setReload(true);
+    } else {
+      WebApp.showAlert("Please fill out all fields.");
+    }
+  };
+
+  useEffect(() => {
+    if (reload) {
+      setReload(false);
+    }
+  }, [reload]);
 
   if (isLoading) {
     return <div>Loading...</div>;
@@ -87,13 +106,14 @@ export const Products: React.FC = () => {
             <FileInput label="Add photo" onChange={handleFileChange} />
             {imagePreviewUrl && (
               <Image
+              style={{padding: 20}}
                 src={imagePreviewUrl}
                 size={96}
                 fallbackIcon={<Icon28Close />}
               />
             )}
           </div>
-          <CategorySelect onSelect={(categoryId: string) => setInputValue('categoryId', categoryId)} />
+          <CategorySelectForCreate onSelect={(categoryId: number) => { setInputValue('categoryId', categoryId); }} />
           <Input header="Product Name" placeholder="Product name" onChange={e => setInputValue('name', e.target.value)} />
           <Input header="Stock" placeholder="Stock number" onChange={e => setInputValue('stock', Number(e.target.value))} />
           <Input header="Price" placeholder="Dollars" onChange={e => setInputValue('price', Number(e.target.value))} />
@@ -101,7 +121,7 @@ export const Products: React.FC = () => {
           <Input header="Description" placeholder="Product description" max={200} onChange={e => setInputValue('description', e.target.value)} />
           <ModalClose>
             <div style={{ display: 'flex', justifyContent: 'center', padding: 20 }}>
-              <Button size="s" onClick={() => handleSubmit(token)}>Submit</Button>
+              <Button size="s" onClick={handleProductSubmit}>Submit</Button>
             </div>
           </ModalClose>
         </Modal>

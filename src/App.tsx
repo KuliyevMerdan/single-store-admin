@@ -12,12 +12,11 @@ import {
 import OrderManagement from './pages/Order/Order';
 import './App.css'
 import SplashScreen from './pages/SplashScreen/SplashScreen';
-import { useUserStore } from './store/userStore';
+import { CreateShop } from './pages/CreateShop/CreateShop';
 
 // Need to Change Browser Router into Telegram Router
 
 export const App = () => {
-  const shopId = useUserStore((state)=> (state.shopId))
   
   return (
     <AppRoot>
@@ -26,9 +25,10 @@ export const App = () => {
           <Route path='/' element={<SplashScreen/>}/>
           <Route path='/dashboard' element={<Dashboard/>}/>
           <Route path='/products' element={<Products/>}/>
-          <Route path='/shop' element={<ShopInfo shopId={shopId}/>}/>
+          <Route path='/shop' element={<ShopInfo/>}/>
           <Route path='/categories' element={<Categories/>}/>
           <Route path='/orders' element={<OrderManagement/>}/>
+          <Route path='/createshop' element={<CreateShop/>}/>
           <Route path='*' element={<div>404 Not Found</div>}/>
         </Routes>
       </BrowserRouter>

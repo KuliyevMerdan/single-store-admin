@@ -13,6 +13,7 @@ import { Order } from '../../types/Order'; // Ensure types are imported
 const OrderManagement: React.FC = () => {
   const navigate = useNavigate();
   const token = useUserStore((state) => state.userCredentials.accessToken);
+  const shopId = useUserStore((state) => state.shopId);
   const {
     selectedSegment,
     orders,
@@ -28,7 +29,7 @@ const OrderManagement: React.FC = () => {
   } = useOrdersStore();
 
   useEffect(() => {
-    fetchOrders(token, 1);
+    fetchOrders(token, shopId);
   }, [fetchOrders, token]);
 
   const handleSegmentChange = (segment: string) => {
@@ -81,9 +82,10 @@ const OrderManagement: React.FC = () => {
         <div>
           {orders
             .filter(order => {
-              if (selectedSegment === 'recent') return order.status === 'pending';
-              if (selectedSegment === 'inProcess') return order.status === 'inProcess';
-              if (selectedSegment === 'completed') return order.status === 'completed';
+              if (selectedSegment === 'recent') return order.status === 'Pending';
+              if (selectedSegment === 'inProcess') return order.status === 'Accepted';
+              if (selectedSegment === 'inProcess') return order.status === 'Rejected';
+              if (selectedSegment === 'completed') return order.status === 'Canceled';
               return false;
             })
             .map(order => (
@@ -121,10 +123,12 @@ const OrderManagement: React.FC = () => {
                         User address
                       </Headline>
                     </div>
-                    <div className="button" style={{ display: 'flex', justifyContent: 'center' }}>
-                      <Button size='s' onClick={() => handleApproveOrder(token)} style={{ margin: '10px' }}>Confirm</Button>
-                      <Button size='s' onClick={()=> handleRejectOrder(token)} style={{ margin: '10px' }}>Reject</Button>
-                    </div>
+                    {selectedSegment === 'recent' && (
+                      <div className="button" style={{ display: 'flex', justifyContent: 'center' }}>
+                        <Button size='s' onClick={() => handleApproveOrder(token)} style={{ margin: '10px' }}>Confirm</Button>
+                        <Button size='s' mode='bezeled' onClick={() => handleRejectOrder(token)} style={{ margin: '10px' }}>Reject</Button>
+                      </div>
+                    )}
                   </div>
                 </AccordionContent>
               </Accordion>

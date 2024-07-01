@@ -11,7 +11,7 @@ import SpinnerFull from '../../components/SpinnerFull/SpinnerFull';
 
 import '@telegram-apps/telegram-ui/dist/styles.css';
 
-export const ShopInfo = ({ shopId }: { shopId: any }) => {
+export const ShopInfo = () => {
   const {
     description,
     avatarSrc,
@@ -23,11 +23,15 @@ export const ShopInfo = ({ shopId }: { shopId: any }) => {
     handleNameChange,
     handleNameUpdate,
     handleButtonClick,
+    handleDescriptionSubmit,
     isLoading,
     isError,
   } = useShopStore();
 
   const token = useUserStore((state) => state.userCredentials.accessToken);
+
+  const shopId = useUserStore((state) => state.shopId);
+
 
   useEffect(() => {
     loadShopInfo(shopId);
@@ -87,24 +91,23 @@ export const ShopInfo = ({ shopId }: { shopId: any }) => {
             placeholder="Shop Name"
             value={shopName}
             onChange={(e) => handleNameChange(e)}
-            after={<Tappable Component="div" style={{ display: 'flex' }} onClick={() => handleNameUpdate({ target: { value: shopName } }, shopId, token)}><IconCheck /></Tappable>}
+            after={<Tappable Component="div" style={{ display: 'flex' }} onClick={() => handleNameUpdate(shopId, shopName, token)}><IconCheck /></Tappable>}
           />
         )}
-
         <Textarea
           status="focused"
           header="Change Your Shop Description"
           style={{ display: 'flex', width: '100%', height: '10em' }}
           placeholder="Shop Description"
           value={description}
-          onChange={(e) => handleDescriptionChange(e, shopId, token)}
+          onChange={(e) => handleDescriptionChange(e)}
         />
 
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
           <Button
             style={{ width: '4em', marginRight: '1em', marginBottom: '1em' }}
             Component="div"
-            onClick={() => handleDescriptionChange({ target: { value: description } }, shopId, token)}
+            onClick={() => handleDescriptionSubmit(shopId, description, token)}
           >
             <IconCheck />
           </Button>

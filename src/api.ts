@@ -1,5 +1,6 @@
 //let HOST =  `http://192.168.77.255:8888`
 let HOST = `https://sma.tmstart.live:8888`
+let HOST_IMAGE = `https://sma.tmstart.live`
 
 
 export async function loginUser(token: string) {
@@ -19,8 +20,14 @@ export async function loginUser(token: string) {
     }
 }
 
-export async function fetchShopData(tenantId: number) {
-    const response = await fetch(`${HOST}/shop/getall/${tenantId}`)
+export async function fetchAllShopData(tenantId: number, token: string) {
+    const response = await fetch(`${HOST}/shop/getall/${tenantId}`, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+        }
+    })
     if(!response.ok){
         return 'error'
     } else if(response.ok){
@@ -97,6 +104,21 @@ export const createProduct = async (formData: any, token: any) => {
     return data
 }
 
+export const deleteProduct = async (productId: any, token: any) => {
+    const response = await fetch(`${HOST}/product/delete/${productId}`, {
+        method: 'DELETE',
+        headers: {
+            'Authorization': `Bearer ${token}`
+        }
+    })
+    if(!response.ok){
+        throw new Error(`Error updating cart: ${response.statusText}`)
+    }
+    const data = await response.json()
+    console.log(response)
+    return data
+}
+
 //Category api Requests
 export const fetchCategories = async (shopId: number ) => {
     const response = await fetch(`${HOST}/category/getall/${shopId}`)
@@ -125,20 +147,38 @@ export const createCategory = async (formData: {shopId: number, name: string}, t
     return data
 }
 
-export const updateCategory = async (categoryId: number, formData: {name: string}, token: any) => {
+export const updateCategory = async (categoryId: number, formData: {name: string, shopId: number}, token: string) => {
     const response = await fetch(`${HOST}/category/update/${categoryId}`, {
         method: 'PATCH',
         headers: {
-            'Authorization': `Bearer ${token}`
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
         },
         body: JSON.stringify(formData)
+    });
+
+    if (!response.ok) {
+        throw new Error(`Error updating category: ${response.statusText}`);
+    }
+    // Since there's no data returned on success, you can simply return true or some other indicator
+    return true;
+};
+
+export const deleteCategory = async (categoryId: number, token: any) => {
+    const response = await fetch(`${HOST}/category/delete/${categoryId}`, {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+        }
     })
     if(!response.ok){
-        throw new Error(`Error updating cart: ${response.statusText}`)
+        return 'error'
+    } else if(response.ok){
+        const data = await response
+        console.log(response)
+        return data
     }
-    const data = await response.json()
-    console.log(response)
-    return data
 }
 
 //Shop api Requests
@@ -151,24 +191,26 @@ export const createShop = async (formData: any, token: any) => {
         body: formData
     })
     if(!response.ok){
-        throw new Error(`Error updating cart: ${response.statusText}`)
+        // throw new Error(`Error updating cart: ${response.statusText}`)
+        return 'error'
+    } else if(response.ok){
+        const data = await response.json()
+        console.log(response)
+        return data
     }
-    const data = await response.json()
-    console.log(response)
-    return data
 }
 export const updateShop = async (shopId: any, formData: any, token: any) => {
     const response = await fetch(`${HOST}/shop/update/${shopId}`, {
         method: 'PATCH',
         headers: {
-            'Authorization': `Bearer ${token}`
+            'Authorization': `Bearer ${token}`,
         },
         body: formData
     })
     if(!response.ok){
         throw new Error(`Error updating cart: ${response.statusText}`)
     }
-    const data = await response.json()
+    const data = response
     console.log(response)
     return data
 }
@@ -184,7 +226,7 @@ export const fetchShopInfo = async (shopId: any) => {
 }
 
 //image get
-export const imageUrl = `${HOST}/static/`;
+export const imageUrl = `${HOST_IMAGE}/minio/`;
 
 
 //Order api Requests

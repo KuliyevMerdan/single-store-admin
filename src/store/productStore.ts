@@ -10,7 +10,7 @@ interface InputValues {
   price: number;
   discount: number;
   description: string;
-  categoryId: string;
+  categoryId: number;
 }
 
 interface ProductsState {
@@ -20,11 +20,13 @@ interface ProductsState {
   totalQuantity: number;
   inputValues: InputValues;
   imagePreviewUrl: string | null;
+  reload: boolean;
   setProducts: (products: Product[], totalQuantity: number) => void;
   setInputValue: <K extends keyof InputValues>(field: K, value: InputValues[K]) => void;
   setImagePreviewUrl: (url: string | null) => void;
   loadProducts: (shopId: any, pageNum: number, filterParams: undefined | string, sortParams: string | undefined) => void;
-  handleSubmit: (token: string) => Promise<void>;
+  handleSubmit: (shopId: number, token: string, ) => Promise<void>;
+  setReload: (boolean: boolean) => void;
 }
 
 export const useProductsStore = create<ProductsState>((set) => ({
@@ -38,10 +40,11 @@ export const useProductsStore = create<ProductsState>((set) => ({
     price: 0,
     discount: 0,
     description: '',
-    categoryId: '',
+    categoryId: 0,
   },
   imagePreviewUrl: null,
   isError: false,
+  reload: false,
   setProducts: (products, totalQuantity) =>
     set(produce((state: ProductsState) => {
       state.products = products;
@@ -54,6 +57,10 @@ export const useProductsStore = create<ProductsState>((set) => ({
   setImagePreviewUrl: (url) =>
     set(produce((state: ProductsState) => {
       state.imagePreviewUrl = url;
+    })),
+    setReload: (boolean) =>
+    set(produce((state: ProductsState) => {
+      state.reload = boolean;
     })),
   loadProducts: async (shopId: any, pageNum: number = 1, filterParams: undefined | string = '', sortParams: string | undefined = '') => {
     set({ isLoading: true, isError: false });
@@ -69,7 +76,7 @@ export const useProductsStore = create<ProductsState>((set) => ({
       set({ isLoading: false, isError: true });
     }
   },
-  handleSubmit: async (token) => {
+  handleSubmit: async (shopId, token ) => {
     const formData = new FormData();
     const state = useProductsStore.getState();
     const { inputValues } = state;
@@ -81,10 +88,14 @@ export const useProductsStore = create<ProductsState>((set) => ({
     formData.append('sale_status', 'true');
     formData.append('stock', String(inputValues.stock));
     formData.append('categoryId', String(inputValues.categoryId));
-    formData.append('shopId', '1');
+    formData.append('shopId', shopId.toString());
     if (inputValues.image) {
       formData.append('image', inputValues.image);
     }
+    console.log(formData)  
+      // Load products again to reflect the newly created product
+      const loadProducts = useProductsStore.getState().loadProducts;
+      loadProducts(shopId, 1, '', '');
     try {
       await createProduct(formData, token);
     } catch (error) {

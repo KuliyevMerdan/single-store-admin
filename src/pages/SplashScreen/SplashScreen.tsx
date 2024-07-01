@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUserStore } from "../../store/userStore";
 import SpinnerFull from "../../components/SpinnerFull/SpinnerFull";
-import retrieveLaunchParams from "../../helper/retrieveLaunchParams";
+import { retrieveLaunchParams } from "@tma.js/sdk-react";
+// import retrieveLaunchParams from "../../helper/retrieveLaunchParams";
 
 const SplashScreen = () => {
     const { initDataRaw } = retrieveLaunchParams();
@@ -10,6 +11,7 @@ const SplashScreen = () => {
     const fetchShopData = useUserStore((state) => state.fetchShopData);
 
     const userCredentialsLoading = useUserStore((state) => state.isLoading);
+    const shopLoadingSuccess = useUserStore((state) => state.shopLoadingSuccess);
     const userCredentialsError = useUserStore((state) => state.isError);
     const userCredentials = useUserStore((state) => state.userCredentials);
     const shopId = useUserStore((state) => state.shopId);
@@ -17,24 +19,35 @@ const SplashScreen = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (userCredentialsLoading) {
-            fetchUserData(initDataRaw);
-        }
-    }, [userCredentialsLoading]);
-
+        fetchUserData(initDataRaw);
+    }, []);
+    
     useEffect(() => {
-        if (userCredentialsError === false) {
-            fetchShopData(userCredentials.tenantId);
+        if (!userCredentialsError && userCredentialsLoading === false) {
+            fetchShopData(userCredentials.tenantId, userCredentials.accessToken);
         }
-    }, [userCredentialsError, userCredentials.tenantId]);
-
+    }, [userCredentialsLoading, userCredentialsError]);
+    
     useEffect(() => {
-        if (shopId !== 0) {
-            navigate('/dashboard');
-        } else {
-            navigate('/create-shop');
+        if (userCredentialsLoading === false && shopLoadingSuccess) {
+            if (shopId !== 0) {
+                navigate('/dashboard');
+            } else {
+                navigate('/createshop');
+            }
         }
-    }, [shopId]);
+    }, [userCredentialsLoading, shopLoadingSuccess, shopId]);
+    
+    
+    
+    
+    // useEffect(() => {
+    //     if (shopId !== 0) {
+    //         navigate('/dashboard');
+    //     } else {
+    //         navigate('/createshop');
+    //     }
+    // }, [shopId]);
 
     return (
         <>
