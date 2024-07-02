@@ -13,9 +13,9 @@ export const BannerSection = () => {
             type="section"
         >
              <Button
-                mode="gray"
                 size="s"
-                onClick={()=>navigate('/shop')}
+                onClick={()=>navigate('/shop')               
+                }
              >
             Edit
             </Button>

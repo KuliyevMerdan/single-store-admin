@@ -7,8 +7,8 @@ import { Icon28Close } from '@telegram-apps/telegram-ui/dist/icons/28/close';
 import { Product } from '../types/Product';
 import { updateProduct, deleteProduct, imageUrl } from '../api'; // Adjust the import path as needed
 import WebApp from '@twa-dev/sdk';
-import '@telegram-apps/telegram-ui/dist/styles.css';
 import { useProductsStore } from '../store/productStore';
+import '@telegram-apps/telegram-ui/dist/styles.css';
 
 export const CardSection = ({ product, token }: { product: Product, token: string }) => {
   const [productData, setProductData] = useState(product);
@@ -18,6 +18,14 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
   const { setReload } = useProductsStore();
 
   const handleInputChange = (key: keyof Product, value: string | number | File) => {
+    if (typeof value === 'number') {
+      if (value < 0) {
+        value = 0;
+      }
+      if (key === 'discount' && value > productData.price) {
+        value = productData.price;
+      }
+    }
     setProductData(prevData => ({
       ...prevData,
       [key]: value
@@ -26,7 +34,7 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
 
   useEffect(() => {
     const { name, stock, price, discount, description, categoryId } = productData;
-    setIsSaveDisabled(!name || !stock || !price || !discount || !description || !categoryId);
+    setIsSaveDisabled(!name || stock === undefined || price === undefined || discount === undefined || !description || !categoryId);
   }, [productData]);
 
   const handleSave = async () => {
@@ -42,9 +50,9 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
     if (productData.image instanceof File) {
       formData.append('image', productData.image);
     }
-      await updateProduct(productData.id, formData, token);
-      setReload(true);
-      console.log('Product updated successfully');
+    await updateProduct(productData.id, formData, token);
+    setReload(true);
+    console.log('Product updated successfully');
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -65,9 +73,9 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
       ],
     }, async (buttonId) => {
       if (buttonId === 'ok') {
-          await deleteProduct(productData.id, token);
-          console.log('Product deleted successfully');
-          setReload(true); // Trigger reload in Products component
+        await deleteProduct(productData.id, token);
+        console.log('Product deleted successfully');
+        setReload(true); // Trigger reload in Products component
       }
     });
   };
@@ -79,8 +87,8 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
       description={productData.description}
       style={{ padding: 25 }}
       after={
-        <Modal 
-          trigger={<Button size="s">Edit</Button>} 
+        <Modal
+          trigger={<Button size="s">Edit</Button>}
           header={<ModalHeader after={<ModalClose><Icon28Close style={{color: 'var(--tgui--plain_foreground)'}} /></ModalClose>}>Only iOS header</ModalHeader>}
         >
           <FileInput
@@ -97,15 +105,15 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
           )}
           <CategorySelect onSelect={(categoryId: any) => handleInputChange('categoryId', categoryId)} />
           <Input header="Product Name" value={productData.name} placeholder="Product name" onChange={e => handleInputChange('name', e.target.value)} />
-          <Input header="Stock" value={productData.stock} placeholder="Stock number" onChange={e => handleInputChange('stock', Number(e.target.value))} />
-          <Input header="Price" value={productData.price} placeholder="Dollars" onChange={e => handleInputChange('price', Number(e.target.value))} />
-          <Input header="Discount" value={productData.discount} placeholder="Discount" onChange={e => handleInputChange('discount', Number(e.target.value))} />
+          <Input type="number" min="0" header="Stock" value={productData.stock} placeholder="Stock number" onChange={e => handleInputChange('stock', Number(e.target.value))} />
+          <Input type="number" min="0" header="Price" value={productData.price} placeholder="Dollars" onChange={e => handleInputChange('price', Number(e.target.value))} />
+          <Input type="number" min="0" header="Discount" value={productData.discount} placeholder="Discount" onChange={e => handleInputChange('discount', Number(e.target.value))} />
+          <Input header="Discounted Price" value={productData.price - productData.discount} placeholder="Discounted Price" readOnly />
           <Input header="Description" value={productData.description} placeholder="Product description" max={200} onChange={e => handleInputChange('description', e.target.value)} />
           <ModalClose>
             <div style={{ display: 'flex', justifyContent: 'center', padding: 20 }}>
               <Button style={{ margin: 10 }} size="s" onClick={handleSave} disabled={isSaveDisabled}>Save</Button>
-              <Button style={{ margin: 10, backgroundColor: 'red' }} size="s" 
-              onClick={handleDelete}>Delete</Button>
+              <Button style={{ margin: 10, backgroundColor: 'red' }} size="s" onClick={handleDelete}>Delete</Button>
             </div>
           </ModalClose>
         </Modal>

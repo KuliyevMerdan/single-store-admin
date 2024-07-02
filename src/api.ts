@@ -40,10 +40,10 @@ export async function fetchAllShopData(tenantId: number, token: string) {
 export async function fetchProductsPage(shopId: string, pageNum: number = 1, filterParams: undefined | string = '', sortParams: string | undefined = ''){
 
     // let pageUrl = `https://dummyjson.com/products?limit=5&skip=${5*(pageNum-1)}`
-    let pageUrl = HOST + `/product/getlistbyshop/${shopId}?offset=${10*(pageNum-1)}&limit=10&sortBy=${sortParams.includes('price') ? 'price' : 'id'}&sortOrder=${sortParams.includes('desc') ? 'desc' : 'asc'}`
+    let pageUrl = HOST + `/product/getlistbyshop/${shopId}?offset=${4*(pageNum-1)}&limit=4&sortBy=${sortParams.includes('price') ? 'price' : 'id'}&sortOrder=${sortParams.includes('desc') ? 'desc' : 'asc'}`
     
     // let categoryUrl = url + `/category/${filterParams}?limit=10&skip=${10*(pageNum-1)}`
-    let categoryUrl = HOST + `/product/getlist/${filterParams}?limit=10&offset=${10*(pageNum-1)}&sortBy=${sortParams.includes('price') ? 'price' : 'id'}&sortOrder=${sortParams.includes('desc') ? 'desc' : 'asc'}`
+    let categoryUrl = HOST + `/product/getlist/${filterParams}?limit=4&offset=${4*(pageNum-1)}&sortBy=${sortParams.includes('price') ? 'price' : 'id'}&sortOrder=${sortParams.includes('desc') ? 'desc' : 'asc'}`
 
     
     if(filterParams !== ''){

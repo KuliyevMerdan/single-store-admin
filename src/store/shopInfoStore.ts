@@ -61,7 +61,7 @@ export const useShopStore = create(
           const shopInfo = await fetchShopInfo(shopId);
           set(produce((state: any) => {
             state.description = shopInfo.description;
-            state.avatarSrc = imageUrl + 'image/' + shopInfo.imageUrl;
+            state.avatarSrc = imageUrl + shopInfo.imageUrl;
             state.shopName = shopInfo.shopName;
             state.isLoading = false;
           }));

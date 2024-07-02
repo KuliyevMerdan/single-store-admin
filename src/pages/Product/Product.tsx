@@ -14,6 +14,8 @@ import WebApp from '@twa-dev/sdk';
 
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import './Product.css';
+import { InlineButtonsItem } from '@telegram-apps/telegram-ui/dist/components/Blocks/InlineButtons/components/InlineButtonsItem/InlineButtonsItem';
+import { IconCirclePlus } from '@tabler/icons-react';
 
 export const Products: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -39,8 +41,8 @@ export const Products: React.FC = () => {
   } = useProductsStore();
 
   useEffect(() => {
-    loadProducts(shopId, 1, '', '');
-  }, [loadProducts, shopId, reload]);
+    loadProducts(shopId, currentPage, '', '');
+  }, [loadProducts, currentPage, shopId, reload]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -57,11 +59,11 @@ export const Products: React.FC = () => {
   }, [isLoading, totalQuantity]);
 
   const handleProductSubmit = async () => {
-    if (inputValues.name && inputValues.stock && inputValues.price && inputValues.categoryId && inputValues.description && inputValues.image) {
+    if (inputValues.name && inputValues.stock >= 0 && inputValues.price > 0 && inputValues.categoryId && inputValues.description && inputValues.image) {
       await handleSubmit(shopId, token);
       setReload(true);
     } else {
-      WebApp.showAlert("Please fill out all fields.");
+      WebApp.showAlert("Please fill out all fields correctly.");
     }
   };
 
@@ -70,6 +72,22 @@ export const Products: React.FC = () => {
       setReload(false);
     }
   }, [reload]);
+
+  const handleInputChange = (key: any, value: number | string | File) => {
+    if (typeof value === 'number') {
+      if (value < 0) {
+        value = 0;
+      }
+      if (key === 'price' && value === 0) {
+        WebApp.showAlert("Price must be greater than zero.");
+        return;
+      }
+      if (key === 'discount' && value > inputValues.price) {
+        value = inputValues.price;
+      }
+    }
+    setInputValue(key, value);
+  };
 
   if (isLoading) {
     return <div>Loading...</div>;
@@ -87,7 +105,7 @@ export const Products: React.FC = () => {
             Error loading products
           </div>
         )}
-        <div className="pagination-section">
+        <div className="pagination-section" >
           <Pagination
             count={totalPages}
             boundaryCount={0}
@@ -97,16 +115,23 @@ export const Products: React.FC = () => {
           />
         </div>
       </Section>
-      <Section style={{ position: 'fixed', bottom: 20, left: '50%', transform: 'translateX(-50%)' }}>
+      <Section style={{ position: 'fixed', bottom: 20, left: '80%', borderRadius: 12, overflow: 'hidden' }}>
         <Modal
-          trigger={<Button size="l" stretched>Add a product</Button>}
+          trigger={
+          <InlineButtonsItem
+            onClick={() => { setImagePreviewUrl(null)}}
+            text="Add"
+            mode='bezeled'
+          >
+            <IconCirclePlus />
+          </InlineButtonsItem>}
           header={<ModalHeader after={<ModalClose><Icon28Close style={{ color: 'var(--tgui--plain_foreground)' }}/></ModalClose>}>Only iOS header</ModalHeader>}
         >
           <div style={{ display: 'flex', justifyContent: 'center', padding: 20 }}>
             <FileInput label="Add photo" onChange={handleFileChange} />
             {imagePreviewUrl && (
               <Image
-              style={{padding: 20}}
+                style={{ padding: 20 }}
                 src={imagePreviewUrl}
                 size={96}
                 fallbackIcon={<Icon28Close />}
@@ -115,9 +140,10 @@ export const Products: React.FC = () => {
           </div>
           <CategorySelectForCreate onSelect={(categoryId: number) => { setInputValue('categoryId', categoryId); }} />
           <Input header="Product Name" placeholder="Product name" onChange={e => setInputValue('name', e.target.value)} />
-          <Input header="Stock" placeholder="Stock number" onChange={e => setInputValue('stock', Number(e.target.value))} />
-          <Input header="Price" placeholder="Dollars" onChange={e => setInputValue('price', Number(e.target.value))} />
-          <Input header="Discount" placeholder="Discount" onChange={e => setInputValue('discount', Number(e.target.value))} />
+          <Input type="number" min="0" header="Stock" placeholder="Stock number" onChange={e => handleInputChange('stock', Number(e.target.value))} />
+          <Input type="number" min="0" header="Price" placeholder="Dollars" onChange={e => handleInputChange('price', Number(e.target.value))} />
+          <Input type="number" min="0" header="Discount" placeholder="Discount" onChange={e => handleInputChange('discount', Number(e.target.value))} />
+          <Input header="Discounted Price" value={inputValues.price - inputValues.discount} placeholder="Discounted Price" readOnly />
           <Input header="Description" placeholder="Product description" max={200} onChange={e => setInputValue('description', e.target.value)} />
           <ModalClose>
             <div style={{ display: 'flex', justifyContent: 'center', padding: 20 }}>
