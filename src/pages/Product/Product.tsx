@@ -100,7 +100,7 @@ export const Products: React.FC = () => {
       <Section style={{ position: 'fixed', bottom: 20, left: '50%', transform: 'translateX(-50%)' }}>
         <Modal
           trigger={<Button size="l" stretched>Add a product</Button>}
-          header={<ModalHeader after={<ModalClose><Icon28Close style={{ color: 'var(--tgui--plain_foreground)' }} /></ModalClose>}>Only iOS header</ModalHeader>}
+          header={<ModalHeader after={<ModalClose><Icon28Close style={{ color: 'var(--tgui--plain_foreground)' }}/></ModalClose>}>Only iOS header</ModalHeader>}
         >
           <div style={{ display: 'flex', justifyContent: 'center', padding: 20 }}>
             <FileInput label="Add photo" onChange={handleFileChange} />

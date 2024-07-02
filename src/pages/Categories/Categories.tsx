@@ -28,7 +28,7 @@ export const Categories = () => {
   }, [loadCategories, shopId]);
 
   const handleSubmit = async () => {
-    if (categoryValue) {
+    if (addValue) {
       const categoryData = {
         shopId,
         name: addValue,

@@ -12,8 +12,6 @@
   "dependencies": {
     "@tabler/icons-react": "^3.5.0",
     "@telegram-apps/telegram-ui": "^2.1.4",
-    "@tma.js/react-router-integration": "^4.0.2",
-    "@tma.js/sdk-react": "2.2.5",
     "@twa-dev/sdk": "^7.0.0",
     "@vitejs/plugin-basic-ssl": "^1.1.0",
     "@xelene/tgui": "^2.1.1",
@@ -25,7 +23,6 @@
     "zustand": "^4.5.3"
   },
   "devDependencies": {
-    "@tma.js/sdk-react": "^2.2.4",
     "@types/node": "^20.14.9",
     "@types/react": "^18.2.66",
     "@types/react-dom": "^18.2.22",

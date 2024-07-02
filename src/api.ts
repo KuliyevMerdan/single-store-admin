@@ -79,13 +79,9 @@ export const updateProduct = async (productId: any, formData: any, token: any) =
         body: formData
     })
     if(!response.ok){
-        // throw new Error(`Error updating cart: ${response.statusText}`)
         return 'error'
-    } else if(response.ok){
-        const data = await response.json()
-        console.log(response)
-        return data
-    }
+    } 
+    return true
 }
 
 export const createProduct = async (formData: any, token: any) => {
@@ -114,9 +110,7 @@ export const deleteProduct = async (productId: any, token: any) => {
     if(!response.ok){
         throw new Error(`Error updating cart: ${response.statusText}`)
     }
-    const data = await response.json()
-    console.log(response)
-    return data
+    return true
 }
 
 //Category api Requests
@@ -174,11 +168,8 @@ export const deleteCategory = async (categoryId: number, token: any) => {
     })
     if(!response.ok){
         return 'error'
-    } else if(response.ok){
-        const data = await response
-        console.log(response)
-        return data
-    }
+    } 
+    return true
 }
 
 //Shop api Requests

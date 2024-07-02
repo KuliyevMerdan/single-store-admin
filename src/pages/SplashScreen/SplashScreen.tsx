@@ -2,11 +2,13 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUserStore } from "../../store/userStore";
 import SpinnerFull from "../../components/SpinnerFull/SpinnerFull";
-import { retrieveLaunchParams } from "@tma.js/sdk-react";
+import WebApp from "@twa-dev/sdk"
+//import { retrieveLaunchParams } from "@twa.js/sdk-react";
 // import retrieveLaunchParams from "../../helper/retrieveLaunchParams";
 
 const SplashScreen = () => {
-    const { initDataRaw } = retrieveLaunchParams();
+    const initDataRaw = WebApp.initData
+    //const { initDataRaw } = retrieveLaunchParams();
     const fetchUserData = useUserStore((state) => state.fetchUserCredentials);
     const fetchShopData = useUserStore((state) => state.fetchShopData);
 

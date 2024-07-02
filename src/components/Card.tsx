@@ -42,13 +42,9 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
     if (productData.image instanceof File) {
       formData.append('image', productData.image);
     }
-
-    try {
       await updateProduct(productData.id, formData, token);
+      setReload(true);
       console.log('Product updated successfully');
-    } catch (error) {
-      console.error('Error updating product:', error);
-    }
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -93,6 +89,7 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
           />
           {imagePreviewUrl && (
             <Image
+              style={{padding: 20}}
               src={imagePreviewUrl}
               size={96}
               fallbackIcon={<Icon28Close />}
