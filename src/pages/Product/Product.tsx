@@ -1,7 +1,7 @@
 import React, { ChangeEvent, useEffect, useState } from 'react';
 import { List, Modal, Section, Button, Input, FileInput, Image, Pagination } from '@telegram-apps/telegram-ui';
 import { CardSection } from '../../components/Card';
-import { CategorySelectForCreate } from '../../components/CategorySelectForCreate';
+import { CategoryFilter } from '../../components/CategoryFilter';
 import { useNavigate } from 'react-router-dom';
 import { BackButton } from '@twa-dev/sdk/react';
 import { ModalHeader } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalHeader/ModalHeader';
@@ -16,10 +16,12 @@ import '@telegram-apps/telegram-ui/dist/styles.css';
 import './Product.css';
 import { InlineButtonsItem } from '@telegram-apps/telegram-ui/dist/components/Blocks/InlineButtons/components/InlineButtonsItem/InlineButtonsItem';
 import { IconCirclePlus } from '@tabler/icons-react';
+import { CategorySelect } from '../../components/CategorySelect';
 
 export const Products: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
 
   const navigate = useNavigate();
   const token = useUserStore((state) => state.userCredentials.accessToken);
@@ -41,8 +43,8 @@ export const Products: React.FC = () => {
   } = useProductsStore();
 
   useEffect(() => {
-    loadProducts(shopId, currentPage, '', '');
-  }, [loadProducts, currentPage, shopId, reload]);
+    loadProducts(shopId, currentPage, selectedCategory ? `categoryId=${selectedCategory}` : '', '');
+  }, [loadProducts, currentPage, shopId, reload, selectedCategory]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -96,6 +98,7 @@ export const Products: React.FC = () => {
   return (
     <List>
       <BackButton onClick={() => navigate('/dashboard')} />
+      <CategoryFilter onSelect={(categoryId: number) => { setSelectedCategory(categoryId); setCurrentPage(1); }} />
       <Section header="Manage Products">
         {products.map(product => (
           <CardSection key={product.id} product={product} token={token} />
@@ -105,7 +108,7 @@ export const Products: React.FC = () => {
             Error loading products
           </div>
         )}
-        <div className="pagination-section" >
+        <div className="pagination-section">
           <Pagination
             count={totalPages}
             boundaryCount={0}
@@ -118,13 +121,13 @@ export const Products: React.FC = () => {
       <Section style={{ position: 'fixed', bottom: 20, left: '80%', borderRadius: 12, overflow: 'hidden' }}>
         <Modal
           trigger={
-          <InlineButtonsItem
-            onClick={() => { setImagePreviewUrl(null)}}
-            text="Add"
-            mode='bezeled'
-          >
-            <IconCirclePlus />
-          </InlineButtonsItem>}
+            <InlineButtonsItem
+              onClick={() => { setImagePreviewUrl(null) }}
+              text="Add"
+              mode='bezeled'
+            >
+              <IconCirclePlus />
+            </InlineButtonsItem>}
           header={<ModalHeader after={<ModalClose><Icon28Close style={{ color: 'var(--tgui--plain_foreground)' }}/></ModalClose>}>Only iOS header</ModalHeader>}
         >
           <div style={{ display: 'flex', justifyContent: 'center', padding: 20 }}>
@@ -138,7 +141,7 @@ export const Products: React.FC = () => {
               />
             )}
           </div>
-          <CategorySelectForCreate onSelect={(categoryId: number) => { setInputValue('categoryId', categoryId); }} />
+          <CategorySelect isForCreate={true} onSelect={(categoryId: number) => { setInputValue('categoryId', categoryId); }} />
           <Input header="Product Name" placeholder="Product name" onChange={e => setInputValue('name', e.target.value)} />
           <Input type="number" min="0" header="Stock" placeholder="Stock number" onChange={e => handleInputChange('stock', Number(e.target.value))} />
           <Input type="number" min="0" header="Price" placeholder="Dollars" onChange={e => handleInputChange('price', Number(e.target.value))} />

@@ -103,7 +103,7 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
               fallbackIcon={<Icon28Close />}
             />
           )}
-          <CategorySelect onSelect={(categoryId: any) => handleInputChange('categoryId', categoryId)} />
+          <CategorySelect  isForCreate={false} onSelect={(categoryId: any) => handleInputChange('categoryId', categoryId)} />
           <Input header="Product Name" value={productData.name} placeholder="Product name" onChange={e => handleInputChange('name', e.target.value)} />
           <Input type="number" min="0" header="Stock" value={productData.stock} placeholder="Stock number" onChange={e => handleInputChange('stock', Number(e.target.value))} />
           <Input type="number" min="0" header="Price" value={productData.price} placeholder="Dollars" onChange={e => handleInputChange('price', Number(e.target.value))} />

@@ -3,10 +3,14 @@ import { fetchCategories } from "../api";
 import { Select, List } from "@telegram-apps/telegram-ui";
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import { useUserStore } from "../store/userStore";
-import './component.css'
+import './component.css';
 
+interface CategorySelectProps {
+  onSelect: (categoryId: number) => void;
+  isForCreate?: boolean;
+}
 
-export const CategorySelect = ({ onSelect }: { onSelect: (categoryId: number) => void }) => { 
+export const CategorySelect = ({ onSelect, isForCreate = false }: CategorySelectProps) => {
   const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
   const shopId = useUserStore((state) => state.shopId); 
   
@@ -33,6 +37,7 @@ export const CategorySelect = ({ onSelect }: { onSelect: (categoryId: number) =>
   return (
     <List>
       <Select header="Select Category" onChange={handleChange}>
+        {isForCreate && <option value="">Select a category</option>}
         {categories.map((category) => (
           <option key={category.id} value={category.id}>
             {category.name}

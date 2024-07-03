@@ -37,7 +37,7 @@ export async function fetchAllShopData(tenantId: number, token: string) {
     }
 }
 //Product api Requests
-export async function fetchProductsPage(shopId: string, pageNum: number = 1, filterParams: undefined | string = '', sortParams: string | undefined = ''){
+export async function fetchProductsPage(shopId: any, pageNum: number = 1, filterParams: undefined | string = '', sortParams: string | undefined = ''){
 
     // let pageUrl = `https://dummyjson.com/products?limit=5&skip=${5*(pageNum-1)}`
     let pageUrl = HOST + `/product/getlistbyshop/${shopId}?offset=${4*(pageNum-1)}&limit=4&sortBy=${sortParams.includes('price') ? 'price' : 'id'}&sortOrder=${sortParams.includes('desc') ? 'desc' : 'asc'}`

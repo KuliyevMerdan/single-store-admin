@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
-import { fetchCategories } from "../api";
-import { Select, List } from "@telegram-apps/telegram-ui";
-import { useUserStore } from "../store/userStore";
-import './component.css'
+import React, { useEffect, useState } from 'react';
+import { fetchCategories } from '../api';
+import { Select, List } from '@telegram-apps/telegram-ui';
+import '@telegram-apps/telegram-ui/dist/styles.css';
+import { useUserStore } from '../store/userStore';
 
-export const CategorySelectForCreate = ({ onSelect }: { onSelect: (categoryId: number) => void }) => { 
+export const CategoryFilter = ({ onSelect }: { onSelect: (categoryId: number) => void }) => {
   const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
-  const shopId = useUserStore((state) => state.shopId); 
-  
+  const shopId = useUserStore((state) => state.shopId);
+
   useEffect(() => {
     const loadCategories = async () => {
       try {
@@ -24,15 +24,14 @@ export const CategorySelectForCreate = ({ onSelect }: { onSelect: (categoryId: n
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedCategoryId = e.target.value;
-   //console.log('Selected Category ID:', selectedCategoryId);
+    console.log('Selected Category ID:', selectedCategoryId);
     onSelect(Number(selectedCategoryId));
   };
 
   return (
     <List>
-      <Select  header="Select Category" onChange={handleChange }
-      >
-        <option value="">Select a category</option>
+      <Select header="Filter by Category" onChange={handleChange}>
+        <option value="">All Categories</option>
         {categories.map((category) => (
           <option key={category.id} value={category.id}>
             {category.name}
