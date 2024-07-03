@@ -15,11 +15,14 @@ const SplashScreen = () => {
     const userCredentialsError = useUserStore((state) => state.isError);
     const userCredentials = useUserStore((state) => state.userCredentials);
     const shopId = useUserStore((state) => state.shopId);
+    const isPremium = WebApp.initDataUnsafe.user?.is_premium
 
     const navigate = useNavigate();
 
     useEffect(() => {
-        fetchUserData(initDataRaw);
+        if(isPremium){
+            fetchUserData(initDataRaw);
+        }
     }, []);
     
     useEffect(() => {
@@ -51,7 +54,16 @@ const SplashScreen = () => {
 
     return (
         <>
+        {
+            isPremium &&
             <SpinnerFull />
+        }
+        {
+            !isPremium &&
+            <h1 style={{ textAlign: 'center' }}>
+                You need to buy premium to open shop
+            </h1>
+        }
         </>
     );
 };
