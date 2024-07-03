@@ -94,8 +94,8 @@ export const useProductsStore = create<ProductsState>((set) => ({
     }
     console.log(formData)  
       // Load products again to reflect the newly created product
-      const loadProducts = useProductsStore.getState().loadProducts;
-      loadProducts(shopId, 1, '', '');
+    const loadProducts = useProductsStore.getState().loadProducts;
+    loadProducts(shopId, 1, '', '');
     try {
       await createProduct(formData, token);
     } catch (error) {

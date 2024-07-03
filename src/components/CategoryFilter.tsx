@@ -4,7 +4,7 @@ import { Select, List } from '@telegram-apps/telegram-ui';
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import { useUserStore } from '../store/userStore';
 
-export const CategoryFilter = ({ onSelect }: { onSelect: (categoryId: number) => void }) => {
+export const CategoryFilter = ({ selectedCategory, onSelect }: { selectedCategory: string; onSelect: (categoryId: number) => void }) => {
   const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
   const shopId = useUserStore((state) => state.shopId);
 
@@ -30,7 +30,7 @@ export const CategoryFilter = ({ onSelect }: { onSelect: (categoryId: number) =>
 
   return (
     <List>
-      <Select header="Filter by Category" onChange={handleChange}>
+      <Select header="Filter by Category" value={selectedCategory} onChange={handleChange}>
         <option value="">All Categories</option>
         {categories.map((category) => (
           <option key={category.id} value={category.id}>

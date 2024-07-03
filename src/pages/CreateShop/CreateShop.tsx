@@ -50,8 +50,9 @@ export const CreateShop = () => {
 
   return (
     <List>
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexDirection: 'column'}}>
       <label htmlFor="avatar-upload">
-        <Avatar size={96} src={imagePreviewUrl} style={{ marginBottom: '10px' }} />
+        <Avatar size={96} src={imagePreviewUrl} style={{ marginBottom: '10px', }}/>
       </label>
       <input 
         id="avatar-upload"
@@ -70,7 +71,7 @@ export const CreateShop = () => {
       >
         Add Logo
       </Button>
-
+      </div>
       <Section>  
         <Input
           status="focused"

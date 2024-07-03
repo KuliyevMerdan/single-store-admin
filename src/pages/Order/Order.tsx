@@ -29,6 +29,7 @@ const OrderManagement: React.FC = () => {
   } = useOrdersStore();
 
   useEffect(() => {
+    console.log(orders)
     fetchOrders(token, shopId);
   }, [fetchOrders, token]);
 

@@ -21,7 +21,7 @@ import { CategorySelect } from '../../components/CategorySelect';
 export const Products: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState('');
 
   const navigate = useNavigate();
   const token = useUserStore((state) => state.userCredentials.accessToken);
@@ -43,8 +43,14 @@ export const Products: React.FC = () => {
   } = useProductsStore();
 
   useEffect(() => {
-    loadProducts(shopId, currentPage, selectedCategory ? `categoryId=${selectedCategory}` : '', '');
+    loadProducts(shopId, currentPage, selectedCategory, '');
   }, [loadProducts, currentPage, shopId, reload, selectedCategory]);
+
+  useEffect(() => {
+    if (!isLoading) {
+      setTotalPages(Math.ceil(totalQuantity / 4));
+    }
+  }, [isLoading, totalQuantity, selectedCategory]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -53,12 +59,6 @@ export const Products: React.FC = () => {
       setImagePreviewUrl(URL.createObjectURL(file));
     }
   };
-
-  useEffect(() => {
-    if (!isLoading) {
-      setTotalPages(Math.ceil(totalQuantity / 4));
-    }
-  }, [isLoading, totalQuantity]);
 
   const handleProductSubmit = async () => {
     if (inputValues.name && inputValues.stock >= 0 && inputValues.price > 0 && inputValues.categoryId && inputValues.description && inputValues.image) {
@@ -98,7 +98,13 @@ export const Products: React.FC = () => {
   return (
     <List>
       <BackButton onClick={() => navigate('/dashboard')} />
-      <CategoryFilter onSelect={(categoryId: number) => { setSelectedCategory(categoryId); setCurrentPage(1); }} />
+      <CategoryFilter 
+        selectedCategory={selectedCategory} 
+        onSelect={(categoryId: number) => { 
+          setSelectedCategory(categoryId === 0 ? '' : categoryId.toString()); 
+          setCurrentPage(1); 
+        }} 
+      />
       <Section header="Manage Products">
         {products.map(product => (
           <CardSection key={product.id} product={product} token={token} />
