@@ -1,6 +1,8 @@
 //let HOST =  `http://192.168.77.255:8888`
-let HOST = `https://sma.tmstart.live:8888`
-let HOST_IMAGE = `https://sma.tmstart.live`
+// let HOST = `https://sma.tmstart.live:8888`
+// let HOST_IMAGE = `https://sma.tmstart.live`
+let HOST = `http://192.168.`
+ let HOST_IMAGE = `https://sma.tmstart.live`
 
 
 export async function loginUser(token: string) {
@@ -234,7 +236,7 @@ export const fetchOrderList = async (token: string, shopId: number) => {
   }
   
   export const fetchOrderItemsList = async (token: string, orderId: number) => {
-    const response = await fetch(`${HOST}/order/getList/item/${orderId}`, {
+    const response = await fetch(`${HOST}/order/getlist/item/${orderId}`, {
       method: 'GET',
       headers: { Authorization: `Bearer ${token}` },
     });

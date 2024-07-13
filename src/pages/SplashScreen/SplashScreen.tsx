@@ -52,6 +52,7 @@ const SplashScreen = () => {
     //     }
     // }, [shopId]);
 
+
     return (
         <>
         {

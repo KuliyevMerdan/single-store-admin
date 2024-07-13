@@ -8,9 +8,10 @@ import './component.css';
 interface CategorySelectProps {
   onSelect: (categoryId: number) => void;
   isForCreate?: boolean;
+  productdata: any
 }
 
-export const CategorySelect = ({ onSelect, isForCreate = false }: CategorySelectProps) => {
+export const CategorySelect = ({ onSelect, isForCreate = false, productdata }: CategorySelectProps) => {
   const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
   const shopId = useUserStore((state) => state.shopId); 
   
@@ -38,6 +39,11 @@ export const CategorySelect = ({ onSelect, isForCreate = false }: CategorySelect
     <List>
       <Select header="Select Category" onChange={handleChange}>
         {isForCreate && <option value="">Select a category</option>}
+        {!isForCreate && (
+          <option key={productdata.categoryId} value={productdata.categoryId}>
+            {categories.find((category) => category.id === productdata.categoryId)?.name}
+          </option>
+        )}
         {categories.map((category) => (
           <option key={category.id} value={category.id}>
             {category.name}

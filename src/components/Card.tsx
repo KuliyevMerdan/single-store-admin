@@ -91,6 +91,7 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
           trigger={<Button size="s">Edit</Button>}
           header={<ModalHeader after={<ModalClose><Icon28Close style={{color: 'var(--tgui--plain_foreground)'}} /></ModalClose>}>Only iOS header</ModalHeader>}
         >
+        <div style={{ display: 'flex', justifyContent: 'center', padding: 20 }}>
           <FileInput
             label="Add photo"
             onChange={handleFileChange}
@@ -103,7 +104,8 @@ export const CardSection = ({ product, token }: { product: Product, token: strin
               fallbackIcon={<Icon28Close />}
             />
           )}
-          <CategorySelect  isForCreate={false} onSelect={(categoryId: any) => handleInputChange('categoryId', categoryId)} />
+        </div>
+          <CategorySelect isForCreate={false} productdata={productData} onSelect={(categoryId: any) => handleInputChange('categoryId', categoryId)} />
           <Input header="Product Name" value={productData.name} placeholder="Product name" onChange={e => handleInputChange('name', e.target.value)} />
           <Input type="number" min="0" header="Stock" value={productData.stock} placeholder="Stock number" onChange={e => handleInputChange('stock', Number(e.target.value))} />
           <Input type="number" min="0" header="Price" value={productData.price} placeholder="Dollars" onChange={e => handleInputChange('price', Number(e.target.value))} />

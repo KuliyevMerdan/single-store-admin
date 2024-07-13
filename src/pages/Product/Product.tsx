@@ -147,7 +147,7 @@ export const Products: React.FC = () => {
               />
             )}
           </div>
-          <CategorySelect isForCreate={true} onSelect={(categoryId: number) => { setInputValue('categoryId', categoryId); }} />
+          <CategorySelect isForCreate={true} onSelect={(categoryId: number) => { setInputValue('categoryId', categoryId); } } productdata={undefined} />
           <Input header="Product Name" placeholder="Product name" onChange={e => setInputValue('name', e.target.value)} />
           <Input type="number" min="0" header="Stock" placeholder="Stock number" onChange={e => handleInputChange('stock', Number(e.target.value))} />
           <Input type="number" min="0" header="Price" placeholder="Dollars" onChange={e => handleInputChange('price', Number(e.target.value))} />
