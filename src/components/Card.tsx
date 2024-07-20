@@ -5,7 +5,7 @@ import { ModalClose } from '@telegram-apps/telegram-ui/dist/components/Overlays/
 import { ModalHeader } from '@telegram-apps/telegram-ui/dist/components/Overlays/Modal/components/ModalHeader/ModalHeader';
 import { Icon28Close } from '@telegram-apps/telegram-ui/dist/icons/28/close';
 import { Product } from '../types/Product';
-import { updateProduct, deleteProduct, imageUrl } from '../api'; // Adjust the import path as needed
+import { updateProduct, deleteProduct, imageUrl } from '../api/api'; // Adjust the import path as needed
 import WebApp from '@twa-dev/sdk';
 import { useProductsStore } from '../store/productStore';
 import '@telegram-apps/telegram-ui/dist/styles.css';

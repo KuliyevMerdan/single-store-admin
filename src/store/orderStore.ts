@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { produce } from 'immer';
-import { fetchOrderList, fetchOrderItemsList, acceptOrder, rejectOrder } from '../api';
+import { fetchOrderList, fetchOrderItemsList, acceptOrder, rejectOrder } from '../api/api';
 import { Order, OrderItem } from '../types/Order';
 
 interface OrdersState {

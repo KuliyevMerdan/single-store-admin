@@ -1,4 +1,4 @@
-import { Avatar, List, Section, Input, Textarea, Button } from "@telegram-apps/telegram-ui";
+import { Avatar, List, Section, Input,  Button } from "@telegram-apps/telegram-ui";
 import { useUserStore } from '../../store/userStore';
 import { useShopStore } from "../../store/shopInfoStore";
 import { IconUserCircle } from "@tabler/icons-react";
@@ -15,11 +15,12 @@ export const CreateShop = () => {
     setImagePreviewUrl,
   } = useShopStore();
   const token = useUserStore((state) => state.userCredentials.accessToken);
-  const tenantId = useUserStore((state) => state.userCredentials.tenantId);
+  const userId = useUserStore((state) => state.userCredentials.userId);
+ 
 
   const createSuccess = useShopStore((state) => state.createSuccess);
   const createdId = useShopStore((state) => state.createdId);
-  const setShopId = useUserStore((state) => state.setShopId);
+  const setShopId = useShopStore((state) => state.setShopId);
 
   const navigate = useNavigate();
 
@@ -38,7 +39,8 @@ export const CreateShop = () => {
     }
   };
   const handleShopSubmit = () => {
-    handleSubmit(token, tenantId);
+    handleSubmit(token, userId);
+    console.log("userCredentials is",useUserStore((state) => state.userCredentials))
   }
 
   useEffect(() => {
@@ -88,18 +90,21 @@ export const CreateShop = () => {
           onChange={(e) => setInputValue('location', e.target.value)}
         />
 
-        <Textarea
+        {/* <Textarea
           status="focused"
           header="Change Your Shop Description"
           style={{ display: "flex", width: '100%', height: '10em', marginBottom: '10px' }}
           placeholder="Shop Description"
           value={shopValues.description}
           onChange={(e) => setInputValue('description', e.target.value)}
-        />
+        /> */}
+        {/* <AutoResizableTextarea
+        
+        ></AutoResizableTextarea> */}
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
           <Button
-            size="s"
+            size="l"
           onClick={() => {handleShopSubmit()}}
           >
             Submit

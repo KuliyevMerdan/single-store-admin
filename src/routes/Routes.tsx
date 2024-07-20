@@ -1,0 +1,24 @@
+import { Categories } from "../pages/Categories/Categories";
+import { CreateShop } from "../pages/CreateShop/CreateShop";
+import { Dashboard } from "../pages/Dashboard/Dashboard";
+import OrderManagement from "../pages/Order/Order";
+import Products from "../pages/Product/Product";
+import { ShopInfo } from "../pages/ShopInfo/Shop";
+import { Location } from "../pages/ShopInfo/shopPages/Location";
+import SplashScreen from "../pages/SplashScreen/SplashScreen";
+import { Number } from "../pages/ShopInfo/shopPages/Number";
+import { UserName } from "../pages/ShopInfo/shopPages/UserName";
+
+export const routes = [
+    {path: '/' ,element: <SplashScreen/>},
+    {path: '/dashboard' ,element: <Dashboard/>},
+    {path: '/products' ,element: <Products/>},
+    {path: '/shop' ,element: <ShopInfo/>},
+    {path: '/categories' ,element: <Categories/>},
+    {path: '/orders' ,element: <OrderManagement/>},
+    {path: '/createshop' ,element: <CreateShop/>},
+    {path: '/number', element: <Number/>},
+    {path: '/username', element: <UserName/>},
+    {path: '/location', element: <Location/>},
+
+]

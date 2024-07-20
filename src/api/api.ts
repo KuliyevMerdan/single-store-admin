@@ -1,8 +1,8 @@
 //let HOST =  `http://192.168.77.255:8888`
 // let HOST = `https://sma.tmstart.live:8888`
-// let HOST_IMAGE = `https://sma.tmstart.live`
-let HOST = `http://192.168.`
- let HOST_IMAGE = `https://sma.tmstart.live`
+let HOST = `https://ecom-admin.test:444`
+// let HOST = `https://192.168.77.24:8888`
+let HOST_IMAGE = `https://ecom-admin.test:444`
 
 
 export async function loginUser(token: string) {
@@ -22,8 +22,8 @@ export async function loginUser(token: string) {
     }
 }
 
-export async function fetchAllShopData(tenantId: number, token: string) {
-    const response = await fetch(`${HOST}/shop/getall/${tenantId}`, {
+export async function fetchShopData(userId: number, token: string) {
+    const response = await fetch(`${HOST}/shop/get/${userId}`, {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
@@ -208,15 +208,15 @@ export const updateShop = async (shopId: any, formData: any, token: any) => {
     return data
 }
 
-export const fetchShopInfo = async (shopId: any) => {
-    const response = await fetch(`${HOST}/shop/get/${shopId}`)
-    if(!response.ok){
-        throw new Error(`Error updating cart: ${response.statusText}`)
-    }
-    const data = await response.json()
-    console.log(response)
-    return data
-}
+// export const fetchShopInfo = async (shopId: any) => {
+//     const response = await fetch(`${HOST}/shop/get/${shopId}`)
+//     if(!response.ok){
+//         throw new Error(`Error updating cart: ${response.statusText}`)
+//     }
+//     const data = await response.json()
+//     console.log(response)
+//     return data
+// }
 
 //image get
 export const imageUrl = `${HOST_IMAGE}/minio/`;

@@ -1,48 +1,59 @@
-import { useEffect } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Banner, Avatar, InlineButtons, List, Textarea, Button, Input, Tappable } from '@telegram-apps/telegram-ui';
-import { InlineButtonsItem } from '@telegram-apps/telegram-ui/dist/components/Blocks/InlineButtons/components/InlineButtonsItem/InlineButtonsItem';
+import { Banner, Avatar, List, Section, Cell } from '@telegram-apps/telegram-ui';
 import { BackButton } from '@twa-dev/sdk/react';
-import { IconCheck, IconEditCircle, IconUserCircle } from '@tabler/icons-react';
-
+import SpinnerFull from '../../components/SpinnerFull/SpinnerFull';
+import CustomInput from '../../components/CustomInput';
 import { useUserStore } from '../../store/userStore';
 import { useShopStore } from '../../store/shopInfoStore';
-import SpinnerFull from '../../components/SpinnerFull/SpinnerFull';
-
 import '@telegram-apps/telegram-ui/dist/styles.css';
+import AutoResizableTextarea from '../../components/ScaleTextarea';
+import BigButton from '../../components/BigButton/BigButton';
 
 export const ShopInfo = () => {
+  const [touched, setTouched] = useState(false);
+
   const {
     description,
     avatarSrc,
     shopName,
-    showInput,
-    loadShopInfo,
+    location,
+    handleNameUpdate,
+    handleDescriptionSubmit,
+    fetchShopData,
     handleImageUpload,
     handleDescriptionChange,
     handleNameChange,
-    handleNameUpdate,
-    handleButtonClick,
-    handleDescriptionSubmit,
     isLoading,
     isError,
+    shopId,
+    initialShopName,
+    initialDescription,
   } = useShopStore();
 
   const token = useUserStore((state) => state.userCredentials.accessToken);
-
-  const shopId = useUserStore((state) => state.shopId);
-
+  const userId = useUserStore((state) => state.userCredentials.userId);
 
   useEffect(() => {
-    loadShopInfo(shopId);
-  }, [loadShopInfo, shopId]);
+    fetchShopData(userId, token);
+  }, [fetchShopData, userId, token]);
 
-  const triggerImageUpload = () => {
-    const avatarUpload = document.getElementById('avatar-upload');
-    if (avatarUpload) {
-      avatarUpload.click();
+  useEffect(() => {
+    if (shopName !== initialShopName || description !== initialDescription) {
+      setTouched(true);
+    } else {
+      setTouched(false);
     }
-  };
+  }, [shopName, description, initialShopName, initialDescription]);
+
+  const handleSave = useCallback(() => {
+    if (shopName !== initialShopName) {
+      handleNameUpdate(shopId, shopName, token);
+    }
+    if (description !== initialDescription) {
+      handleDescriptionSubmit(shopId, description, token);
+    }
+  }, [shopName, initialShopName, description, initialDescription, handleNameUpdate, handleDescriptionSubmit, shopId, token]);
 
   const navigate = useNavigate();
 
@@ -51,68 +62,56 @@ export const ShopInfo = () => {
   }
 
   if (isError) {
-    return <div>Error loading shop info. Please try again later.</div>;
+    return <div>
+       <BackButton onClick={() => navigate('/dashboard')} />
+      Error loading shop info. Please try again later.
+      </div>;
+    
   }
 
   return (
     <>
-      <BackButton onClick={() => navigate('/dashboard')} />
-      <List>
-        <Banner
-          background={<img alt="Nasa streams" src="https://www.nasa.gov/wp-content/uploads/2023/10/streams.jpg?resize=1536,864" style={{ width: '100%' }} />}
-          header={shopName}
-          type="section"
-        >
-          <label htmlFor="avatar-upload">
-            <Avatar size={96} src={avatarSrc} />
-          </label>
-          <input
-            id="avatar-upload"
-            type="file"
-            accept="image/*"
-            style={{ display: 'none' }}
-            onChange={(event) => handleImageUpload(event, shopId, token)}
-          />
-        </Banner>
-
-        <InlineButtons mode="bezeled" style={{ padding: 25 }}>
-          <InlineButtonsItem text="Edit Name" onClick={handleButtonClick}>
-            <IconEditCircle />
-          </InlineButtonsItem>
-          <InlineButtonsItem text="Edit Logo" onClick={triggerImageUpload}>
-            <IconUserCircle />
-          </InlineButtonsItem>
-        </InlineButtons>
-
-        {showInput && (
-          <Input
-            status="focused"
-            header="Input"
-            placeholder="Shop Name"
-            value={shopName}
-            onChange={(e) => handleNameChange(e)}
-            after={<Tappable Component="div" style={{ display: 'flex' }} onClick={() => handleNameUpdate(shopId, shopName, token)}><IconCheck /></Tappable>}
-          />
-        )}
-        <Textarea
-          status="focused"
-          header="Change Your Shop Description"
-          style={{ display: 'flex', width: '100%', height: '10em' }}
-          placeholder="Shop Description"
-          value={description}
-          onChange={(e) => handleDescriptionChange(e)}
-        />
-
-        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <Button
-            style={{ width: '4em', marginRight: '1em', marginBottom: '1em' }}
-            Component="div"
-            onClick={() => handleDescriptionSubmit(shopId, description, token)}
+      <div>
+        <BackButton onClick={() => navigate('/dashboard')} />
+        <List className="overflow-x-hidden h-screen">
+          <Banner
+            background={<img alt="Nasa streams" src="https://www.nasa.gov/wp-content/uploads/2023/10/streams.jpg?resize=1536,864" style={{ width: '100%' }} />}
+            header={shopName}
+            type="section"
           >
-            <IconCheck />
-          </Button>
-        </div>
-      </List>
+          </Banner>
+          <Section header="Profile">
+            <CustomInput
+              type="text"
+              name="Shop Name"
+              placeholder="Shop Name"
+              value={shopName}
+              onChange={handleNameChange}
+            />
+            <AutoResizableTextarea
+              name="Shop Description"
+              placeholder="Shop Description"
+              value={description}
+              onChange={handleDescriptionChange}
+              maxHeight={200} // adjust as needed
+            />
+           
+          </Section>
+
+          <Section className='pt-3' header="Shop Info">
+            <Cell onClick={() => navigate('/location')} after={<p className="text-tg-link">{location}</p>}>
+              Location
+            </Cell>
+            <Cell onClick={() => navigate('/number')} after={<p className="text-tg-link">+99361224353</p>}>
+              Number
+            </Cell>
+            <Cell onClick={() => navigate('/username')} after={<p className="text-tg-link">@username</p>}>
+              Username
+            </Cell>
+          </Section>
+        </List>
+      </div>
+      <BigButton text="Save" touched={touched} handleSave={handleSave} />
     </>
   );
 };

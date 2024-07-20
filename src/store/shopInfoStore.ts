@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { produce } from 'immer';
-import { fetchShopInfo, updateShop, imageUrl, createShop } from '../api';
+import {  updateShop, imageUrl, createShop, fetchShopData } from '../api/api';
 
 
 export const useShopStore = create(
@@ -10,10 +10,13 @@ export const useShopStore = create(
       description: '',
       createdId: 0,
       avatarSrc: '',
-      shopName: '',
-      showInput: false,
+      shopName: '',      showInput: false,
+      phoneNumber: 0,
+      location: '',
+      initialShopName: '',
+      initialDescription: '',
       shopValues: {
-        tenantId: 0,
+        userId: 0,
         image: undefined,
         shopName: '',
         description: '',
@@ -23,9 +26,23 @@ export const useShopStore = create(
       isLoading: false,
       isError: false,
       createSuccess: false,
+      shopLoadingSuccess: false,
+      shopId: 0,
+      setShopId: (value: number) =>
+        set(produce((state: any) => {
+          state.shopId = value;
+        })),
       setDescription: (value: string) =>
         set(produce((state: any) => {
           state.description = value;
+        })),
+        setInitialDescription: (value: string) =>
+        set(produce((state: any) => {
+          state.initialDescription = value;
+        })),
+        setInitialShopName: (value: string) =>
+        set(produce((state: any) => {
+          state.initialName = value;
         })),
       setAvatarSrc: (value: any) =>
         set(produce((state: any) => {
@@ -55,21 +72,39 @@ export const useShopStore = create(
         set(produce((state: any) => {
           state.isError = value;
         })),
-      loadShopInfo: async (shopId: any) => {
+
+
+      fetchShopData: (userId: number, token: string) => {
         set({ isLoading: true, isError: false });
-        try {
-          const shopInfo = await fetchShopInfo(shopId);
-          set(produce((state: any) => {
-            state.description = shopInfo.description;
-            state.avatarSrc = imageUrl + shopInfo.imageUrl;
-            state.shopName = shopInfo.shopName;
-            state.isLoading = false;
-          }));
-        } catch (error) {
-          console.error('Error fetching shop info:', error);
-          set({ isLoading: false, isError: true });
-        }
-      },
+          fetchShopData(userId, token).then((response) => {
+             set(produce((state: any) => { 
+              state.shopId = response.id; 
+              state.description = response.description;
+              state.avatarSrc = imageUrl + response.imageUrl;
+              state.shopName = response.shopName;
+              state.location = response.location;
+              state.isLoading = false;
+              state.shopLoadingSuccess = true;
+              state.initialShopName = response.shopName;
+              state.initialDescription = response.description;
+            }))
+          });
+      } ,
+      // loadShopInfo: async (shopId: any) => {
+      //   set({ isLoading: true, isError: false });
+      //   try {
+      //     const shopInfo = await fetchShopInfo(shopId);
+      //     set(produce((state: any) => {
+      //       state.description = shopInfo.description;
+      //       state.avatarSrc = imageUrl + shopInfo.imageUrl;
+      //       state.shopName = shopInfo.shopName;
+      //       state.isLoading = false;
+      //     }));
+      //   } catch (error) {
+      //     console.error('Error fetching shop info:', error);
+      //     set({ isLoading: false, isError: true });
+      //   }
+      // },
       handleImageUpload: async (event: any, shopId: any, token: string) => {
         const file = event.target.files?.[0];
         if (file) {
@@ -123,12 +158,12 @@ export const useShopStore = create(
       handleButtonClick: () => {
         set(produce((state: any) => { state.showInput = !state.showInput }));
       },
-      handleSubmit: async (token: string, tenantId: number) => {
+      handleSubmit: async (token: string, userId: number) => {
         set({ isLoading: true, isError: false });
         const formData = new FormData();
         const state = useShopStore.getState();
         const { shopValues } = state;
-        formData.append('tenantId', String(tenantId));
+        formData.append('userId', String(userId));
         formData.append('shopName', shopValues.shopName);
         formData.append('description', shopValues.description);
         formData.append('location', shopValues.location);

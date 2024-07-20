@@ -5,7 +5,12 @@ import '@telegram-apps/telegram-ui/dist/styles.css';
 
 export const Dashboard = () => {
   return(
-    <List style={{ padding: 16}}>
+    <List
+    style={{
+      background: 'var(--tgui--secondary_bg_color)',
+      padding: 10
+    }}
+    >
       <Section >
         <BannerSection />
       </Section>    
@@ -13,6 +18,7 @@ export const Dashboard = () => {
        <CellSection />
       </Section>
     </List>
+
  )
 }
 

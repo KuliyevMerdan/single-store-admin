@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { produce } from 'immer';
-import { deleteCategory, fetchCategories } from '../api';
+import { deleteCategory, fetchCategories } from '../api/api';
 
 interface Category {
   id: number;

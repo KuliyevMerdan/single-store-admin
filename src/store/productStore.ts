@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { produce } from 'immer';
-import { fetchProductsPage, createProduct } from '../api';
+import { fetchProductsPage, createProduct } from '../api/api';
 import { Product } from '../types/Product';
 
 interface InputValues {

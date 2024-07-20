@@ -3,18 +3,19 @@ import { useNavigate } from "react-router-dom";
 import { useUserStore } from "../../store/userStore";
 import SpinnerFull from "../../components/SpinnerFull/SpinnerFull";
 import WebApp from "@twa-dev/sdk"
+import { useShopStore } from "../../store/shopInfoStore";
 
 
 const SplashScreen = () => {
     const initDataRaw = WebApp.initData
     const fetchUserData = useUserStore((state) => state.fetchUserCredentials);
-    const fetchShopData = useUserStore((state) => state.fetchShopData);
+    const fetchShopData = useShopStore((state) => state.fetchShopData);
 
     const userCredentialsLoading = useUserStore((state) => state.isLoading);
-    const shopLoadingSuccess = useUserStore((state) => state.shopLoadingSuccess);
+    const shopLoadingSuccess = useShopStore((state) => state.shopLoadingSuccess);
     const userCredentialsError = useUserStore((state) => state.isError);
     const userCredentials = useUserStore((state) => state.userCredentials);
-    const shopId = useUserStore((state) => state.shopId);
+    const shopId = useShopStore((state) => state.shopId);
     const isPremium = WebApp.initDataUnsafe.user?.is_premium
 
     const navigate = useNavigate();
@@ -27,7 +28,7 @@ const SplashScreen = () => {
     
     useEffect(() => {
         if (!userCredentialsError && userCredentialsLoading === false) {
-            fetchShopData(userCredentials.tenantId, userCredentials.accessToken);
+            fetchShopData(userCredentials.userId, userCredentials.accessToken);
         }
     }, [userCredentialsLoading, userCredentialsError]);
     
@@ -41,17 +42,6 @@ const SplashScreen = () => {
         }
     }, [userCredentialsLoading, shopLoadingSuccess, shopId]);
     
-    
-    
-    
-    // useEffect(() => {
-    //     if (shopId !== 0) {
-    //         navigate('/dashboard');
-    //     } else {
-    //         navigate('/createshop');
-    //     }
-    // }, [shopId]);
-
 
     return (
         <>

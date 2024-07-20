@@ -8,9 +8,10 @@ import { useNavigate } from 'react-router-dom';
 import { BackButton } from '@twa-dev/sdk/react';
 import { useCategoriesStore } from '../../store/categoriesStore';
 import { useUserStore } from '../../store/userStore'; // adjust the import based on your file structure
-import { createCategory, updateCategory } from '../../api';
+import { createCategory, updateCategory } from '../../api/api';
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import WebApp from '@twa-dev/sdk';
+import { useShopStore } from '../../store/shopInfoStore';
 
 export const Categories = () => {
   const [categoryValue, setCategoryValue] = useState('');
@@ -18,7 +19,7 @@ export const Categories = () => {
   //const [addValue, setAddValue] = useState('');
   const navigate = useNavigate();
   const token = useUserStore((state) => state.userCredentials.accessToken);
-  const shopId = useUserStore((state) => state.shopId);
+  const shopId = useShopStore((state) => state.shopId);
   const deleteCategory = useCategoriesStore((state) => state.deleteCategory);
 
   let addValue = categoryValue;

@@ -1,8 +1,12 @@
 import { ReactNode } from 'react';
-import { Cell, IconContainer, List } from '@telegram-apps/telegram-ui';
+import { Cell, Divider, IconContainer, List } from '@telegram-apps/telegram-ui';
 import { useNavigate } from 'react-router-dom';
-import {  IconBrandSuperhuman, IconCategoryPlus,  IconPackageExport, IconShoppingBag } from '@tabler/icons-react';
 import '@telegram-apps/telegram-ui/dist/styles.css';
+import Shop from '../assets/shop.svg'
+import CategoriesSvg from '../assets/categories.svg';
+import ProductSvg from '../assets/product.svg';
+import OrderSvg from '../assets/order.svg';
+
 
 
 type CellProps = {
@@ -16,30 +20,26 @@ type CellProps = {
   const cells: CellProps[] = [
     {
       id: 1,
-      icon: < IconShoppingBag/>,
+      icon:  <Shop />,
       text: 'Shop Management',
-      subtitle: 'Manage your shop settings',
       link: '/shop'
       },
       {
         id: 2,
-        icon: <IconCategoryPlus/>,
+        icon: <CategoriesSvg/>,
         text: 'Categories',
-        subtitle: 'Manage product categories',
        link: '/categories'
       },
       {
          id: 3,
-        icon: <IconBrandSuperhuman />,
+        icon: <ProductSvg />,
         text: 'Products',
-        subtitle: 'Manage your products',
         link: '/products'
       },
       {
         id: 4,
-        icon: <IconPackageExport/>,
+        icon: <OrderSvg/>,
         text: 'Orders',
-        subtitle: 'Manage customer orders',
         link: '/orders'
       }
   ];
@@ -48,16 +48,18 @@ type CellProps = {
       const navigate = useNavigate();        
     return (
       <List>
-          {cells.map((cell) => (
-        <Cell
-          className='cell'
-          key={cell.id}
-          before={<IconContainer>{cell.icon}</IconContainer>}
-          subtitle={cell.subtitle}
-          onClick={()=>{navigate(cell.link)}}
-        >
-          {cell.text}
-        </Cell>
+          {cells.map((cell) => (   
+            <div>
+              <Cell style={{height: '48px'}}
+              className='cell'
+              key={cell.id}
+              before={<IconContainer>{cell.icon}</IconContainer>}
+              onClick={()=>{navigate(cell.link)}}
+            >
+              {cell.text}
+            </Cell>
+            <Divider />
+            </div>    
       ))}
     </List>
   )

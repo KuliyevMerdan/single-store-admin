@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchCategories } from "../api";
+import { fetchCategories } from "../api/api";
 import { Select, List } from "@telegram-apps/telegram-ui";
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import { useUserStore } from "../store/userStore";
