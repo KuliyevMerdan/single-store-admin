@@ -13,10 +13,8 @@ export const Dashboard = () => {
     >
       <Section >
         <BannerSection />
-      </Section>    
-      <Section >
-       <CellSection />
-      </Section>
+      </Section >    
+       <CellSection  />
     </List>
 
  )

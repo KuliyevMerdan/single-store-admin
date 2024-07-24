@@ -8,6 +8,8 @@ import { Location } from "../pages/ShopInfo/shopPages/Location";
 import SplashScreen from "../pages/SplashScreen/SplashScreen";
 import { Number } from "../pages/ShopInfo/shopPages/Number";
 import { UserName } from "../pages/ShopInfo/shopPages/UserName";
+import { AddCategory } from "../pages/Categories/categoryPages/AddCategory";
+import { EditCategory } from "../pages/Categories/categoryPages/EditCategory";
 
 export const routes = [
     {path: '/' ,element: <SplashScreen/>},
@@ -20,5 +22,6 @@ export const routes = [
     {path: '/number', element: <Number/>},
     {path: '/username', element: <UserName/>},
     {path: '/location', element: <Location/>},
-
+    {path: '/addcategory', element: <AddCategory/>},
+    {path: '/editcategory/:id', element: <EditCategory/>},
 ]

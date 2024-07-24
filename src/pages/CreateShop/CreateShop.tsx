@@ -1,4 +1,4 @@
-import { Avatar, List, Section, Input,  Button } from "@telegram-apps/telegram-ui";
+import { Avatar, List, Section, Input,  Button, Textarea } from "@telegram-apps/telegram-ui";
 import { useUserStore } from '../../store/userStore';
 import { useShopStore } from "../../store/shopInfoStore";
 import { IconUserCircle } from "@tabler/icons-react";
@@ -90,14 +90,14 @@ export const CreateShop = () => {
           onChange={(e) => setInputValue('location', e.target.value)}
         />
 
-        {/* <Textarea
+        <Textarea
           status="focused"
           header="Change Your Shop Description"
           style={{ display: "flex", width: '100%', height: '10em', marginBottom: '10px' }}
           placeholder="Shop Description"
           value={shopValues.description}
           onChange={(e) => setInputValue('description', e.target.value)}
-        /> */}
+        />
         {/* <AutoResizableTextarea
         
         ></AutoResizableTextarea> */}

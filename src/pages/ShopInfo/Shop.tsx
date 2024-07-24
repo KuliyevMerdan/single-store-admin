@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Banner, Avatar, List, Section, Cell } from '@telegram-apps/telegram-ui';
+import { Banner, Section, Cell } from '@telegram-apps/telegram-ui';
 import { BackButton } from '@twa-dev/sdk/react';
 import SpinnerFull from '../../components/SpinnerFull/SpinnerFull';
 import CustomInput from '../../components/CustomInput';
@@ -15,13 +15,11 @@ export const ShopInfo = () => {
 
   const {
     description,
-    avatarSrc,
     shopName,
     location,
     handleNameUpdate,
     handleDescriptionSubmit,
     fetchShopData,
-    handleImageUpload,
     handleDescriptionChange,
     handleNameChange,
     isLoading,
@@ -71,9 +69,7 @@ export const ShopInfo = () => {
 
   return (
     <>
-      <div>
         <BackButton onClick={() => navigate('/dashboard')} />
-        <List className="overflow-x-hidden h-screen">
           <Banner
             background={<img alt="Nasa streams" src="https://www.nasa.gov/wp-content/uploads/2023/10/streams.jpg?resize=1536,864" style={{ width: '100%' }} />}
             header={shopName}
@@ -109,8 +105,7 @@ export const ShopInfo = () => {
               Username
             </Cell>
           </Section>
-        </List>
-      </div>
+
       <BigButton text="Save" touched={touched} handleSave={handleSave} />
     </>
   );

@@ -19,6 +19,6 @@ export const Location = () => {
                 >
                 </CustomInput>
             </Section>
-            </List>
+        </List>
         );     
 }

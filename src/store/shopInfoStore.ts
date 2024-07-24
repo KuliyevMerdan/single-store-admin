@@ -76,20 +76,35 @@ export const useShopStore = create(
 
       fetchShopData: (userId: number, token: string) => {
         set({ isLoading: true, isError: false });
-          fetchShopData(userId, token).then((response) => {
-             set(produce((state: any) => { 
-              state.shopId = response.id; 
-              state.description = response.description;
-              state.avatarSrc = imageUrl + response.imageUrl;
-              state.shopName = response.shopName;
-              state.location = response.location;
-              state.isLoading = false;
-              state.shopLoadingSuccess = true;
-              state.initialShopName = response.shopName;
-              state.initialDescription = response.description;
-            }))
+        fetchShopData(userId, token).then((response) => {
+            set(produce((state: any) => {
+                if (!response.error) {
+                      // If valid shop data is received
+                      state.shopId = response.id;
+                      state.description = response.description;
+                      state.avatarSrc = imageUrl + response.imageUrl;
+                      state.shopName = response.shopName;
+                      state.location = response.location;
+                      state.shopLoadingSuccess = true;
+                      state.initialShopName = response.shopName;
+                      state.initialDescription = response.description;
+                  } else {
+                      // Handle errors based on the error code
+                      if (response.error === "NO_ROWS" || "BAD_REQUEST") {
+                          state.shopId = 0;
+                          state.shopLoadingSuccess = true;
+                      }       
+                  }
+                  state.isLoading = false;
+              }));
+          }).catch((error) => {
+              // Handle any additional errors that may occur during the fetch
+              set({ isLoading: false, isError: true });
+              console.error("Error fetching shop data:", error);
           });
-      } ,
+      },
+      
+      
       // loadShopInfo: async (shopId: any) => {
       //   set({ isLoading: true, isError: false });
       //   try {

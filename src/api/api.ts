@@ -1,8 +1,8 @@
 //let HOST =  `http://192.168.77.255:8888`
 // let HOST = `https://sma.tmstart.live:8888`
-let HOST = `https://ecom-admin.test:444`
+let HOST = `https://backend.localhost:8888`
 // let HOST = `https://192.168.77.24:8888`
-let HOST_IMAGE = `https://ecom-admin.test:444`
+let HOST_IMAGE = `https://backend.localhost:8888`
 
 
 export async function loginUser(token: string) {
@@ -23,21 +23,54 @@ export async function loginUser(token: string) {
 }
 
 export async function fetchShopData(userId: number, token: string) {
-    const response = await fetch(`${HOST}/shop/get/${userId}`, {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
+    try {
+        const response = await fetch(`${HOST}/shop/get/${userId}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        if (!response.ok) {
+            // Check if response status is 400 Bad Request
+            if (response.status === 400) {
+                const errorText = await response.text();
+
+                // Check if the response text is exactly "sql: no rows in result set"
+                if (errorText === "sql: no rows in result set") {
+                    // Handle the specific case where no rows are returned
+                    console.error("No shop found for user.");
+                    return { error: "NO_ROWS" }; // Return a specific error code or message
+                }
+
+                // Handle other types of bad request errors
+                console.error("Bad request error:", errorText);
+                return { error: "BAD_REQUEST", details: errorText };
+            }
+
+            // Handle other HTTP errors
+            console.error("HTTP error:", response.status, response.statusText);
+            return { error: "HTTP_ERROR", status: response.status };
         }
-    })
-    if(!response.ok){
-        return 'error'
-    } else if(response.ok){
-        const data = await response.json()
-        console.log(response)
-        return data
+
+        const data = await response.json();
+        console.log("Fetched shop data:", data);
+
+        // Check if data is empty or invalid in other ways
+        if (!data || !data.id) {
+            console.error("Invalid shop data received.");
+            return { error: "INVALID_DATA" }; // Return an error if data is invalid
+        }
+
+        return data; // Return the valid shop data
+    } catch (error) {
+        console.error("Error while fetching shop data:", error);
+        return { error: "FETCH_ERROR" }; // Return an error code for fetch errors
     }
 }
+
+
 //Product api Requests
 export async function fetchProductsPage(shopId: any, pageNum: number = 1, filterParams: undefined | string = '', sortParams: string | undefined = ''){
 
@@ -160,19 +193,29 @@ export const updateCategory = async (categoryId: number, formData: {name: string
     return true;
 };
 
-export const deleteCategory = async (categoryId: number, token: any) => {
-    const response = await fetch(`${HOST}/category/delete/${categoryId}`, {
+export const deleteCategory = async (categoryId: number, token: string) => {
+    try {
+      const response = await fetch(`${HOST}/category/delete/${categoryId}`, {
         method: 'DELETE',
         headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-        }
-    })
-    if(!response.ok){
-        return 'error'
-    } 
-    return true
-}
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+  
+      if (!response.ok) {
+        // Parse and return the error message if available
+        const errorData = await response.json();
+        return { success: false, error: errorData.message || 'Failed to delete category' };
+      }
+  
+      return { success: true };
+    } catch (error) {
+      console.error('Network error:', error);
+      return { success: false, error: 'Network error occurred' };
+    }
+  };
+  
 
 //Shop api Requests
 export const createShop = async (formData: any, token: any) => {
@@ -248,7 +291,7 @@ export const fetchOrderList = async (token: string, shopId: number) => {
   }
   
   export const acceptOrder = async (orderId: number, token: string) => {
-    const response = await fetch(`${HOST}/order/accept/${orderId}`, {
+    const response = await  fetch(`${HOST}/order/accept/${orderId}`, {
       method: 'PATCH',
       headers: {
         'Authorization': `Bearer ${token}`
