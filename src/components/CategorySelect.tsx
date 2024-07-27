@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
 import { fetchCategories } from "../api/api";
-import { Select, List } from "@telegram-apps/telegram-ui";
+import { Select } from "@telegram-apps/telegram-ui";
+import { useShopStore } from "../store/shopInfoStore";
 import '@telegram-apps/telegram-ui/dist/styles.css';
-import { useUserStore } from "../store/userStore";
 import './component.css';
 
 interface CategorySelectProps {
   onSelect: (categoryId: number) => void;
   isForCreate?: boolean;
-  productdata: any
+  productData: any
 }
 
-export const CategorySelect = ({ onSelect, isForCreate = false, productdata }: CategorySelectProps) => {
+export const CategorySelect = ({ onSelect, isForCreate = false, productData }: CategorySelectProps) => {
   const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
-  const shopId = useUserStore((state) => state.shopId); 
+  const shopId = useShopStore((state) => state.shopId); 
   
   useEffect(() => {
     const loadCategories = async () => {
@@ -36,12 +36,11 @@ export const CategorySelect = ({ onSelect, isForCreate = false, productdata }: C
   };
 
   return (
-    <List>
       <Select header="Select Category" onChange={handleChange}>
         {isForCreate && <option value="">Select a category</option>}
         {!isForCreate && (
-          <option key={productdata.categoryId} value={productdata.categoryId}>
-            {categories.find((category) => category.id === productdata.categoryId)?.name}
+          <option key={productData.categoryId} value={productData.categoryId}>
+            {categories.find((category) => category.id === productData.categoryId)?.name}
           </option>
         )}
         {categories.map((category) => (
@@ -50,6 +49,5 @@ export const CategorySelect = ({ onSelect, isForCreate = false, productdata }: C
           </option>
         ))}
       </Select>
-    </List>
   );
 };

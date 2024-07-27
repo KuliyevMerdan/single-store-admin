@@ -9,11 +9,12 @@ import { BackButton } from '@twa-dev/sdk/react';
 import { useUserStore } from '../../store/userStore';
 import { useOrdersStore } from '../../store/orderStore';
 import { Order } from '../../types/Order'; // Ensure types are imported
+import { useShopStore } from '../../store/shopInfoStore';
 
 const OrderManagement: React.FC = () => {
   const navigate = useNavigate();
   const token = useUserStore((state) => state.userCredentials.accessToken);
-  const shopId = useUserStore((state) => state.shopId);
+  const shopId = useShopStore((state) => state.shopId);
   const {
     selectedSegment,
     orders,

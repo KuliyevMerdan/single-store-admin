@@ -1,8 +1,6 @@
 //let HOST =  `http://192.168.77.255:8888`
 // let HOST = `https://sma.tmstart.live:8888`
 let HOST = `https://backend.localhost:8888`
-// let HOST = `https://192.168.77.24:8888`
-let HOST_IMAGE = `https://backend.localhost:8888`
 
 
 export async function loginUser(token: string) {
@@ -148,6 +146,17 @@ export const deleteProduct = async (productId: any, token: any) => {
     return true
 }
 
+export const fetchProductById = async (productId:  any) => {
+    const response =await fetch(`${HOST}/product/get/${productId}`, {
+        method: 'GET',
+    })
+    if(!response.ok){
+        throw new Error(`Error on geting product with id of ${productId}`)
+    }
+    const data = response.json()
+    return data
+} 
+
 //Category api Requests
 export const fetchCategories = async (shopId: number ) => {
     const response = await fetch(`${HOST}/category/getall/${shopId}`)
@@ -262,7 +271,7 @@ export const updateShop = async (shopId: any, formData: any, token: any) => {
 // }
 
 //image get
-export const imageUrl = `${HOST_IMAGE}/minio/`;
+export const imageUrl = `${HOST}/minio/`;
 
 
 //Order api Requests

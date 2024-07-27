@@ -1,12 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { fetchCategories } from '../api/api';
-import { Select, List } from '@telegram-apps/telegram-ui';
+import { Cell, Section } from '@telegram-apps/telegram-ui';
 import '@telegram-apps/telegram-ui/dist/styles.css';
-import { useUserStore } from '../store/userStore';
+import { useShopStore } from '../store/shopInfoStore';
 
-export const CategoryFilter = ({ selectedCategory, onSelect }: { selectedCategory: string; onSelect: (categoryId: number) => void }) => {
-  const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
-  const shopId = useUserStore((state) => state.shopId);
+interface Category {
+  id: string;
+  name: string;
+}
+
+interface CategoryFilterProps {
+  selectedCategory: string;
+  onSelect: (categoryId: number) => void;
+}
+
+export const CategoryFilter: React.FC<CategoryFilterProps> = ({ selectedCategory, onSelect }) => {
+  const [categories, setCategories] = useState<Category[]>([]);
+  const shopId = useShopStore((state) => state.shopId);
 
   useEffect(() => {
     const loadCategories = async () => {
@@ -22,22 +32,17 @@ export const CategoryFilter = ({ selectedCategory, onSelect }: { selectedCategor
     loadCategories();
   }, [shopId]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const selectedCategoryId = e.target.value;
-    console.log('Selected Category ID:', selectedCategoryId);
-    onSelect(Number(selectedCategoryId));
-  };
-
   return (
-    <List>
-      <Select header="Filter by Category" value={selectedCategory} onChange={handleChange}>
-        <option value="">All Categories</option>
+    <Section header="Filter by Category">
         {categories.map((category) => (
-          <option key={category.id} value={category.id}>
+          <Cell
+            key={category.id}
+            onClick={() => onSelect(Number(category.id))}
+            selected={selectedCategory === category.id}
+          >
             {category.name}
-          </option>
+          </Cell>
         ))}
-      </Select>
-    </List>
+    </Section>
   );
 };

@@ -91,7 +91,7 @@ export const ShopInfo = () => {
               onChange={handleDescriptionChange}
               maxHeight={200} // adjust as needed
             />
-           
+          
           </Section>
 
           <Section className='pt-3' header="Shop Info">
