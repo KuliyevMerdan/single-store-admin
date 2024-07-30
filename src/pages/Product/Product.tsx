@@ -1,17 +1,11 @@
 import React, { ChangeEvent, useEffect, useState } from 'react';
-import { List, Pagination, Section, SegmentedControl } from '@telegram-apps/telegram-ui';
-
+import { List, Pagination, Section, SegmentedControl, Spinner } from '@telegram-apps/telegram-ui';
 import { CardSection } from '../../components/Card';
 import { CategoryFilter } from '../../components/CategoryFilter';
-
 import { useShopStore } from '../../store/shopInfoStore';
 import { useProductsStore } from '../../store/productStore';
-
-
 import { useNavigate } from 'react-router-dom';
-
 import { BackButton } from '@twa-dev/sdk/react';
-
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import './Product.css';
 import { SegmentedControlItem } from '@telegram-apps/telegram-ui/dist/components/Navigation/SegmentedControl/components/SegmentedControlItem/SegmentedControlItem';
@@ -22,9 +16,6 @@ export const Products: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [selectedCategory, setSelectedCategory] = useState('');
-
-
-
   const [segment, setSegment] = useState("all");
 
   const navigate = useNavigate();
@@ -40,10 +31,16 @@ export const Products: React.FC = () => {
     setSelectedCategoryId
   } = useProductsStore();
 
+  // Load products when segment, category, or page changes
   useEffect(() => {
-    if(segment === "all"){
+    if(segment === "all") {
       loadProducts(shopId, currentPage, '', '');
-    } else {
+    }
+  }, [loadProducts, currentPage, shopId, segment]);
+
+  // Fetch categories when the segment changes to "other"
+  useEffect(() => {
+    if(segment === "other") {
       const loadCategories = async () => {
         try {
           const data = await fetchCategories(shopId);
@@ -52,18 +49,17 @@ export const Products: React.FC = () => {
           console.error('Failed to fetch categories:', error);
         }
       };
-  
+
       loadCategories();
     }
-    
-  }, [loadProducts, currentPage, shopId, reload, selectedCategory]);
+  }, [segment, shopId, reload]);
 
+  // Update total pages when products are loaded
   useEffect(() => {
     if (!isLoading) {
       setTotalPages(Math.ceil(totalQuantity / 4));
     }
-  }, [isLoading, totalQuantity, selectedCategory]);
-
+  }, [isLoading, totalQuantity]);
 
   const handleSegmentChange = (segment: string) => {
     setSegment(segment);
@@ -72,12 +68,13 @@ export const Products: React.FC = () => {
   };
 
   const handleCategorySelect = (categoryId: number) => {
-    setSelectedCategory(categoryId === 0 ? '' : categoryId.toString());
-    setCurrentPage(1);
+    if (categoryId !== 0) {
+      navigate(`/productsbycategory/${categoryId}`);
+    }
   };
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <div className='flex justify-center items-center h-screen'><Spinner size='l' /></div>;
   }
 
   return (
@@ -85,22 +82,21 @@ export const Products: React.FC = () => {
       <BackButton onClick={() => navigate('/dashboard')} />
 
       <div className='m-3'>
-      <SegmentedControl className='bg-tg-bg'>
-        <SegmentedControlItem
-          onClick={() => handleSegmentChange("all")}
-          selected={segment === "all"}
-        >
-          All Products
-        </SegmentedControlItem>
-        <SegmentedControlItem
-        onClick={() => handleSegmentChange("other")}
-          selected={segment === "other"}
-        >
-          By Categories
-        </SegmentedControlItem>
-      </SegmentedControl>
+        <SegmentedControl className='bg-tg-bg'>
+          <SegmentedControlItem
+            onClick={() => handleSegmentChange("all")}
+            selected={segment === "all"}
+          >
+            All Products
+          </SegmentedControlItem>
+          <SegmentedControlItem
+            onClick={() => handleSegmentChange("other")}
+            selected={segment === "other"}
+          >
+            By Categories
+          </SegmentedControlItem>
+        </SegmentedControl>
       </div>
-
 
       <Section>
         {segment === 'all' && products.map(product => (
@@ -113,28 +109,32 @@ export const Products: React.FC = () => {
             onSelect={handleCategorySelect}
           />
         )}
-
-        {segment === 'other' && selectedCategory && products.map(product => (
-          <CardSection key={product.id} product={product} />
-        ))}
       </Section>
 
-        {isError && (
-          <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--tg-theme-text-color)' }}>
-            Error loading products
-          </div>
-        )}
-
-        <div className="pagination-section">
-          <Pagination
-            count={totalPages}
-            boundaryCount={0}
-            defaultPage={currentPage}
-            siblingCount={0}
-            onChange={(_event: ChangeEvent<unknown>, page: number) => setCurrentPage(page)}
-          />
+      {isError && (
+        <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--tg-theme-text-color)' }}>
+          Error loading products
         </div>
-        <BigButton touched={true} text="Add new product" handleSave={() => {navigate('/addproduct'), setSelectedCategoryId(0)}} />
+      )}
+
+      <div className="pagination-section">
+        <Pagination
+          count={totalPages}
+          boundaryCount={0}
+          defaultPage={currentPage}
+          siblingCount={0}
+          onChange={(_event: ChangeEvent<unknown>, page: number) => setCurrentPage(page)}
+        />
+      </div>
+      
+      <BigButton
+        touched={true}
+        text="Add new product"
+        handleSave={() => {
+          navigate('/addproduct');
+          setSelectedCategoryId(0);
+        }}
+      />
     </List>
   );
 };

@@ -13,6 +13,7 @@ import { EditCategory } from "../pages/Categories/categoryPages/EditCategory";
 import { ProductEdit } from "../pages/Product/productPages/ProductEdit";
 import { ProductAdd } from "../pages/Product/productPages/ProductAdd";
 import { CategorySelectForProduct } from "../pages/Product/productPages/CategorySelectForProduct";
+import { ProductByCategory } from "../pages/Product/productPages/ProductsByCategory";
 
 export const routes = [
     {path: '/' ,element: <SplashScreen/>},
@@ -30,4 +31,5 @@ export const routes = [
     {path: '/editcategory/:id', element: <EditCategory/>},
     {path: '/editproduct/:id', element: <ProductEdit/>},
     {path: '/addproduct', element: <ProductAdd/>},
+    {path: '/productsbycategory/:categoryId', element: <ProductByCategory/>},
 ]

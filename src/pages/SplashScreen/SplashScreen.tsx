@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUserStore } from "../../store/userStore";
-import SpinnerFull from "../../components/SpinnerFull/SpinnerFull";
 import WebApp from "@twa-dev/sdk"
 import { useShopStore } from "../../store/shopInfoStore";
+import { Spinner } from "@telegram-apps/telegram-ui";
 
 
 const SplashScreen = () => {
@@ -47,7 +47,7 @@ const SplashScreen = () => {
         <>
         {
             isPremium &&
-            <SpinnerFull />
+            <div className='flex justify-center items-center h-screen'><Spinner size='l' /></div>
         }
         {
             !isPremium &&

@@ -1,6 +1,6 @@
 //let HOST =  `http://192.168.77.255:8888`
-// let HOST = `https://sma.tmstart.live:8888`
-let HOST = `https://backend.localhost:8888`
+let HOST = `https://clv7ljkwk0hy.share.zrok.io`
+//let HOST = `https://backend.localhost:8888`
 
 
 export async function loginUser(token: string) {

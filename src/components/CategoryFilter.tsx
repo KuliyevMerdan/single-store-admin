@@ -5,7 +5,7 @@ import '@telegram-apps/telegram-ui/dist/styles.css';
 import { useShopStore } from '../store/shopInfoStore';
 
 interface Category {
-  id: string;
+  id: number; // Changed to number if IDs are numeric
   name: string;
 }
 
@@ -14,7 +14,10 @@ interface CategoryFilterProps {
   onSelect: (categoryId: number) => void;
 }
 
-export const CategoryFilter: React.FC<CategoryFilterProps> = ({ selectedCategory, onSelect }) => {
+export const CategoryFilter: React.FC<CategoryFilterProps> = ({
+  selectedCategory,
+  onSelect,
+}) => {
   const [categories, setCategories] = useState<Category[]>([]);
   const shopId = useShopStore((state) => state.shopId);
 
@@ -34,15 +37,15 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({ selectedCategory
 
   return (
     <Section header="Filter by Category">
-        {categories.map((category) => (
-          <Cell
-            key={category.id}
-            onClick={() => onSelect(Number(category.id))}
-            selected={selectedCategory === category.id}
-          >
-            {category.name}
-          </Cell>
-        ))}
+      {categories.map((category) => (
+        <Cell
+          key={category.id}
+          onClick={() => onSelect(category.id)}
+          selected={selectedCategory === category.id.toString()} // Ensure correct type comparison
+        >
+          {category.name}
+        </Cell>
+      ))}
     </Section>
   );
 };

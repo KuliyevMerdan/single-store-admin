@@ -1,8 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Banner, Section, Cell } from '@telegram-apps/telegram-ui';
+import { Banner, Section, Cell, Spinner } from '@telegram-apps/telegram-ui';
 import { BackButton } from '@twa-dev/sdk/react';
-import SpinnerFull from '../../components/SpinnerFull/SpinnerFull';
 import CustomInput from '../../components/CustomInput';
 import { useUserStore } from '../../store/userStore';
 import { useShopStore } from '../../store/shopInfoStore';
@@ -56,7 +55,7 @@ export const ShopInfo = () => {
   const navigate = useNavigate();
 
   if (isLoading) {
-    return <SpinnerFull />;
+    return <div className='flex justify-center items-center h-screen'><Spinner size='l' /></div>;
   }
 
   if (isError) {
