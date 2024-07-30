@@ -36,7 +36,8 @@ export const Products: React.FC = () => {
     loadProducts,
     isError,
     isLoading,
-    totalQuantity
+    totalQuantity,
+    setSelectedCategoryId
   } = useProductsStore();
 
   useEffect(() => {
@@ -133,7 +134,7 @@ export const Products: React.FC = () => {
             onChange={(_event: ChangeEvent<unknown>, page: number) => setCurrentPage(page)}
           />
         </div>
-        <BigButton touched={true} text="Add new product" handleSave={() => navigate('/addproduct')} />
+        <BigButton touched={true} text="Add new product" handleSave={() => {navigate('/addproduct'), setSelectedCategoryId(0)}} />
     </List>
   );
 };

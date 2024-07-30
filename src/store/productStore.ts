@@ -19,16 +19,18 @@ interface ProductsState {
   products: Product[];
   totalQuantity: number;
   inputValues: InputValues;
-  imagePreviewUrl: string | null;
+  imagePreviewUrl: string | null ;
   reload: boolean;
-  selectedCategoryId: string | undefined;
+  selectedCategoryId: number |string | undefined;
+  hasCategoryChanged: boolean;
   setProducts: (products: Product[], totalQuantity: number) => void;
   setInputValue: <K extends keyof InputValues>(field: K, value: InputValues[K]) => void;
   setImagePreviewUrl: (url: string | null) => void;
+  setHasCategoryChanged: (value: boolean) => void;
   loadProducts: (shopId: number, pageNum?: number, filterParams?: string, sortParams?: string) => Promise<void>;
   handleSubmit: (shopId: number, token: string) => Promise<void>;
   setReload: (value: boolean) => void;
-  setSelectedCategoryId: (id: string) => void;
+  setSelectedCategoryId: (id: number) => void;
   resetValues: () => void;
 }
 
@@ -37,7 +39,8 @@ export const useProductsStore = create<ProductsState>((set) => ({
   isError: false,
   products: [],
   totalQuantity: 0,
-  selectedCategoryId: '',
+  selectedCategoryId: 0,
+  hasCategoryChanged: false,
   inputValues: {
     image: undefined,
     name: '',
@@ -77,6 +80,10 @@ export const useProductsStore = create<ProductsState>((set) => ({
   setSelectedCategoryId: (value: any) =>
     set(produce((state: ProductsState) => {
       state.selectedCategoryId = value;
+    })),
+  setHasCategoryChanged: (value: boolean) =>
+    set(produce((state: ProductsState) => {
+      state.hasCategoryChanged = value
     })),
   resetValues: () => {
     set(produce((state: ProductsState) => 

@@ -33,18 +33,18 @@ export const ProductEdit = () => {
     const [imagePreviewUrl, setImagePreviewUrl] = useState('');
     const [isSaveDisabled, setIsSaveDisabled] = useState(true);
     const [isLoading, setIsLoading] = useState(true);
+    
+
 
     const [categories, setCategories] = useState<{ id: number; name: string }[]>([]);
     const fileInputRef =useRef<HTMLInputElement>(null);
 
     const token = useUserStore((state) => state.userCredentials.accessToken);
     const shopId = useShopStore((state) => state.shopId); 
-    const { setReload } = useProductsStore();
+    const { setReload , selectedCategoryId, setSelectedCategoryId, hasCategoryChanged, setHasCategoryChanged} = useProductsStore();
 
     const navigate = useNavigate();
     const { id } = useParams();
-
-    const { selectedCategoryId, setSelectedCategoryId } = useProductsStore();
 
     useEffect(() => {
         const loadProduct = async () => {
@@ -53,7 +53,7 @@ export const ProductEdit = () => {
                 const product = await fetchProductById(id);
                 setProductData(product);
                 setImagePreviewUrl(product.imageUrl);
-                if (selectedCategoryId === undefined && product.categoryId) {
+                if (!hasCategoryChanged) {
                     setSelectedCategoryId(product.categoryId);
                 }
             } catch (error) {
@@ -66,7 +66,9 @@ export const ProductEdit = () => {
         if (id) {
             loadProduct();
         }
-    }, [id, token, selectedCategoryId, setSelectedCategoryId]);
+        console.log("selectedCategoryId is :", selectedCategoryId)
+        console.log('Fetched product:', productData);
+    }, [id, hasCategoryChanged, setSelectedCategoryId]);
 
     useEffect(() => {
         const loadCategories = async () => {
@@ -136,9 +138,6 @@ export const ProductEdit = () => {
         formData.append('discount', productData.discount.toString());
         formData.append('description', productData.description);
         formData.append('categoryId', selectedCategoryId.toString());
-        if (selectedCategoryId !== undefined) {
-            formData.append('categoryId', selectedCategoryId.toString());
-        }
         if (productData.image instanceof File) {
             formData.append('image', productData.image);
         }
@@ -153,6 +152,8 @@ export const ProductEdit = () => {
         }
         await updateProduct(productData.id, formData, token);
         setReload(true);
+        setSelectedCategoryId(0);
+        setHasCategoryChanged(false);
         console.log('Product updated successfully');
         navigate('/products'); // Redirect to the products list after saving
     };
@@ -184,16 +185,16 @@ export const ProductEdit = () => {
 
     return (
         <>
-        <BigButton text='Save' onClick={handleSave} touched={true}/>
+        <BigButton text='Save' handleSave={handleSave} touched={true}/>
         <BackButton onClick={() => { navigate('/products'); }} />
         <Section className="pb-3">
         <Cell
             after={
             <p className="text-tg-link">
-                {selectedCategoryId !== undefined ? categories.find(category => category.id === Number(selectedCategoryId))?.name : "Select a Category"}
+                {categories.find(category => category.id == Number(selectedCategoryId))?.name }
             </p>
             }
-            onClick={()=>{navigate(`/select-category/${selectedCategoryId}`)}}
+            onClick={()=>{navigate(`/categoryselect/${selectedCategoryId}`)}}
         >
         Category
         </Cell>

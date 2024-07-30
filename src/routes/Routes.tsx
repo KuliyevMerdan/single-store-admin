@@ -18,7 +18,7 @@ export const routes = [
     {path: '/' ,element: <SplashScreen/>},
     {path: '/dashboard' ,element: <Dashboard/>},
     {path: '/products' ,element: <Products/>},
-    {path: "/select-category/:categoryId", element: <CategorySelectForProduct/>},
+    {path: '/categoryselect/:categoryId', element: <CategorySelectForProduct/>},
     {path: '/shop' ,element: <ShopInfo/>},
     {path: '/categories' ,element: <Categories/>},
     {path: '/orders' ,element: <OrderManagement/>},

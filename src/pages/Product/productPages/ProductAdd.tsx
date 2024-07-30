@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom";
 import { fetchCategories } from "../../../api/api";
 import CustomInput from "../../../components/CustomInput";
 import { IconCirclePlus } from "@tabler/icons-react";
+import AutoResizableTextarea from "../../../components/ScaleTextarea";
 
 export const ProductAdd: React.FC = () => {
   const {
@@ -79,7 +80,7 @@ useEffect(() => {
       if (value < 0) {
         value = 0;
       }
-      if (key === "price" && value === 0) {
+      if (key === "price" && value === -1) {
         WebApp.showAlert("Price must be greater than zero.");
         return;
       }
@@ -156,7 +157,7 @@ useEffect(() => {
                 {selectedCategoryId !== undefined ? categories.find(category => category.id === Number(selectedCategoryId))?.name : "Select a Category"}
             </p>
             }
-            onClick={()=>{navigate(`/select-category/${selectedCategoryId}`)}}
+            onClick={()=>{navigate(`/categoryselect/${selectedCategoryId}`)}}
       >
         Category
       </Cell>
@@ -170,6 +171,11 @@ useEffect(() => {
         placeholder="Product name"
         onChange={(e) => setInputValue("name", e.target.value)}
       />
+      <AutoResizableTextarea 
+      value={inputValues.description} 
+      onChange={(e) => handleInputChange("description", e.target.value)} 
+      placeholder="Product description"/>
+      
       <CustomInput 
         type='number' 
         name='Stock' 
@@ -194,7 +200,7 @@ useEffect(() => {
       value={inputValues.discount} 
       placeholder="199.69"
       min={0}
-      onChange={e => handleInputChange('price', Number(e.target.value))}
+      onChange={e => handleInputChange('discount', Number(e.target.value))}
       suffix="Discount"
       />
       <CustomInput 
