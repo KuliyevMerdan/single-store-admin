@@ -14,7 +14,7 @@ export const Dashboard = () => {
       <Section >
         <BannerSection />
       </Section >    
-       <CellSection  />
+        <CellSection  />
     </List>
 
  )

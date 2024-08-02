@@ -6,6 +6,7 @@ import Shop from '../assets/shop.svg'
 import CategoriesSvg from '../assets/categories.svg';
 import ProductSvg from '../assets/product.svg';
 import OrderSvg from '../assets/order.svg';
+import AnalyticsSvg from '../assets/analytics.svg'
 
 type CellProps = {
   id: number;
@@ -39,6 +40,12 @@ const cells: CellProps[] = [
     icon: <OrderSvg />,
     text: 'Orders',
     link: '/orders'
+  },
+  {
+    id: 5,
+    icon : <AnalyticsSvg />,
+    text: 'Analytics',
+    link: '/analytics'
   }
 ];
 

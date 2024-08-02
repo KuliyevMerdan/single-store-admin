@@ -8,7 +8,7 @@ import { useUserStore } from "../../../store/userStore";
 import { useShopStore } from "../../../store/shopInfoStore";
 import { BackButton } from "@twa-dev/sdk/react";
 import { useNavigate } from "react-router-dom";
-import { fetchCategories } from "../../../api/api";
+import { fetchCategories, imageUrl } from "../../../api/api";
 import CustomInput from "../../../components/CustomInput";
 import { IconCirclePlus } from "@tabler/icons-react";
 import AutoResizableTextarea from "../../../components/ScaleTextarea";
@@ -219,7 +219,7 @@ useEffect(() => {
         <Cell
           before={<Image
             style={{ padding: 20 }}
-            src={imagePreviewUrl}
+            src={imageUrl + imagePreviewUrl}
             size={48}
           />}
           after={<IconButton size="s" mode='plain'><Icon28Close /></IconButton>}

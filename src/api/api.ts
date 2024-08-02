@@ -1,5 +1,5 @@
 //let HOST =  `http://192.168.77.255:8888`
-let HOST = `https://clv7ljkwk0hy.share.zrok.io`
+let HOST = `https://f0hhwrumehju.share.zrok.io`
 //let HOST = `https://backend.localhost:8888`
 
 
@@ -204,27 +204,27 @@ export const updateCategory = async (categoryId: number, formData: {name: string
 
 export const deleteCategory = async (categoryId: number, token: string) => {
     try {
-      const response = await fetch(`${HOST}/category/delete/${categoryId}`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
-        },
-      });
-  
-      if (!response.ok) {
-        // Parse and return the error message if available
-        const errorData = await response.json();
-        return { success: false, error: errorData.message || 'Failed to delete category' };
-      }
-  
-      return { success: true };
-    } catch (error) {
-      console.error('Network error:', error);
-      return { success: false, error: 'Network error occurred' };
-    }
-  };
-  
+        const response = await fetch(`${HOST}/category/delete/${categoryId}`, {
+            method: 'DELETE',
+            headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+            },
+        });
+    
+        if (!response.ok) {
+            // Parse and return the error message if available
+            const errorData = await response.json();
+            return { success: false, error: errorData.message || 'Failed to delete category' };
+        }
+    
+        return { success: true };
+        } catch (error) {
+        console.error('Network error:', error);
+        return { success: false, error: 'Network error occurred' };
+        }
+    };
+    
 
 //Shop api Requests
 export const createShop = async (formData: any, token: any) => {
@@ -271,60 +271,98 @@ export const updateShop = async (shopId: any, formData: any, token: any) => {
 // }
 
 //image get
-export const imageUrl = `${HOST}/minio/`;
+export const imageUrl = `${HOST}/static/`;
 
 
 //Order api Requests
 export const fetchOrderList = async (token: string, shopId: number) => {
     const response = await fetch(`${HOST}/order/getlist/${shopId}`, {
-      method: 'GET',
-      headers: { Authorization: `Bearer ${token}` },
+        method: 'GET',
+        headers: { Authorization: `Bearer ${token}` },
     });
     if (!response.ok) {
-      throw new Error(`Error fetching products: ${response.statusText}`);
+        throw new Error(`Error fetching products: ${response.statusText}`);
     }
     const data = await response.json();
     return data;
-  }
-  
-  export const fetchOrderItemsList = async (token: string, orderId: number) => {
+}
+
+export const fetchOrderItemsList = async (token: string, orderId: number) => {
     const response = await fetch(`${HOST}/order/getlist/item/${orderId}`, {
-      method: 'GET',
-      headers: { Authorization: `Bearer ${token}` },
+        method: 'GET',
+        headers: { Authorization: `Bearer ${token}` },
     });
     if (!response.ok) {
-      throw new Error(`Error fetching order getlist item: ${response.statusText}`);
+        throw new Error(`Error fetching order getlist item: ${response.statusText}`);
     }
     const data = await response.json();
     return data;
-  }
-  
-  export const acceptOrder = async (orderId: number, token: string) => {
+}
+
+export const acceptOrder = async (orderId: number, token: string) => {
     const response = await  fetch(`${HOST}/order/accept/${orderId}`, {
-      method: 'PATCH',
-      headers: {
+        method: 'PATCH',
+        headers: {
         'Authorization': `Bearer ${token}`
-      }
+        }
     });
     if (!response.ok) {
-      throw new Error(`Error updating cart: ${response.statusText}`);
+        throw new Error(`Error updating cart: ${response.statusText}`);
     }
     const data = await response.json();
     console.log(response);
     return data;
-  }
-  
-  export const rejectOrder = async (orderId: number, token: string) => {
+}
+
+export const rejectOrder = async (orderId: number, token: string) => {
     const response = await fetch(`${HOST}/order/reject/${orderId}`, {
-      method: 'PATCH',
-      headers: {
+        method: 'PATCH',
+        headers: {
         'Authorization': `Bearer ${token}`
-      }
+        }
     });
     if (!response.ok) {
-      throw new Error(`Error updating cart: ${response.statusText}`);
+        throw new Error(`Error updating cart: ${response.statusText}`);
     }
     const data = await response.json();
     console.log(response);
     return data;
-  }
+}
+
+//Analytics api Requests
+
+export const fetchProductPurchaseQuantity = async (token: string, shopId: number) => {
+    const response = await fetch(`${HOST}/analytics/products/${shopId}`, {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!response.ok) {
+        throw new Error(`Error fetching products: ${response.statusText}`);
+    }
+    const data = await response.json();
+    return data;
+}
+
+export const fetchOrderQuantity = async (token: string, shopId: number) => {
+    const response = await fetch(`${HOST}/analytics/orders/${shopId}`, {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!response.ok) {
+        throw new Error(`Error fetching products: ${response.statusText}`);
+    }
+    const data = await response.json();
+    return data;
+}
+
+export const fetchCustomersQuantity = async (token: string, shopId: number) => {
+    const response = await fetch(`${HOST}/analytics/customers/${shopId}`, {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!response.ok) {
+        throw new Error(`Error fetching products: ${response.statusText}`);
+    }
+    const data = await response.json();
+    return data;
+}

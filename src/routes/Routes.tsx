@@ -14,6 +14,7 @@ import { ProductEdit } from "../pages/Product/productPages/ProductEdit";
 import { ProductAdd } from "../pages/Product/productPages/ProductAdd";
 import { CategorySelectForProduct } from "../pages/Product/productPages/CategorySelectForProduct";
 import { ProductByCategory } from "../pages/Product/productPages/ProductsByCategory";
+import { AnalyticsPage } from "../pages/Analytics/Analytics";
 
 export const routes = [
     {path: '/' ,element: <SplashScreen/>},
@@ -32,4 +33,5 @@ export const routes = [
     {path: '/editproduct/:id', element: <ProductEdit/>},
     {path: '/addproduct', element: <ProductAdd/>},
     {path: '/productsbycategory/:categoryId', element: <ProductByCategory/>},
+    {path: '/analytics', element: <AnalyticsPage/>},
 ]
