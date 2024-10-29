@@ -1,151 +1,274 @@
-import { create } from 'zustand';
-import { produce } from 'immer';
-import { fetchProductsPage, createProduct } from '../api/api';
-import { Product } from '../types/Product';
+import { create } from "zustand";
+import { produce } from "immer";
+import { TProduct, TProducts } from "../types/product";
+import { TItem } from "../types/general";
+import {
+  createProduct,
+  fetchProductById,
+  fetchProducts,
+  updateProduct,
+} from "../api/productApi";
+import { useGeneralStore } from "./generalStore";
+import { useShopStaticStore } from "./shopStore";
+import { message } from "antd";
+import i18n from "../plugins/reactI18n";
+import { isObject } from "../functions/isObject";
 
-interface InputValues {
-  image: File | undefined;
-  name: string;
-  stock: number;
-  price: number;
-  discount: number;
-  description: string;
-  categoryId: number;
-}
-
-interface ProductsState {
-  isLoading: boolean;
-  isError: boolean;
-  products: Product[];
-  totalQuantity: number;
-  inputValues: InputValues;
-  imagePreviewUrl: string | null ;
-  reload: boolean;
-  selectedCategoryId: number |string | undefined;
-  hasCategoryChanged: boolean;
-  setProducts: (products: Product[], totalQuantity: number) => void;
-  setInputValue: <K extends keyof InputValues>(field: K, value: InputValues[K]) => void;
-  setImagePreviewUrl: (url: string | null) => void;
-  setHasCategoryChanged: (value: boolean) => void;
-  loadProducts: (shopId: number, pageNum?: number, filterParams?: string, sortParams?: string) => Promise<void>;
-  handleSubmit: (shopId: number, token: string) => Promise<void>;
-  setReload: (value: boolean) => void;
-  setSelectedCategoryId: (id: number) => void;
+type TStates = {
+  products: TProducts;
+  productData: TItem<TProduct>;
+  productsByCategory: TProducts;
+  productSendInfo: TProduct;
+};
+type TActions = {
+  loadProducts: (offset?: number, searchValue?: string) => void;
+  loadProductsByCategory: (
+    categoryId: string,
+    offset?: number,
+    searchValue?: string
+  ) => void;
+  handleSubmit: (
+    successCb: any,
+    type: string,
+    updateSendInfo?: TProduct
+  ) => Promise<void>;
   resetValues: () => void;
-}
+  setProductSendInfo: (product: TProduct) => void;
+  setProductData: (products: TItem<TProduct>) => void;
+  getProductById: (id: string) => Promise<void>;
+};
 
-export const useProductsStore = create<ProductsState>((set) => ({
-  isLoading: false,
-  isError: false,
-  products: [],
-  totalQuantity: 0,
-  selectedCategoryId: 0,
-  hasCategoryChanged: false,
-  inputValues: {
-    image: undefined,
-    name: '',
-    stock: 0,
-    price: 0,
-    discount: 0,
-    description: '',
-    categoryId: 0,
+const initialProductState = {
+  image: {},
+  name: "",
+  publishStatus: true,
+  saleStatus: false,
+};
+const setButtonLoading = useGeneralStore.getState().setIsButtonLoading;
+
+// const getDefaultImg = async () => {
+//   const fileUrl = `/assets/default_tm.png`;
+//   const response = await fetch(fileUrl);
+//   const blob = await response.blob();
+
+//   return blob;
+// };
+
+export const useProductsStore = create<TStates & TActions>((set, get) => ({
+  products: { data: [], isLoading: true, isError: false, hasMore: true },
+  productSendInfo: initialProductState,
+  productData: { data: initialProductState, isLoading: false, isError: false },
+  productsByCategory: {
+    data: [],
+    isLoading: true,
+    isError: false,
+    hasMore: true,
   },
-  imagePreviewUrl: null,
-  reload: false,
-  
-  // Updates products and totalQuantity state
-  setProducts: (products, totalQuantity) =>
-    set(produce((state: ProductsState) => {
-      state.products = products;
-      state.totalQuantity = totalQuantity;
-    })),
 
-  // Updates a specific input value
-  setInputValue: (field, value) =>
-    set(produce((state: ProductsState) => {
-      (state.inputValues[field] as any) = value;
-    })),
+  setProductData: (productData) =>
+    set(
+      produce((state: TStates) => {
+        state.productData = productData;
+      })
+    ),
+  setProductSendInfo: (productSendInfo) =>
+    set(
+      produce((state: TStates) => {
+        state.productSendInfo = productSendInfo;
+      })
+    ),
 
-  // Updates image preview URL
-  setImagePreviewUrl: (url) =>
-    set(produce((state: ProductsState) => {
-      state.imagePreviewUrl = url;
-    })),
-
-  // Sets the reload state
-  setReload: (value) =>
-    set(produce((state: ProductsState) => {
-      state.reload = value;
-    })),
-  setSelectedCategoryId: (value: any) =>
-    set(produce((state: ProductsState) => {
-      state.selectedCategoryId = value;
-    })),
-  setHasCategoryChanged: (value: boolean) =>
-    set(produce((state: ProductsState) => {
-      state.hasCategoryChanged = value
-    })),
   resetValues: () => {
-    set(produce((state: ProductsState) => 
-      state.inputValues = {
-        image: undefined,
-        name: '',
-        stock: 0,
-        price: 0,
-        discount: 0,
-        description: '',
-        categoryId: 0,
-      },
-    ))
+    set(
+      produce((state: TStates) => {
+        state.productData = {
+          data: initialProductState,
+          isLoading: false,
+          isError: false,
+        };
+        state.productSendInfo = initialProductState;
+      })
+    );
   },
 
-  // Loads products from the API
-  loadProducts: async (shopId, pageNum = 1, filterParams = '', sortParams = '') => {
-    set({ isLoading: true, isError: false });
+  loadProducts: async (offset = 0, searchValue = "") => {
     try {
-      const data = await fetchProductsPage(shopId, pageNum, filterParams, sortParams);
-      set(produce((state: ProductsState) => {
-        state.products = data.products;
-        state.totalQuantity = data.totalQuantity;
-        state.isLoading = false;
-      }));
-    } catch (error) {
-      console.error('Error fetching products:', error);
-      set({ isLoading: false, isError: true });
+      const data = await fetchProducts(offset, searchValue);
+      set(
+        produce((state: TStates) => {
+          state.products = {
+            data: !offset
+              ? data?.products
+              : [...get().products.data, ...data.products],
+            isLoading: false,
+            isError: false,
+            hasMore:
+              !!data?.products?.length && data?.products?.length % 15 === 0,
+          };
+        })
+      );
+    } catch (error: any) {
+      console.log(error);
+      const tempData = {
+        data: [],
+        isLoading: false,
+        hasMore: false,
+        isError: true,
+      };
+      set(
+        produce((state: TStates) => {
+          state.products = tempData;
+        })
+      );
     }
   },
-  
+  loadProductsByCategory: async (categoryId, offset = 0, searchValue = "") => {
+    try {
+      const data = await fetchProducts(offset, searchValue, categoryId);
 
-  // Handles form submission and product creation
-  handleSubmit: async (shopId, token) => {
+      set(
+        produce((state: TStates) => {
+          state.productsByCategory = {
+            data: !offset
+              ? data?.products
+              : [...get().products.data, ...data.products],
+            isLoading: false,
+            isError: false,
+            hasMore:
+              !!data?.products?.length && data?.products?.length % 15 === 0,
+          };
+        })
+      );
+    } catch (error: any) {
+      console.log(error);
+      const tempData = {
+        data: [],
+        isLoading: false,
+        hasMore: false,
+        isError: true,
+      };
+
+      set(
+        produce((state: TStates) => {
+          state.productsByCategory = tempData;
+        })
+      );
+    }
+  },
+  getProductById: async (id: string) => {
+    try {
+      const data = await fetchProductById(id);
+      set(
+        produce((state: TStates) => {
+          const dataTemp = {
+            ...data,
+            image: {
+              serverImage: data?.imageUrl,
+            },
+            categoryId: {
+              value: data?.categoryId,
+              name: data?.categoryName,
+            },
+          };
+          state.productData = {
+            data: dataTemp,
+            isLoading: false,
+            isError: false,
+          };
+          state.productSendInfo = dataTemp;
+        })
+      );
+    } catch (error: any) {
+      console.log(error);
+      set(
+        produce((state: TStates) => {
+          state.products = {
+            data: [],
+            isLoading: false,
+            isError: true,
+          };
+        })
+      );
+    }
+  },
+  handleSubmit: async (
+    successCb: any,
+    type = "create",
+    updateSendInfo?: TProduct
+  ) => {
     const formData = new FormData();
-    const state = useProductsStore.getState();
-    const { inputValues } = state;
+    const spreadData =
+      type === "create" ? get()?.productSendInfo : updateSendInfo;
+    const shopId = useShopStaticStore.getState().shopData?.data?.id;
+    let productSendInfoCopy: TProduct & { shopId?: number | string } = {
+      ...spreadData,
+      shopId,
+    };
 
-    formData.append('name', inputValues.name);
-    formData.append('price', String(inputValues.price));
-    formData.append('discount', String(inputValues.discount));
-    formData.append('description', inputValues.description);
-    formData.append('publishStatus', 'true'); // Assuming this should be a string
-    formData.append('sale_status', 'true');  // Assuming this should be a string
-    formData.append('stock', String(inputValues.stock));
-    formData.append('categoryId', String(inputValues.categoryId));
-    formData.append('shopId', shopId.toString());
+    for (const key of Object.keys(productSendInfoCopy)) {
+      const value = productSendInfoCopy[key as keyof TProduct];
 
-    if (inputValues.image) {
-      formData.append('image', inputValues.image);
+      if (key === "image") {
+        if (productSendInfoCopy?.image?.localImage) {
+          formData.append(key, productSendInfoCopy?.image?.imageUpload);
+        }
+        // else {
+        //   const defaultImg = await getDefaultImg();
+        //   formData.append(key, defaultImg);
+        //   console.log("Default image appended:", defaultImg);
+        // }
+      } else if (key === "categoryId") {
+        formData.append(key, String(isObject(value)));
+      } else {
+        formData.append(key, String(value));
+      }
     }
+    const successResponseHandler = (data: any) => {
+      if (data !== "error") {
+        if (type === "create") {
+          productSendInfoCopy = { ...productSendInfoCopy, id: data?.code };
+          set(
+            produce((state: TStates) => {
+              state.productSendInfo.id = data?.code;
+            })
+          );
+        }
+        set(
+          produce((state: TStates) => {
+            state.productData = {
+              data: { ...productSendInfoCopy },
+              isLoading: false,
+              isError: false,
+            };
+          })
+        );
 
+        successCb();
+        setButtonLoading({ save: false });
+      }
+    };
+
+    const errorResponseHandler = (error: any) => {
+      setButtonLoading({ save: false });
+      if (error?.status === 413) {
+        message.error(i18n.t("FileIsTooLarge"));
+      }
+    };
     try {
-      await createProduct(formData, token);
-
-      // Reload products after successful creation
-      const loadProducts = useProductsStore.getState().loadProducts;
-      await loadProducts(shopId, 1, '', '');
-
-    } catch (error) {
-      console.error('Error creating product:', error);
-      set({ isError: true });
+      setButtonLoading({ save: true });
+      if (type === "create") {
+        await createProduct(formData).then((data) => {
+          successResponseHandler(data);
+        });
+      } else {
+        await updateProduct(get()?.productData?.data?.id, formData).then(
+          (data) => {
+            successResponseHandler(data);
+          }
+        );
+      }
+    } catch (error: any) {
+      errorResponseHandler(error);
     }
   },
 }));

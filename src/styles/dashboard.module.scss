@@ -1,0 +1,38 @@
+.dashboard-banner {
+  height: 250px;
+  display: flex;
+  align-items: flex-end;
+  .banner-header {
+    font-size: 28px;
+  }
+
+  .view-store-button {
+    padding: 2px 5px;
+    border-radius: 4px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    background-color: rgba($color: #fff, $alpha: 0.2);
+  }
+  .edit-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background-color: color-mix(
+      in srgb,
+      var(--ant-color-background) 80%,
+      transparent
+    );
+    color: var(--ant-color-primary);
+    svg {
+      font-size: 20px;
+    }
+    h6 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}

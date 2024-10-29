@@ -1,40 +1,78 @@
 import { create } from "zustand";
 import { produce } from "immer";
-import { loginUser } from "../api/api";
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { loginUser } from "../api/authApi";
+import { TUser } from "../types/user";
+import WebApp from "@twa-dev/sdk";
+import { TItem } from "../types/general";
+import { createJSONStorage, persist } from "zustand/middleware";
 
-export const useUserStore = create(
+type TStates = {
+  userCredentials: TItem<TUser>;
+  user: any;
+};
+type TActions = {
+  fetchUserCredentials: () => void;
+  setUser: (data: TUser) => void;
+};
+
+const handleLangValue = () => {
+  const lang = WebApp?.initDataUnsafe?.user?.language_code;
+  return lang && ["tk", "en", "ru"]?.includes(lang) ? lang : "tk";
+};
+
+export const useUserStore = create<TStates & TActions>()(
   persist(
-    (set: any) => ({
-      isLoading: true,
+    (set) => ({
       userCredentials: {
-        userId: 0,
-        username: "",
-        name: "",
-        accessToken: ""
+        data: {
+          userId: 0,
+          username: "",
+          name: "",
+          accessToken: "",
+        },
+        isLoading: true,
+        isError: false,
       },
-      isError: false,
-      setLoading: (boolean: boolean) => {
-        set((state: any) => (state.isLoading = boolean));
+      user: {
+        ...WebApp?.initDataUnsafe?.user,
+        language_code: handleLangValue(),
       },
-      fetchUserCredentials: (token: any) => {
-        loginUser(token).then(data => {
-          if (data !== 'error') {
-            console.log(data);
-            set(produce((state: any) => { state.userCredentials = data; }));
-            set(produce((state: any) => { state.isLoading = false; }));
-            set(produce((state: any) => { state.isError = false; }));
+      setUser: (data: TUser) =>
+        set(
+          produce((state: TStates) => {
+            state.user = data;
+          })
+        ),
+
+      fetchUserCredentials: () => {
+        loginUser().then((data) => {
+          if (data !== "error") {
+            set(
+              produce((state: TStates) => {
+                state.userCredentials = {
+                  data,
+                  isLoading: false,
+                  isError: false,
+                };
+              })
+            );
           } else {
-            console.log(data);
-            set(produce((state: any) => { state.isError = true; }));
-            set(produce((state: any) => { state.isLoading = false; }));
+            set(
+              produce((state: TStates) => {
+                state.userCredentials = {
+                  data: { userId: 0, username: "", name: "", accessToken: "" },
+                  isLoading: false,
+                  isError: true,
+                };
+              })
+            );
           }
         });
-      },   
+      },
     }),
     {
-      name: 'user-store', // Unique name for storage
-      storage: createJSONStorage(() => sessionStorage), // Use sessionStorage
+      name: "userStore",
+      storage: createJSONStorage(() => localStorage),
     }
   )
 );

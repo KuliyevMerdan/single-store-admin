@@ -1,0 +1,10 @@
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: var(--ant-color-background);
+}

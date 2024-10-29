@@ -1,24 +1,59 @@
-import { Banner, Button } from '@telegram-apps/telegram-ui';
-import { useNavigate } from 'react-router-dom';
-import '@telegram-apps/telegram-ui/dist/styles.css';
+import { Banner, Button } from "@telegram-apps/telegram-ui";
+import { useNavigate } from "react-router-dom";
+import "@telegram-apps/telegram-ui/dist/styles.css";
+import { useTranslation } from "react-i18next";
+import { useShopStaticStore } from "../store/shopStore";
+import defaultBgImg from "../assets/shop_background_placeholder.png";
+import styles from "../styles/dashboard.module.scss";
+import { FaChevronRight } from "react-icons/fa";
+import { MdEdit } from "react-icons/md";
+import { imageUrl } from "../api";
 
+const BannerSection = () => {
+  const navigate = useNavigate();
+  const { t } = useTranslation();
 
-export const BannerSection = () => {
-    const navigate = useNavigate();
-    return(
-        <Banner
-            background={<img alt="Nasa streams" src="https://www.nasa.gov/wp-content/uploads/2023/10/streams.jpg?resize=1536,864" style={{width: '100%'}}/>}
-            header="Welcome to Start Shop"
-            subheader="Manage your shop here"
-            type="section"
-        >
-             <Button
-                size="s"
-                onClick={()=>navigate('/shop')               
-                }
-             >
-            Edit
-            </Button>
-        </Banner>   
-)
-}
+  const shopData = useShopStaticStore((state) => state.shopData);
+
+  const imgSrc = shopData?.data?.image?.serverImage
+    ? `${imageUrl}${shopData?.data?.image?.serverImage}`
+    : defaultBgImg;
+  return (
+    <Banner
+      background={
+        <img
+          alt="Nasa streams"
+          src={imgSrc}
+          style={{ opacity: "0.2", width: "100%", objectFit: "cover" }}
+        />
+      }
+      header={
+        <div className={styles["banner-header"]}>
+          {shopData?.data?.shopName || "Plant shop"}
+        </div>
+      }
+      type="section"
+      className={styles["dashboard-banner"]}
+    >
+      <Button
+        size="s"
+        onClick={() => navigate("/shop")}
+        mode="filled"
+        className={styles["edit-button"]}
+      >
+        <MdEdit />
+      </Button>
+      <Button
+        size="s"
+        onClick={() => navigate("/shop")}
+        mode="filled"
+        className={styles["view-store-button"]}
+        after={<FaChevronRight />}
+      >
+        {t("ViewStore")}
+      </Button>
+    </Banner>
+  );
+};
+
+export default BannerSection;

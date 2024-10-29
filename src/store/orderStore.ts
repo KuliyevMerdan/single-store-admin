@@ -1,88 +1,106 @@
-import { create } from 'zustand';
-import { produce } from 'immer';
-import { fetchOrderList, fetchOrderItemsList, acceptOrder, rejectOrder } from '../api/api';
-import { Order, OrderItem } from '../types/Order';
+import { create } from "zustand";
+import { produce } from "immer";
+import { TItem } from "../types/general";
+import { TOrder, TOrdersData } from "../types/order";
+import { fetchOrderData, fetchOrderList } from "../api/orderApi";
 
-interface OrdersState {
+interface TStates {
   selectedSegment: string;
-  orders: Order[];
-  expandedOrderId: number | null;
-  orderItems: OrderItem[];
-  loading: boolean;
+  ordersData: TOrdersData;
+  orderData: TItem<TOrder>;
   setSegment: (segment: string) => void;
-  setOrders: (orders: Order[]) => void;
-  setExpandedOrderId: (orderId: number | null) => void;
-  setOrderItems: (orderItems: OrderItem[]) => void;
-  setLoading: (loading: boolean) => void;
-  fetchOrders: (token: string, shopId: number) => void;
-  fetchOrderItems: (token: string, orderId: number) => void;
-  handleApproveOrder: (token: string) => void;
-  handleRejectOrder: (token: string) => void;
 }
 
-export const useOrdersStore = create<OrdersState>((set, get) => ({
-  selectedSegment: 'recent',
-  orders: [],
-  expandedOrderId: null,
-  orderItems: [],
-  loading: true,
-  setSegment: (segment) => set(produce((state: OrdersState) => { state.selectedSegment = segment; })),
-  setOrders: (orders) => set(produce((state: OrdersState) => { state.orders = orders; })),
-  setExpandedOrderId: (orderId) => set(produce((state: OrdersState) => { state.expandedOrderId = orderId; })),
-  setOrderItems: (orderItems) => set(produce((state: OrdersState) => { state.orderItems = orderItems; })),
-  setLoading: (loading) => set(produce((state: OrdersState) => { state.loading = loading; })),
-  fetchOrders: async (token, shopId) => {
-    set({ loading: true });
+interface TActions {
+  fetchOrders: (offset: number, searchValue?: string) => void;
+  fetchOrderData: (orderId: string) => void;
+}
+
+export const useOrdersStore = create<TStates & TActions>((set, get) => ({
+  selectedSegment: localStorage?.getItem("orderSelectedSegment") || "pending",
+  ordersData: {},
+  orderData: { data: {}, isLoading: true, isError: false },
+  setSegment: (segment) =>
+    set(
+      produce((state: TStates) => {
+        state.selectedSegment = segment;
+      })
+    ),
+
+  fetchOrders: async (offset = 0, searchValue?: string) => {
+    const tempOrdersData = { ...get()?.ordersData };
+    const selectedSegment = get()?.selectedSegment;
     try {
-      const data = await fetchOrderList(token, shopId);
-      set({ orders: data.orders, loading: false });
+      set(
+        produce((state: TStates) => {
+          state.ordersData = {
+            ...tempOrdersData,
+            [selectedSegment]: {
+              ...tempOrdersData?.[selectedSegment],
+              isLoading: true,
+            },
+          };
+        })
+      );
+      const data = await fetchOrderList(offset, searchValue);
+      let dataCopy = tempOrdersData?.[selectedSegment]?.data;
+      dataCopy = !offset ? data?.orders : dataCopy?.concat(data?.orders);
+      tempOrdersData[selectedSegment] = {
+        data: dataCopy,
+        isLoading: false,
+        isError: false,
+        hasMore: !!data?.orders?.length && data?.orders?.length % 15 === 0,
+      };
+      set(
+        produce((state: TStates) => {
+          state.ordersData = tempOrdersData;
+        })
+      );
     } catch (error) {
-      console.error('Error fetching orders:', error);
-      set({ loading: false });
+      console.error("Error fetching ordersData:", error);
+      set(
+        produce((state: TStates) => {
+          state.ordersData = {
+            ...tempOrdersData,
+            [selectedSegment]: {
+              ...tempOrdersData?.[selectedSegment],
+              isLoading: false,
+              isError: true,
+            },
+          };
+        })
+      );
     }
   },
-  fetchOrderItems: async (token, orderId) => {
-    set({ loading: true });
+  fetchOrderData: async (orderId) => {
+    set(
+      produce((state: TStates) => {
+        state.orderData = { data: {}, isLoading: true, isError: false };
+      })
+    );
     try {
-      const data = await fetchOrderItemsList(token, orderId);
-      set({ orderItems: data.orderItems, loading: false });
+      const data = await fetchOrderData(orderId);
+
+      set(
+        produce((state: TStates) => {
+          state.orderData = {
+            isLoading: false,
+            data: data,
+            isError: false,
+          };
+        })
+      );
     } catch (error) {
-      console.error('Error fetching order items:', error);
-      set({ loading: false });
+      console.error("Error fetching order items:", error);
+      set(
+        produce((state: TStates) => {
+          state.orderData = {
+            isLoading: false,
+            data: {},
+            isError: false,
+          };
+        })
+      );
     }
   },
-  handleApproveOrder: async (token) => {
-    const { expandedOrderId, fetchOrders } = get();
-    if (!expandedOrderId) {
-      console.error('No order selected');
-      return;
-    }
-    set({ loading: true });
-    try {
-      await acceptOrder(expandedOrderId, token);
-      console.log(`Order ${expandedOrderId} approved`);
-      fetchOrders(token, 1);
-    } catch (error) {
-      console.error('Error approving order:', error);
-      set({ loading: false });
-    }
-    set({ expandedOrderId: null, loading: false });
-  },
-  handleRejectOrder: async (token) => {
-    const { expandedOrderId, fetchOrders } = get();
-    if (!expandedOrderId) {
-      console.error('No order selected');
-      return;
-    }
-    set({ loading: true });
-    try {
-      await rejectOrder(expandedOrderId, token);
-      console.log(`Order ${expandedOrderId} rejected`);
-      fetchOrders(token, 1);
-    } catch (error) {
-      console.error('Error rejecting order:', error);
-      set({ loading: false });
-    }
-    set({ expandedOrderId: null, loading: false });
-  }
 }));

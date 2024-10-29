@@ -1,0 +1,12 @@
+.layout {
+  // padding: 16px;
+  min-height: 100vh;
+  height: 100%;
+  box-sizing: border-box;
+  position: relative;
+  background-color: var(--ant-color-background);
+}
+
+.content {
+  min-height: 100vh;
+}

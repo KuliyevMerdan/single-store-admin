@@ -1,0 +1,8 @@
+.input-with-label {
+  display: flex;
+  flex-direction: column;
+  .helper {
+    font-size: 10px;
+    color: var(--ant-color-text-secondary);
+  }
+}
