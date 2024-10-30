@@ -38,7 +38,7 @@ const StyledSelectDiv = styled("div")`
 const AddEditModal = ({
   selectedWorkingHour,
 }: {
-  selectedWorkingHour: TWorkingHour;
+  selectedWorkingHour: TWorkingHour | string;
 }) => {
   const shopSendInfo = useShopStore((state) => state.shopSendInfo);
   const setShopSendInfo = useShopStore((state) => state.setShopSendInfo);
@@ -67,7 +67,8 @@ const AddEditModal = ({
   weekDayOptions = weekDayOptions?.filter(
     (weekDay) =>
       !existingWeekDays?.includes(weekDay?.value) ||
-      selectedWorkingHour?.weekDay == weekDay?.value
+      ((selectedWorkingHour as TWorkingHour)?.weekDay &&
+        (selectedWorkingHour as TWorkingHour)?.weekDay) == weekDay?.value
   );
 
   const isSaveDisabled =
@@ -78,8 +79,10 @@ const AddEditModal = ({
   useEffect(() => {
     if (!isNew) {
       setWorkingHour({
-        ...selectedWorkingHour,
-        weekDays: selectedWorkingHour ? [selectedWorkingHour.weekDay] : [],
+        ...(selectedWorkingHour as TWorkingHour),
+        weekDays: selectedWorkingHour
+          ? [(selectedWorkingHour as TWorkingHour).weekDay]
+          : [],
       });
     } else {
       setWorkingHour({
@@ -156,11 +159,11 @@ const AddEditModal = ({
     if (!isNew) {
       updateWorkingHour(
         {
-          weekDay: selectedWorkingHour.weekDay!,
+          weekDay: (selectedWorkingHour as TWorkingHour).weekDay!,
           startTime: workingHour?.startTime,
           endTime: workingHour?.endTime,
         },
-        +selectedWorkingHour.id!
+        +(selectedWorkingHour as TWorkingHour).id!
       );
     } else {
       handleSaveWorkingHours(shopSendInfoCopy);
@@ -168,7 +171,9 @@ const AddEditModal = ({
   };
 
   const handleRemoveButton = async () => {
-    const response = await deleteWorkingHour(selectedWorkingHour.id!);
+    const response = await deleteWorkingHour(
+      (selectedWorkingHour as TWorkingHour).id!
+    );
     if (response !== "error") {
       const shopSendInfoCopy = { ...shopSendInfo };
       shopSendInfoCopy.workingHours = shopSendInfoCopy?.workingHours?.filter(

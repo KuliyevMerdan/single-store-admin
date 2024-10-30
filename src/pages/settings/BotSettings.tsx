@@ -58,13 +58,14 @@ const BotSettings = () => {
   }, []);
   const handleSubmit = () => {
     const formData = new FormData();
-    if (botSettingsSendInfo?.message) {
-      formData?.append("message", botSettingsSendInfo?.message);
+
+    if (botSettingsSendInfo?.greetingMessage) {
+      formData?.append("greetingMessage", botSettingsSendInfo?.greetingMessage);
     }
     if (botSettingsSendInfo?.image?.localImage) {
       formData.append("image", botSettingsSendInfo?.image?.imageUpload);
     }
-    saveBotSettingsApi(handleSuccess);
+    saveBotSettingsApi(formData, handleSuccess);
   };
 
   const imgSrc = botSettingsSendInfo?.image?.serverImage
@@ -89,9 +90,9 @@ const BotSettings = () => {
           {
             label: (
               <TextArea
-                value={botSettingsSendInfo?.message}
+                value={botSettingsSendInfo?.greetingMessage}
                 onChange={(e) =>
-                  handleInputChange(e.target.value, "message", e)
+                  handleInputChange(e.target.value, "greetingMessage", e)
                 }
                 autoSize={{ maxRows: 2 }}
                 placeholder={`${t("WriteHere")} `}

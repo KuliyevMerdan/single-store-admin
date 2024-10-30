@@ -72,9 +72,9 @@ const OrderSettings = () => {
           {
             label: (
               <Input
-                value={orderSettingsSendInfo?.minimumOrderPrice}
+                value={orderSettingsSendInfo?.minOrderPrice}
                 onChange={(e) =>
-                  handleInputChange(e.target.value, "minimumOrderPrice", e)
+                  handleInputChange(e.target.value, "minOrderPrice", e)
                 }
                 placeholder={`${t("MinimumOrderPrice")}`}
                 type="number"
@@ -91,9 +91,9 @@ const OrderSettings = () => {
           {
             label: (
               <TextArea
-                value={orderSettingsSendInfo?.checkoutMessage}
+                value={orderSettingsSendInfo?.message}
                 onChange={(e) =>
-                  handleInputChange(e.target.value, "checkoutMessage", e)
+                  handleInputChange(e.target.value, "message", e)
                 }
                 autoSize={{ maxRows: 2 }}
                 placeholder={`${t("WriteHere")} `}

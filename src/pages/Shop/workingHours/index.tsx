@@ -26,7 +26,7 @@ const WorkingHours = () => {
     //eslint-disable-next-line
   }, []);
 
-  const handleWorkHourSelect = (workHour: TWorkingHour) => {
+  const handleWorkHourSelect = (workHour: TWorkingHour | string) => {
     setSelectedWorkingHour(workHour);
     setIsWorkHourModalOpen(true);
   };

@@ -22,11 +22,11 @@ type TActions = {
 };
 
 const initialOrderSettingsData = {
-  checkoutMessage: "",
-  minimumOrderPrice: 0,
+  message: "",
+  minOrderPrice: 0,
 };
 const initialBotSettingsData = {
-  message: "",
+  greetingMessage: "",
   image: "",
 };
 
@@ -52,7 +52,7 @@ export const useSettingStore = create<TStates & TActions>((set) => ({
       set(
         produce((state: TStates) => {
           state.orderSettingsData = {
-            data: data?.orderSettings,
+            data: data,
             isLoading: false,
             isError: false,
           };
@@ -79,12 +79,14 @@ export const useSettingStore = create<TStates & TActions>((set) => ({
         state.botSettingsData = botSettingsData;
       })
     ),
-  setBotSettingsSendInfo: (botSettingsSendInfo) =>
+  setBotSettingsSendInfo: (botSettingsSendInfo) => {
+    console.log("botSettingsSendInfo", botSettingsSendInfo);
     set(
       produce((state: TStates) => {
         state.botSettingsSendInfo = botSettingsSendInfo;
       })
-    ),
+    );
+  },
 
   loadBotSettings: async () => {
     try {
@@ -92,7 +94,12 @@ export const useSettingStore = create<TStates & TActions>((set) => ({
       set(
         produce((state: TStates) => {
           state.botSettingsData = {
-            data: data?.botSettings,
+            data: {
+              ...data,
+              image: {
+                serverImage: data?.imageUrl,
+              },
+            },
             isLoading: false,
             isError: false,
           };

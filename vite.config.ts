@@ -4,6 +4,7 @@ import basicSsl from "@vitejs/plugin-basic-ssl";
 import svgr from "vite-plugin-svgr";
 import { resolve } from "node:path";
 import { readFileSync } from "node:fs";
+import { version } from "./package.json";
 
 //https://vitejs.dev/config/
 export default defineConfig({
@@ -27,6 +28,9 @@ export default defineConfig({
       cert: readFileSync(resolve("sma.internal.pem")),
       key: readFileSync(resolve("sma.internal-key.pem")),
     },
+  },
+  build: {
+    outDir: `ecom-admin-v${version}`, // Use the version number for the output directory
   },
 });
 

@@ -1,8 +1,9 @@
 export type TOrderSettings = {
-  checkoutMessage?: string;
-  minimumOrderPrice?: number;
+  message?: string;
+  minOrderPrice?: number;
 };
 export type TBotSettings = {
-  message?: string;
+  greetingMessage?: string;
+  imageUrl?: any;
   image?: any;
 };
