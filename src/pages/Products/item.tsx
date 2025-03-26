@@ -50,7 +50,10 @@ const Product = () => {
 
   const isCreateDisabled =
     !productSendInfo?.name?.trim() ||
-    !productSendInfo?.price?.toString()?.trim();
+    !(
+      productSendInfo?.price?.toString()?.trim() ||
+      !productSendInfo?.publishStatus
+    );
 
   const stateDifferenceObj = filterDataForEdit(productData?.data, {
     ...productSendInfo,
@@ -439,7 +442,7 @@ const Product = () => {
                   onChange={(e) =>
                     handleInputChange(e.target.value, "price", e)
                   }
-                  placeholder={`${t("Price")} *`}
+                  placeholder={`${t("Price")}`}
                   onKeyDown={(e) => handleKeyDown(e)}
                   type="number"
                 />

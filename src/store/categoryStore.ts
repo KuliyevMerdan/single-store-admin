@@ -44,7 +44,7 @@ export const useCategoriesStore = create<TStates & TActions>((set, get) => ({
     ),
 
   loadCategories: async (offset = 0, searchValue = "") => {
-    const inProducts = window.location.href.includes("products");
+    const inProducts = window.location.href.endsWith("products");
     try {
       const data = await fetchCategories(offset, searchValue);
       data.categories = inProducts

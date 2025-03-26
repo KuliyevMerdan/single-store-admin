@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import React from "react";
+import { Empty } from "antd";
 
 const EmptyComponent = ({
   height = "50vh",
@@ -29,8 +30,10 @@ const EmptyComponent = ({
         flexDirection: "column",
       }}
     >
-      {icon}
-      {/* <img
+      {icon ? (
+        <>
+          {icon}
+          {/* <img
         src={icon}
         alt="empty icon"
         style={{
@@ -40,18 +43,22 @@ const EmptyComponent = ({
           height: imageSize,
         }}
       /> */}
-      <div style={{ fontSize, marginTop: "16px", width: "80%" }}>
-        {t(emptyHeader)}
-      </div>
-      <div
-        style={{
-          marginTop: "5px",
-          color: "var(--ant-color-text-secondary)",
-          fontSize: "var(--ant-font-size-lg)",
-        }}
-      >
-        {t(emptyBody)}
-      </div>
+          <div style={{ fontSize, marginTop: "16px", width: "80%" }}>
+            {t(emptyHeader)}
+          </div>
+          <div
+            style={{
+              marginTop: "5px",
+              color: "var(--ant-color-text-secondary)",
+              fontSize: "var(--ant-font-size-lg)",
+            }}
+          >
+            {t(emptyBody)}
+          </div>
+        </>
+      ) : (
+        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+      )}
     </div>
   );
 };

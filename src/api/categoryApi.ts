@@ -6,12 +6,13 @@ import i18n from "../plugins/reactI18n";
 
 const shopId = useShopStaticStore?.getState()?.shopData?.data?.id;
 export const fetchCategories = async (offset: number, searchValue: string) => {
-  const response = await api.get<any>(`/category/getall/${shopId}`, {
+  const response = await api.get<any>(`/categories`, {
     params: { offset, keyword: searchValue, limit: 10 },
   });
-  if (!response.status?.toString()?.startsWith("2")) {
-    throw new Error(`Error while getting category: ${response.statusText}`);
-  }
+  // if (!response.status?.toString()?.startsWith("2")) {
+  //   throw new Error(`Error while getting category: ${response.statusText}`);
+  // }
+  console.log("response", response);
   return response?.data;
 };
 
@@ -19,7 +20,7 @@ export const createCategory = async (cb: any, sendInfo?: any) => {
   const categorySendInfo =
     sendInfo || useCategoriesStore?.getState()?.categorySendInfo;
 
-  const response = await api.post(`/category`, {
+  const response = await api.post(`/categories`, {
     ...categorySendInfo,
     shopId,
   });
@@ -34,7 +35,7 @@ export const updateCategory = async (cb: any) => {
   const categorySendInfo = useCategoriesStore?.getState()?.categorySendInfo;
 
   const response = await api.patch(
-    `/category/${categorySendInfo?.id}`,
+    `/categories/${categorySendInfo?.id}`,
     categorySendInfo
   );
 
@@ -47,7 +48,7 @@ export const updateCategory = async (cb: any) => {
 
 export const deleteCategory = async (categoryId: string, successCb: any) => {
   try {
-    const response = await api.delete(`/category/${categoryId}`);
+    const response = await api.delete(`/categories/${categoryId}`);
 
     if (response.status?.toString()?.startsWith("2")) {
       const categoriesTemp = { ...useCategoriesStore?.getState()?.categories };

@@ -7,6 +7,7 @@ import InfiniteScroll from "react-infinite-scroll-component";
 import styles from "../styles/infiniteScroll.module.scss";
 import ProductCard from "./ProductCard";
 import { useParams } from "react-router-dom";
+import EmptyComponent from "./EmptyComponent";
 
 const ProductsList = ({
   searchValue,
@@ -39,7 +40,7 @@ const ProductsList = ({
     fetchProducts(offset);
   };
 
-  return (
+  return productsRender?.data?.length ? (
     <>
       <InfiniteScroll
         dataLength={productsRender?.data?.length || 0}
@@ -84,6 +85,8 @@ const ProductsList = ({
         </div>
       </InfiniteScroll>
     </>
+  ) : (
+    <EmptyComponent emptyHeader={t("NoProducts")} height="50vh" />
   );
 };
 

@@ -1,15 +1,12 @@
 import { message } from "antd";
 import api from "../plugins/axios";
 import { useShopStaticStore } from "../store/shopStore";
-import { useUserStore } from "../store/userStore";
 import i18n from "../plugins/reactI18n";
 import { TWorkingHour } from "../types/shop";
 
 export async function fetchShopDataApi() {
-  const userId = useUserStore.getState()?.userCredentials?.data?.userId;
-
   try {
-    const response = await api.get(`/shop/${userId}`);
+    const response = await api.get(`/shops`);
     if (!response.status?.toString()?.startsWith("2")) {
       return { error: "HTTP_ERROR", status: response.status };
     }
@@ -25,7 +22,7 @@ export async function fetchShopDataApi() {
   }
 }
 export const createShop = async (formData: any) => {
-  const response = await api.post(`/shop`, formData);
+  const response = await api.post(`/shops`, formData);
   if (!response.status?.toString()?.startsWith("2")) {
     return "error";
   } else {
@@ -33,8 +30,7 @@ export const createShop = async (formData: any) => {
   }
 };
 export const postWorkingHours = async (workingHours: any) => {
-  const shopId = useShopStaticStore.getState()?.shopData?.data?.id;
-  const response = await api.post(`/workinghours/${shopId}`, workingHours);
+  const response = await api.post(`/workingHours`, workingHours);
   if (!response.status?.toString()?.startsWith("2")) {
     return "error";
   } else {
@@ -42,7 +38,7 @@ export const postWorkingHours = async (workingHours: any) => {
   }
 };
 export const updateWorkingHour = async (sendObj: TWorkingHour, id: number) => {
-  const response = await api.patch(`/workinghours/${id}`, sendObj);
+  const response = await api.patch(`/workingHours/${id}`, sendObj);
   if (!response.status?.toString()?.startsWith("2")) {
     return "error";
   } else {
@@ -51,7 +47,7 @@ export const updateWorkingHour = async (sendObj: TWorkingHour, id: number) => {
 };
 export const updateShop = async (formData: any) => {
   const shopId = useShopStaticStore.getState()?.shopData?.data?.id;
-  const response = await api.patch(`/shop/${shopId}`, formData);
+  const response = await api.patch(`/shops/${shopId}`, formData);
   if (!response.status?.toString()?.startsWith("2")) {
     throw new Error(`Error updating shop: ${response.statusText}`);
   }
@@ -62,7 +58,7 @@ export const deleteShop = async (successCb: any) => {
   const shopId = useShopStaticStore.getState()?.shopData?.data?.id;
 
   try {
-    const response = await api.delete(`/shop/${shopId}`);
+    const response = await api.delete(`/shops/${shopId}`);
 
     if (response.status?.toString()?.startsWith("2")) {
       successCb();
@@ -76,7 +72,7 @@ export const deleteShop = async (successCb: any) => {
 };
 export const deleteWorkingHour = async (id: number) => {
   try {
-    const response = await api.delete(`/workinghours/${id}`);
+    const response = await api.delete(`/workingHours/${id}`);
 
     if (response.status?.toString()?.startsWith("2")) {
       console.log("deleted");

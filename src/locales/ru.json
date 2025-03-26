@@ -131,5 +131,6 @@
   "CompleteOrder": "Sargydy tamamla",
   "OrderAcceptedSuccessfully": "Sargyt kabul edildi",
   "OrderRejectedSuccessfully": "Sargyt ret edildi",
-  "OrderCompletedSuccessfully": "Sargyt tamamlandy"
+  "OrderCompletedSuccessfully": "Sargyt tamamlandy",
+  "AddressNotAvailable": "Address not available"
 }

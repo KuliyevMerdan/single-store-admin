@@ -1,13 +1,11 @@
 import api from "../plugins/axios";
 import { useGeneralStore } from "../store/generalStore";
 import { useOrdersStore } from "../store/orderStore";
-import { useShopStaticStore } from "../store/shopStore";
 
 export const fetchOrderList = async (offset: number, keyword?: string) => {
-  const shopId = useShopStaticStore?.getState()?.shopData?.data?.id;
   const selectedSegment = useOrdersStore?.getState()?.selectedSegment;
 
-  const response = await api.get(`/order/list/${shopId}`, {
+  const response = await api.get(`/orders`, {
     params: { keyword, offset, limit: 10, status: selectedSegment },
   });
   if (!response.status?.toString()?.startsWith("2")) {
@@ -16,7 +14,7 @@ export const fetchOrderList = async (offset: number, keyword?: string) => {
   return response?.data;
 };
 export const fetchOrderData = async (orderId: string) => {
-  const response = await api.get(`/order/${orderId}`);
+  const response = await api.get(`/orders/${orderId}`);
   if (!response.status?.toString()?.startsWith("2")) {
     throw new Error(
       `Error fetching order getlist item: ${response.statusText}`
@@ -35,7 +33,7 @@ export const handleStatusChange = async (
 ) => {
   setIsButtonLoading({ [buttonValue]: true });
 
-  const response = await api.patch(`/order/${status}/${orderId}`);
+  const response = await api.patch(`/orders/${orderId}/${status}`);
   if (!response.status?.toString()?.startsWith("2")) {
     setIsButtonLoading({ [buttonValue]: false });
 

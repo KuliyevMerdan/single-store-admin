@@ -131,5 +131,6 @@
   "CompleteOrder": "Complete order",
   "OrderAcceptedSuccessfully": "Order accepted",
   "OrderRejectedSuccessfully": "Order canceled",
-  "OrderCompletedSuccessfully": "Order completed"
+  "OrderCompletedSuccessfully": "Order completed",
+  "AddressNotAvailable": "Address not available"
 }

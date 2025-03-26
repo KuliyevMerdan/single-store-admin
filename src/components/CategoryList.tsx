@@ -6,6 +6,7 @@ import InfiniteScroll from "react-infinite-scroll-component";
 import { useCategoriesStore } from "../store/categoryStore";
 import { TCategory } from "../types/category";
 import List from "./List";
+import EmptyComponent from "./EmptyComponent";
 
 const CategoryList = ({
   searchValue = "",
@@ -49,7 +50,7 @@ const CategoryList = ({
     //eslint-disable-next-line
   }, [categories]);
 
-  return (
+  return categories?.data?.length ? (
     <>
       <InfiniteScroll
         dataLength={categories?.data?.length || 0}
@@ -85,6 +86,8 @@ const CategoryList = ({
         <List list={[...categoriesList]} />
       </InfiniteScroll>
     </>
+  ) : (
+    <EmptyComponent emptyHeader={t("NoCategories")} height="50vh" />
   );
 };
 

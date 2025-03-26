@@ -50,7 +50,7 @@ const shopInitialValues: TShop = {
     lat: undefined,
   },
   address: "",
-  phoneNumber: WebApp?.initDataUnsafe?.user?.phone,
+  // phoneNumber: WebApp?.initDataUnsafe?.user?.phone,
 };
 const setButtonLoading = useGeneralStore.getState().setIsButtonLoading;
 
@@ -108,7 +108,7 @@ export const useShopStore = create<TStates & TActions>()((set, get) => ({
     });
     const shopData = useShopStaticStore.getState()?.shopData;
     const successResponseHandler = (data: any) => {
-      const setShopData = useShopStaticStore.getState()?.setShopData;
+      const fetchShopData = useShopStaticStore.getState()?.fetchShopData;
       if (data !== "error") {
         if (type === "create") {
           shopSendInfoCopy = {
@@ -122,11 +122,13 @@ export const useShopStore = create<TStates & TActions>()((set, get) => ({
             })
           );
         }
-        setShopData({
-          data: { ...shopData?.data, ...shopSendInfoCopy },
-          isLoading: false,
-          isError: false,
-        });
+        console.log("setting data", { ...shopData?.data, ...shopSendInfoCopy });
+        // setShopData({
+        //   data: { ...shopData?.data, ...shopSendInfoCopy },
+        //   isLoading: false,
+        //   isError: false,
+        // });
+        fetchShopData();
         successCb();
         setButtonLoading({ save: false });
       }
@@ -159,6 +161,7 @@ export const useShopStore = create<TStates & TActions>()((set, get) => ({
           });
         }
         if (spreadData && Object?.values(spreadData)?.length) {
+          console.log("in shop store");
           await updateShop(formData).then((data) => {
             successResponseHandler(data);
           });
@@ -247,7 +250,7 @@ export const useShopStaticStore = create<TStatesStatic & TActionsStatic>()(
             const webUsername = WebApp?.initDataUnsafe?.user?.username;
 
             const handleSubmit = useShopStore?.getState()?.handleSubmit;
-            if (response?.username !== webUsername) {
+            if (webUsername && response?.username !== webUsername) {
               handleSubmit(() => console.log("saved"), "update", {
                 username: webUsername,
               });

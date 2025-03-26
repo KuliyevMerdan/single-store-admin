@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { produce } from "immer";
 import { TItem } from "../types/general";
 import { fetchOrderData, fetchOrderList } from "../api/orderApi";
-import { TOrder, TOrdersData } from "../types/order";
+import { TOrder, TOrdersData } from "../types/Order";
 
 interface TStates {
   selectedSegment: string;

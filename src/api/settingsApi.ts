@@ -4,7 +4,7 @@ import { useShopStaticStore } from "../store/shopStore";
 
 const shopId = useShopStaticStore?.getState()?.shopData?.data?.id;
 export const fetchOrderSettings = async () => {
-  const response = await api.get<any>(`/settings/order/${shopId}`);
+  const response = await api.get<any>(`/settings/order`);
   if (!response.status?.toString()?.startsWith("2")) {
     throw new Error(`Error while getting category: ${response.statusText}`);
   }
@@ -15,7 +15,7 @@ export const saveOrderSettingsApi = async (cb: any) => {
   const orderSettingsSendInfo =
     useSettingStore?.getState()?.orderSettingsSendInfo;
 
-  const response = await api.patch(`/settings/order/${shopId}`, {
+  const response = await api.patch(`/settings/order`, {
     ...orderSettingsSendInfo,
     minOrderPrice: Number(orderSettingsSendInfo?.minOrderPrice || 0),
     shopId,
@@ -27,7 +27,7 @@ export const saveOrderSettingsApi = async (cb: any) => {
   }
 };
 export const fetchBotSettings = async () => {
-  const response = await api.get<any>(`/settings/bot/${shopId}`);
+  const response = await api.get<any>(`/settings/bot`);
   if (!response.status?.toString()?.startsWith("2")) {
     throw new Error(`Error while getting category: ${response.statusText}`);
   }
@@ -35,7 +35,7 @@ export const fetchBotSettings = async () => {
 };
 
 export const saveBotSettingsApi = async (formData: any, cb: any) => {
-  const response = await api.patch(`/settings/bot/${shopId}`, formData);
+  const response = await api.patch(`/settings/bot`, formData);
   if (response.status?.toString()?.startsWith("2")) {
     cb();
   } else {
