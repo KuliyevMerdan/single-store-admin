@@ -49,6 +49,7 @@ export const updateShop = async (formData: any) => {
   const shopId = useShopStaticStore.getState()?.shopData?.data?.id;
   const response = await api.patch(`/shops/${shopId}`, formData);
   if (!response.status?.toString()?.startsWith("2")) {
+    message.error(i18n.t("SomethingWentWrong"));
     throw new Error(`Error updating shop: ${response.statusText}`);
   }
   return response?.data;

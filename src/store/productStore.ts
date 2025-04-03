@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { produce } from "immer";
-import { TProduct, TProducts } from "../types/product";
+import { TProduct, TProducts } from "../types/Product";
 import { TItem } from "../types/general";
 import {
   createProduct,

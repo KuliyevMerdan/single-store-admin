@@ -1,4 +1,4 @@
-import WebApp from "@twa-dev/sdk";
+import WebApp from "mk-start-sdk";
 import { darkTheme, lightTheme, sharedTheme } from "../plugins/antd";
 import { useThemeStore } from "../store/themeStore";
 import { useUserStore } from "../store/userStore";
@@ -28,7 +28,7 @@ export const useAppHook = () => {
   };
 
   const webAppThemeHandler = useCallback(() => {
-    const newTheme = "dark";
+    const newTheme = WebApp.colorScheme || "dark";
     const newThemeColor =
       "button_color" in (WebApp?.themeParams || {})
         ? WebApp?.themeParams?.button_color

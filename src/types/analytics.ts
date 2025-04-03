@@ -1,10 +1,8 @@
-export type TProductAnalytics = {
-  name?: string;
-  id?: number;
+export type TAnalytics = {
+  customer: TAnalytic;
+  order: TAnalytic;
 };
-export type TOrderAnalytics = {
-  count?: number;
-};
-export type TCustomerAnalytics = {
-  count?: number;
+
+export type TAnalytic = {
+  count: number;
 };

@@ -49,6 +49,7 @@ export const useSettingStore = create<TStates & TActions>((set) => ({
   loadOrderSettings: async () => {
     try {
       const data = await fetchOrderSettings();
+
       set(
         produce((state: TStates) => {
           state.orderSettingsData = {
@@ -56,6 +57,7 @@ export const useSettingStore = create<TStates & TActions>((set) => ({
             isLoading: false,
             isError: false,
           };
+          state.orderSettingsSendInfo = data;
         })
       );
     } catch (error: any) {
@@ -80,7 +82,6 @@ export const useSettingStore = create<TStates & TActions>((set) => ({
       })
     ),
   setBotSettingsSendInfo: (botSettingsSendInfo) => {
-    console.log("botSettingsSendInfo", botSettingsSendInfo);
     set(
       produce((state: TStates) => {
         state.botSettingsSendInfo = botSettingsSendInfo;
@@ -93,16 +94,18 @@ export const useSettingStore = create<TStates & TActions>((set) => ({
       const data = await fetchBotSettings();
       set(
         produce((state: TStates) => {
-          state.botSettingsData = {
-            data: {
-              ...data,
-              image: {
-                serverImage: data?.imageUrl,
-              },
+          const tempSetInfo = {
+            ...data,
+            image: {
+              serverImage: data?.imageUrl,
             },
+          };
+          state.botSettingsData = {
+            data: tempSetInfo,
             isLoading: false,
             isError: false,
           };
+          state.botSettingsSendInfo = tempSetInfo;
         })
       );
     } catch (error: any) {

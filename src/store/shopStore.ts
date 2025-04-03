@@ -13,7 +13,7 @@ import { useGeneralStore } from "./generalStore";
 import { useUserStore } from "./userStore";
 import { message } from "antd";
 import i18n from "../plugins/reactI18n";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "mk-start-sdk";
 
 type TStates = {
   shopSendInfo: TShop;
@@ -122,7 +122,6 @@ export const useShopStore = create<TStates & TActions>()((set, get) => ({
             })
           );
         }
-        console.log("setting data", { ...shopData?.data, ...shopSendInfoCopy });
         // setShopData({
         //   data: { ...shopData?.data, ...shopSendInfoCopy },
         //   isLoading: false,
@@ -136,7 +135,6 @@ export const useShopStore = create<TStates & TActions>()((set, get) => ({
 
     const errorResponseHandler = (error: any) => {
       setButtonLoading({ save: false });
-      console.log(error?.status, error);
       if (error?.status === 413) {
         message.error(i18n.t("FileIsTooLarge"));
       }
@@ -161,7 +159,6 @@ export const useShopStore = create<TStates & TActions>()((set, get) => ({
           });
         }
         if (spreadData && Object?.values(spreadData)?.length) {
-          console.log("in shop store");
           await updateShop(formData).then((data) => {
             successResponseHandler(data);
           });
@@ -180,7 +177,6 @@ export const useShopStore = create<TStates & TActions>()((set, get) => ({
     const shopData = useShopStaticStore.getState()?.shopData;
 
     const errorResponseHandler = (error: any) => {
-      console.log(error?.status, error);
       if (error?.status === 413) {
         message.error(i18n.t("FileIsTooLarge"));
       }

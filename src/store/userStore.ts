@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { produce } from "immer";
 import { loginUser } from "../api/authApi";
 import { TUser } from "../types/user";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "mk-start-sdk";
 import { TItem } from "../types/general";
 import { createJSONStorage, persist } from "zustand/middleware";
 

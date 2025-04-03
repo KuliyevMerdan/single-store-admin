@@ -65,9 +65,9 @@ function OrderAccordion() {
                 <div className={styles["input-with-label"]}>
                   <div className={styles["helper"]}>{t("DateAndTime")}</div>
                   <div>
-                    {dayjs(orderRender?.createdAt)?.format(
-                      defaultDateAndTimeFormat
-                    )}
+                    {dayjs
+                      .unix(orderRender.createdAt!)
+                      ?.format(defaultDateAndTimeFormat)}
                   </div>
                 </div>
               ),

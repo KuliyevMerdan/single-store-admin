@@ -21,11 +21,14 @@ const BannerSection = () => {
   return (
     <Banner
       background={
-        <img
-          alt="Nasa streams"
-          src={imgSrc}
-          style={{ opacity: "0.2", width: "100%", objectFit: "cover" }}
-        />
+        <div className={styles["banner-img"]}>
+          <img
+            alt="Nasa streams"
+            src={imgSrc}
+            style={{ width: "100%", objectFit: "cover" }}
+          />
+          <div className={styles["img-cover"]}></div>
+        </div>
       }
       header={
         <div className={styles["banner-header"]}>

@@ -1,4 +1,4 @@
-import WebApp from "@twa-dev/sdk";
+import WebApp from "mk-start-sdk";
 
 export const darkBackgroundColor = "#000000";
 export const darkLayoutColor = "#181819";

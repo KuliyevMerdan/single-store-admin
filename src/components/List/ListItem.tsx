@@ -14,7 +14,18 @@ function ListItem({ item }: { item: TListItem }) {
       {type === "button" ? (
         <div className={styles["list-item"]} onClick={action}>
           <div className={styles["left"]}>
-            {icon && <div className="icon">{icon}</div>}
+            {icon && (
+              <div
+                className="icon"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                {icon}
+              </div>
+            )}
             {label && <div className="label">{label}</div>}
           </div>
           {action && <div className="action">{actionIcon}</div>}

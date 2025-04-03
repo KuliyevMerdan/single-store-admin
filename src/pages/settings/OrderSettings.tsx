@@ -74,10 +74,26 @@ const OrderSettings = () => {
               <Input
                 value={orderSettingsSendInfo?.minOrderPrice}
                 onChange={(e) =>
-                  handleInputChange(e.target.value, "minOrderPrice", e)
+                  handleInputChange(
+                    e.target.value ? +e.target.value : e.target.value,
+                    "minOrderPrice",
+                    e
+                  )
                 }
                 placeholder={`${t("MinimumOrderPrice")}`}
                 type="number"
+                onFocus={(e) =>
+                  e.target.addEventListener(
+                    "wheel",
+                    (e) => e.preventDefault(),
+                    { passive: false }
+                  )
+                }
+                onBlur={(e) =>
+                  e.target.removeEventListener("wheel", (e) =>
+                    e.preventDefault()
+                  )
+                }
               />
             ),
             type: "input",

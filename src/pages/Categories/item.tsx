@@ -16,7 +16,7 @@ import {
 } from "../../config/themeConstants";
 import { useThemeStore } from "../../store/themeStore";
 import { useCallback, useEffect } from "react";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "mk-start-sdk";
 import { filterDataForEdit } from "../../functions/filterDataForEdit";
 import containerVariants from "../../config/motionConstants";
 import { motion } from "framer-motion";

@@ -2,7 +2,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { deleteProduct } from "../../api/productApi";
 import List from "../../components/List";
 import { useTranslation } from "react-i18next";
-import { Input } from "antd";
+import { Image, Input } from "antd";
 import { useProductsStore } from "../../store/productStore";
 import { MainButton } from "@twa-dev/sdk/react";
 import { useGeneralStore } from "../../store/generalStore";
@@ -12,7 +12,7 @@ import {
 } from "../../config/themeConstants";
 import { useThemeStore } from "../../store/themeStore";
 import { useCallback, useEffect, useRef, useState } from "react";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "mk-start-sdk";
 import { filterDataForEdit } from "../../functions/filterDataForEdit";
 import TextArea from "antd/es/input/TextArea";
 import { IoMdAddCircle } from "react-icons/io";
@@ -26,6 +26,7 @@ import styles from "../../styles/item.module.scss";
 import Loader from "../../components/Loader";
 import containerVariants from "../../config/motionConstants";
 import { motion } from "framer-motion";
+import { isObject } from "../../functions/isObject";
 
 const Product = () => {
   const navigate = useNavigate();
@@ -58,7 +59,6 @@ const Product = () => {
   const stateDifferenceObj = filterDataForEdit(productData?.data, {
     ...productSendInfo,
   });
-
   const isUpdateDisabled = !Object.keys(stateDifferenceObj)?.length;
 
   const isSaveDisabled = isNew
@@ -350,7 +350,7 @@ const Product = () => {
     ? [
         {
           icon: (
-            <img
+            <Image
               src={imgSrc}
               style={{ width: "50px", height: "50px", objectFit: "cover" }}
             />
@@ -384,7 +384,7 @@ const Product = () => {
             action: () => setIsCategorySelectModalOpen(true),
             actionIcon: (
               <div style={{ color: "var(--ant-color-primary" }}>
-                {productSendInfo?.categoryId
+                {isObject(productSendInfo?.categoryId)
                   ? productSendInfo?.categoryId?.name
                   : t("Add")}
               </div>
@@ -440,11 +440,27 @@ const Product = () => {
                 <Input
                   value={productSendInfo?.price}
                   onChange={(e) =>
-                    handleInputChange(e.target.value, "price", e)
+                    handleInputChange(
+                      e.target.value ? +e.target.value : e.target.value,
+                      "price",
+                      e
+                    )
                   }
                   placeholder={`${t("Price")}`}
                   onKeyDown={(e) => handleKeyDown(e)}
                   type="number"
+                  onFocus={(e) =>
+                    e.target.addEventListener(
+                      "wheel",
+                      (e) => e.preventDefault(),
+                      { passive: false }
+                    )
+                  }
+                  onBlur={(e) =>
+                    e.target.removeEventListener("wheel", (e) =>
+                      e.preventDefault()
+                    )
+                  }
                 />
               </div>
             ),
@@ -460,11 +476,27 @@ const Product = () => {
                 <Input
                   value={productSendInfo?.discount}
                   onChange={(e) =>
-                    handleInputChange(e.target.value, "discount", e)
+                    handleInputChange(
+                      e.target.value ? +e.target.value : e.target.value,
+                      "discount",
+                      e
+                    )
                   }
                   placeholder={`${t("Discount")}`}
                   onKeyDown={(e) => handleKeyDown(e)}
                   type="number"
+                  onFocus={(e) =>
+                    e.target.addEventListener(
+                      "wheel",
+                      (e) => e.preventDefault(),
+                      { passive: false }
+                    )
+                  }
+                  onBlur={(e) =>
+                    e.target.removeEventListener("wheel", (e) =>
+                      e.preventDefault()
+                    )
+                  }
                 />
               </div>
             ),
@@ -479,11 +511,27 @@ const Product = () => {
                 <Input
                   value={productSendInfo?.stock}
                   onChange={(e) =>
-                    handleInputChange(e.target.value, "stock", e)
+                    handleInputChange(
+                      e.target.value ? +e.target.value : e.target.value,
+                      "stock",
+                      e
+                    )
                   }
                   placeholder={`${t("Stock")}`}
                   onKeyDown={(e) => handleKeyDown(e)}
                   type="number"
+                  onFocus={(e) =>
+                    e.target.addEventListener(
+                      "wheel",
+                      (e) => e.preventDefault(),
+                      { passive: false }
+                    )
+                  }
+                  onBlur={(e) =>
+                    e.target.removeEventListener("wheel", (e) =>
+                      e.preventDefault()
+                    )
+                  }
                 />
               </div>
             ),

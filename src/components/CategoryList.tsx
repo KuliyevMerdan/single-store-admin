@@ -37,7 +37,6 @@ const CategoryList = ({
   };
 
   const categoriesList = useMemo(() => {
-    console.log(categories);
     //TODO: if the category list is displayed in products by category filter it and add productCount as action icon
     return categories?.data?.map((category: TCategory) => {
       return {

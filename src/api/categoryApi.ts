@@ -12,7 +12,6 @@ export const fetchCategories = async (offset: number, searchValue: string) => {
   // if (!response.status?.toString()?.startsWith("2")) {
   //   throw new Error(`Error while getting category: ${response.statusText}`);
   // }
-  console.log("response", response);
   return response?.data;
 };
 

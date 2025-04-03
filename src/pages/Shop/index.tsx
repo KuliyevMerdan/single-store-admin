@@ -17,7 +17,7 @@ import {
   lightDisabledButtonColor,
 } from "../../config/themeConstants";
 import { imageUrl } from "../../api";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "mk-start-sdk";
 import { deleteShop } from "../../api/shopApi";
 import { filterDataForEdit } from "../../functions/filterDataForEdit";
 import ShopWelcome from "./ShopWelcome";

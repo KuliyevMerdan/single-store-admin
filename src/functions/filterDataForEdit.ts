@@ -17,8 +17,9 @@ export const filterDataForEdit = (
   for (const key of Object.keys(newData)) {
     if (JSON.stringify(oldData[key]) !== JSON.stringify(newData[key])) {
       if (
-        newData[key] === "" ||
-        (JSON.stringify(newData[key]) === "[]" && shouldNullEmptyArray)
+        // newData[key] === "" ||
+        JSON.stringify(newData[key]) === "[]" &&
+        shouldNullEmptyArray
       ) {
         newData[key] = null;
       }

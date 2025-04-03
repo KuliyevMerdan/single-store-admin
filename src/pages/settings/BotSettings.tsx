@@ -18,6 +18,15 @@ import TextArea from "antd/es/input/TextArea";
 import UploadImageButton from "../../components/UploadImageButton";
 import { imageUrl } from "../../api";
 import { FaTrash } from "react-icons/fa";
+import { Image } from "antd";
+import styled from "styled-components";
+
+const StyledImage = styled(Image)`
+  width: 100% !important;
+  & .ant-image {
+    width: 100% !important;
+  }
+`;
 
 const BotSettings = () => {
   const navigate = useNavigate();
@@ -106,10 +115,15 @@ const BotSettings = () => {
         hint={t("GreetingMessageHint")}
       />
       {imgSrc ? (
-        <div style={{ marginTop: "16px" }}>
-          <img
+        <div style={{ marginTop: "16px", width: "100%" }}>
+          <StyledImage
             src={imgSrc}
-            style={{ height: "200px", width: "100%", objectFit: "cover" }}
+            style={{
+              height: "200px",
+              width: "100%",
+              objectFit: "cover",
+              padding: "0 16px",
+            }}
           />
           <List
             list={[

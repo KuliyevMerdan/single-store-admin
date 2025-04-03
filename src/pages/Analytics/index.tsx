@@ -9,26 +9,12 @@ import { motion } from "framer-motion";
 const Analytics = () => {
   const { t } = useTranslation();
 
-  const loadProductAnalytics = useAnalyticsStore(
-    (state) => state.loadProductAnalytics
-  );
-  const loadOrderAnalytics = useAnalyticsStore(
-    (state) => state.loadOrderAnalytics
-  );
-  const loadCustomerAnalytics = useAnalyticsStore(
-    (state) => state.loadCustomerAnalytics
-  );
+  const loadAnalytics = useAnalyticsStore((state) => state.loadAnalytics);
 
-  // const productAnalytics = useAnalyticsStore((state) => state.productAnalytics);
-  const orderAnalytics = useAnalyticsStore((state) => state.orderAnalytics);
-  const customerAnalytics = useAnalyticsStore(
-    (state) => state.customerAnalytics
-  );
+  const analytics = useAnalyticsStore((state) => state.analytics);
 
   useEffect(() => {
-    loadProductAnalytics();
-    loadCustomerAnalytics();
-    loadOrderAnalytics();
+    loadAnalytics();
 
     //eslint-disable-next-line
   }, []);
@@ -45,10 +31,10 @@ const Analytics = () => {
         list={[
           {
             label: t("TotalCustomers"),
-            actionIcon: customerAnalytics?.isLoading ? (
+            actionIcon: analytics?.isLoading ? (
               <Spin />
             ) : (
-              customerAnalytics?.data?.count
+              analytics?.data?.customer?.count
             ),
           },
         ]}
@@ -58,10 +44,10 @@ const Analytics = () => {
         list={[
           {
             label: t("TotalOrders"),
-            actionIcon: orderAnalytics?.isLoading ? (
+            actionIcon: analytics?.isLoading ? (
               <Spin />
             ) : (
-              orderAnalytics?.data?.count
+              analytics?.data?.order?.count
             ),
           },
         ]}

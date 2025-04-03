@@ -59,7 +59,6 @@ const Categories = () => {
       navigate(`/categories/new`);
     }
   };
-  console.log(categories);
 
   return categories?.isLoading ? (
     <Loader />

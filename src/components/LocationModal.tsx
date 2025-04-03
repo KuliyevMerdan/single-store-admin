@@ -98,7 +98,6 @@ const LocationModal: React.FC<LocationModalProps> = ({ onSelectLocation }) => {
 
   const fetchAddress = async (lat: number, lng: number) => {
     const fetchedAddress = await getAddressFromCoordinates(lat, lng);
-    console.log("fetchedAddress", fetchedAddress);
     setAddress(fetchedAddress);
   };
 

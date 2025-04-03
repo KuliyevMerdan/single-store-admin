@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useUserStore } from "../store/userStore";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "mk-start-sdk";
 import createAuthRefreshInterceptor from "axios-auth-refresh";
 import { logout } from "../functions/logout";
 
@@ -36,9 +36,8 @@ api.interceptors.request.use(
 createAuthRefreshInterceptor(
   api,
   async () => {
-    console.log("401 error detected, logging out...");
-    logout(); // Log out function
-    return Promise.reject(); // Ensure no retry is attempted
+    logout();
+    return Promise.reject();
   },
   {
     statusCodes: [401],

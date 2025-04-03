@@ -14,7 +14,7 @@ export interface TOrder {
   customerId?: number;
   total?: number;
   status?: string;
-  createdAt?: string;
+  createdAt?: number;
   items?: TOrderItem[];
   phoneNumber?: string;
   address?: string;
