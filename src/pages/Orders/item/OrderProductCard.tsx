@@ -4,7 +4,7 @@ import defaultImageRu from "../../../assets/default_ru.png";
 import defaultImageTm from "../../../assets/default_tm.png";
 import { useUserStore } from "../../../store/userStore";
 import { imageUrl } from "../../../api";
-import { TOrderItem } from "../../../types/order";
+import { TOrderItem } from "../../../types/Order";
 
 const OrderProductCard = ({ product }: { product: TOrderItem }) => {
   const user = useUserStore((state) => state.user);

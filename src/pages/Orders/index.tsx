@@ -11,7 +11,7 @@ import OrderCard from "../../components/order/OrderCard";
 import InfiniteScroll from "react-infinite-scroll-component";
 import styles from "../../styles/infiniteScroll.module.scss";
 import styled from "styled-components";
-import { TOrder } from "../../types/order";
+import { TOrder } from "../../types/Order";
 import containerVariants from "../../config/motionConstants";
 import { motion } from "framer-motion";
 import { stringCapitalizer } from "../../functions/stringCapitalizer";
