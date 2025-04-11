@@ -8,8 +8,8 @@ import {
   darkBackgroundColor,
   lightBackgroundColor,
 } from "../../config/themeConstants";
-import { BackButton } from "@twa-dev/sdk/react";
 import { useShopStaticStore } from "../../store/shopStore";
+import { BackButton } from 'mk-start-sdk/react';
 
 const Layout = () => {
   const theme = useThemeStore((state) => state.theme);
