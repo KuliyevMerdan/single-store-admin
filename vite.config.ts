@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import svgr from "vite-plugin-svgr";
 // import { resolve } from "node:path";
 // import { readFileSync } from "node:fs";
-import { version } from "./package.json";
+// import { version } from "./package.json";
 
 //https://vitejs.dev/config/
 export default defineConfig({
@@ -29,9 +29,9 @@ export default defineConfig({
     //   key: readFileSync(resolve("./cert/localhost-key.pem")),
     // },
   },
-  build: {
-    outDir: `ecom-admin-v${version}`, // Use the version number for the output directory
-  },
+  // build: {
+  //   outDir: `ecom-admin-v${version}`, // Use the version number for the output directory
+  // },
 });
 
 // export default defineConfig({
