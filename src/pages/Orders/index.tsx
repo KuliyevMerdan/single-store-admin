@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import List from "../../components/List";
 import Loader from "../../components/Loader";
 import EmptyComponent from "../../components/EmptyComponent";
-import OrderEmptyIcon from "../../assets/OrderEmptyIcon.svg";
+import OrderEmptyIcon from "../../assets/orderEmptyIcon.svg";
 import OrderCard from "../../components/order/OrderCard";
 import InfiniteScroll from "react-infinite-scroll-component";
 import styles from "../../styles/infiniteScroll.module.scss";
