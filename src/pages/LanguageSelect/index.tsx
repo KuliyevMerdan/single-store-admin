@@ -1,5 +1,5 @@
 import styles from "../../styles/languageSelect.module.scss";
-import { BackButton } from "@twa-dev/sdk/react";
+import { BackButton } from "mk-start-sdk/react";
 import i18n from "../../plugins/reactI18n";
 import List from "../../components/List";
 import { useTranslation } from "react-i18next";
