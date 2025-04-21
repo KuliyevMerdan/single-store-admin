@@ -4,7 +4,8 @@ import List from "../../components/List";
 import { useTranslation } from "react-i18next";
 import { Image, Input } from "antd";
 import { useProductsStore } from "../../store/productStore";
-import { MainButton } from "@twa-dev/sdk/react";
+import { MainButton } from "mk-start-sdk/react";
+
 import { useGeneralStore } from "../../store/generalStore";
 import {
   darkDisabledButtonColor,

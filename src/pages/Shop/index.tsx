@@ -9,7 +9,8 @@ import List from "../../components/List";
 import defaultBgImg from "../../assets/shop_background_placeholder.png";
 import TextArea from "antd/es/input/TextArea";
 import { Input } from "antd";
-import { MainButton } from "@twa-dev/sdk/react";
+import { MainButton } from "mk-start-sdk/react";
+
 import { useGeneralStore } from "../../store/generalStore";
 import { useThemeStore } from "../../store/themeStore";
 import {

@@ -6,7 +6,8 @@ import List from "../../components/List";
 import { Input } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
 import Loader from "../../components/Loader";
-import { MainButton } from "@twa-dev/sdk/react";
+import { MainButton } from "mk-start-sdk/react";
+
 import ProductsList from "../../components/ProductsList";
 import containerVariants from "../../config/motionConstants";
 import { motion } from "framer-motion";

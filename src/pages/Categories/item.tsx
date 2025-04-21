@@ -8,7 +8,8 @@ import List from "../../components/List";
 import { useTranslation } from "react-i18next";
 import { Input } from "antd";
 import { useCategoriesStore } from "../../store/categoryStore";
-import { MainButton } from "@twa-dev/sdk/react";
+import { MainButton } from "mk-start-sdk/react";
+
 import { useGeneralStore } from "../../store/generalStore";
 import {
   darkDisabledButtonColor,

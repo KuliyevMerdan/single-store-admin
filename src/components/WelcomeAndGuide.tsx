@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import styles from "../styles/welcomeAndGuide.module.scss";
-import { MainButton } from "@twa-dev/sdk/react";
+import { MainButton } from "mk-start-sdk/react";
+
 import { useEffect } from "react";
 import WebApp from "mk-start-sdk";
 import { useThemeStore } from "../store/themeStore";
