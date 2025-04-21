@@ -5,7 +5,7 @@ import { useUserStore } from "../store/userStore";
 import { useCallback, useEffect, useState } from "react";
 import dayjs from "dayjs";
 import i18n from "../plugins/reactI18n";
-import WebView from "@twa-dev/sdk";
+import WebView from "mk-start-sdk";
 import ru from "antd/locale/ru_RU";
 import en from "antd/locale/en_US";
 import tk from "antd/locale/tk_TK";
