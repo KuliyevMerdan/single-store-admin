@@ -3,4 +3,5 @@ export type TUser = {
   username: string;
   name: string;
   accessToken: string;
+  isModerator: boolean;
 };

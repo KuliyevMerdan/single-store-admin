@@ -2,8 +2,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 // import basicSsl from "@vitejs/plugin-basic-ssl";
 import svgr from "vite-plugin-svgr";
-// import { resolve } from "node:path";
-// import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { readFileSync } from "node:fs";
 // import { version } from "./package.json";
 
 //https://vitejs.dev/config/
@@ -24,10 +24,10 @@ export default defineConfig({
   ],
   server: {
     host: "0.0.0.0",
-    // https: {
-    //   cert: readFileSync(resolve("./cert/localhost.pem")),
-    //   key: readFileSync(resolve("./cert/localhost-key.pem")),
-    // },
+    https: {
+      cert: readFileSync(resolve('./cert/exam.com+3.pem')),
+      key: readFileSync(resolve('./cert/exam.com+3-key.pem'))
+    },
   },
   // build: {
   //   outDir: `ecom-admin-v${version}`, // Use the version number for the output directory

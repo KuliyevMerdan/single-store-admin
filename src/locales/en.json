@@ -108,6 +108,13 @@
   "Remove": "Remove",
   "OrderSettings": "Order settings",
   "BotSettings": "Bot settings",
+  "Shops": "Shops",
+  "AllShops": "All shops",
+  "Statuses": "Statuses",
+  "NoShops": "No shops found",
+  "AreYouSure": "Are you sure?",
+  "StatusUpdated": "Status updated",
+  "UsernameShouldBeAdded": "Username should be added",
   "MinimumOrderPrice": "Minimum order price",
   "MinimumOrderPriceHint": "Enter minimal order price, encouraging purchases and increasing sales efficiency",
   "CheckoutMessage": "Checkout message",
@@ -132,5 +139,19 @@
   "OrderAcceptedSuccessfully": "Order accepted",
   "OrderRejectedSuccessfully": "Order canceled",
   "OrderCompletedSuccessfully": "Order completed",
-  "AddressNotAvailable": "Address not available"
+  "AddressNotAvailable": "Address not available",
+  "WorkDays": "Work days",
+  "WeekDays": {
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday",
+    "6": "Saturday",
+    "0": "Sunday"
+  },
+  "ShopClosed": "Closed",
+  "ShopOpen": "Open",
+  "WithoutOff": "No days off",
+  "LocationButton": "Location"
 }

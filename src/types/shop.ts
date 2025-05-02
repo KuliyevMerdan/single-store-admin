@@ -1,5 +1,14 @@
 import { TImage } from "./general";
 
+export type TShopStatus = {
+  id?: number;
+  name?: {
+    en: string;
+    ru: string;
+    tk: string;
+  };
+}
+
 export type TShop = {
   description?: string;
   imageUrl?: string;
@@ -11,6 +20,8 @@ export type TShop = {
   phoneNumber?: string;
   workingHours?: TWorkingHour[];
   address?: string;
+  isActive?: boolean;
+  status?: TShopStatus;
 };
 
 export type TWorkingHour = {

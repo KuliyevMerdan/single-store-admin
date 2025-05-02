@@ -1,0 +1,50 @@
+.segmented-control-container {
+  background-color: var(--ant-color-surface);
+  padding: 0px 0.5rem; // p-0 px-2
+}
+
+.segmented-control {
+  position: relative;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px; // full rounded
+  background-color: var(--ant-color-segment-background); // gray-100
+  padding: 0.25rem; // p-1
+}
+
+.segmented-scroll-container {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // IE
+
+  &::-webkit-scrollbar {
+    display: none; // Chrome, Safari
+  }
+}
+
+.segmented-items {
+  display: flex;
+  min-width: 100%;
+}
+
+.segmented-item {
+  position: relative;
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0.75rem 1rem; // py-2 px-4
+  font-size: 0.875rem; // text-sm
+  font-weight: 500; // font-medium
+  transition: background-color 0.2s, color 0.2s;
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #9ca3af, 0 0 0 4px white; // focus ring-gray-400 + offset
+  }
+
+  &.active {
+    background-color: var(--ant-color-surface);
+  }
+}

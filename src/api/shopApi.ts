@@ -87,3 +87,60 @@ export const deleteWorkingHour = async (id: number) => {
     return "error";
   }
 };
+
+export type TSHopParams = {
+  keyword: string | null;
+  statusId: number | null;
+}
+
+export const fetchShops = async (pageParam: number, params: TSHopParams) => {
+  const pageLimit = 10;
+  try {
+    const response = await api.get(`/shops/all`, {
+      params: {
+        offset: (pageParam-1)*pageLimit,
+        limit: pageLimit,
+        keyword: params.keyword,
+        status: params.statusId,
+      },
+    });
+    return response?.data;
+  } catch (error) {
+    message.error(i18n.t("SomethingWentWrong"));
+    console.error("Network error:", error);
+  }
+};
+
+
+export const fetchShopStatuses = async () => {
+  try {
+    const response = await api.get(`/shops/statuses`);
+    return response?.data;
+  } catch (error) {
+    message.error(i18n.t("SomethingWentWrong"));
+    console.error("Network error:", error);
+  }
+}
+
+export const updateShopStatus = async (shopId: number, statusId: number) => {
+  try {
+    const response = await api.patch(`/shops/${shopId}/status`, { 
+      statusId: statusId
+    });
+    return response?.data;
+  } catch (error) {
+    message.error(i18n.t("SomethingWentWrong"));
+    console.error("Network error:", error);
+  }
+};
+
+export const fetchShopInfoById = async (shopId: number) => {
+  try {
+      const response = await api.get(`/shops/info/${shopId}`);
+      return response.data;
+  }
+  catch (error) { 
+      console.error('Shop info failed:', error);
+      throw error;
+  }
+}

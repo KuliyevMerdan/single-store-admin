@@ -1,0 +1,29 @@
+.wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border-radius: 6px; /* adjust as needed */
+}
+
+.fill {
+  overflow: hidden;
+}
+
+.img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.imgFill {
+  height: auto;
+}
+
+.imgNotFill {
+  max-height: 100%;
+}

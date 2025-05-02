@@ -10,5 +10,7 @@ const Home = () => {
   ) : (
     <Dashboard />
   );
+
+  return <Dashboard />;
 };
 export default Home;

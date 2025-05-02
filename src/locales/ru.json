@@ -108,6 +108,13 @@
   "Remove": "Удалить",
   "OrderSettings": "Настройки заказа",
   "BotSettings": "Настройки бота",
+  "Shops": "Магазины",
+  "AllShops": "Все магазины",
+  "Statuses": "Статусы",
+  "NoShops": "Магазины не найдены",
+  "AreYouSure": "Вы уверены?",
+  "StatusUpdated": "Статус обновлён",
+  "UsernameShouldBeAdded": "Имя пользователя должно быть добавлено",
   "MinimumOrderPrice": "Минимальная сумма заказа",
   "MinimumOrderPriceHint": "Введите минимальную сумму заказа, чтобы стимулировать покупки и повысить эффективность продаж",
   "CheckoutMessage": "Сообщение при оформлении заказа",
@@ -132,5 +139,19 @@
   "OrderAcceptedSuccessfully": "Заказ принят",
   "OrderRejectedSuccessfully": "Заказ отменен",
   "OrderCompletedSuccessfully": "Заказ завершен",
-  "AddressNotAvailable": "Адрес недоступен"
+  "AddressNotAvailable": "Адрес недоступен",
+  "WorkDays": "Рабочие дни",
+  "WeekDays": {
+    "1": "Понедельник",
+    "2": "Вторник",
+    "3": "Среда",
+    "4": "Четверг",
+    "5": "Пятница",
+    "6": "Суббота",
+    "0": "Воскресенье"
+  },
+  "ShopClosed": "Закрыто",
+  "ShopOpen": "Открыто",
+  "WithoutOff": "Без выходных",
+  "LocationButton": "Место"
 }

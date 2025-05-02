@@ -8,7 +8,7 @@ import { MdOutlineAddAPhoto } from "react-icons/md";
 import List from "../../components/List";
 import defaultBgImg from "../../assets/shop_background_placeholder.png";
 import TextArea from "antd/es/input/TextArea";
-import { Input } from "antd";
+import { Input, message, Switch } from "antd";
 import { MainButton } from "mk-start-sdk/react";
 
 import { useGeneralStore } from "../../store/generalStore";
@@ -28,13 +28,17 @@ import containerVariants from "../../config/motionConstants";
 import { motion } from "framer-motion";
 import LocationModal from "../../components/LocationModal";
 import { GrLocation } from "react-icons/gr";
-import { TLocation } from "../../types/shop";
+import { TLocation, TShopStatus } from "../../types/shop";
+import StatusModal from "./Status";
 // import { FaLocationDot } from "react-icons/fa6";
+import { getTranslation } from '../../functions/getTranslation';
 
 const Shop = () => {
-  const { handleSubmit, shopSendInfo, setShopSendInfo } = useShopStore();
+  const { handleSubmit, shopSendInfo, setShopSendInfo, shopStatuses, fetchShopStatuses, updateShopStatus, usernameError } = useShopStore();
+  const [statusModal, setStatusModal] = useState(false);
+
   const setShopData = useShopStaticStore((state) => state.setShopData);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const shopData = useShopStaticStore((state) => state.shopData);
   const isNew = shopData?.data?.id === "new";
   const isWorkHourModalOpen = useShopStore(
@@ -109,10 +113,12 @@ const Shop = () => {
 
   const handleInputChange = (value: any, type: string, e?: any) => {
     e?.stopPropagation();
+    console.log("value", value);
     setShopSendInfo({ ...shopSendInfo, [type]: value });
   };
 
   useEffect(() => {
+    fetchShopStatuses();
     if (Object?.values(shopData?.data)?.length) {
       setShopSendInfo(shopData?.data);
     }
@@ -123,6 +129,22 @@ const Shop = () => {
   const handleLocationValues = (location: TLocation, address: string) => {
     setShopSendInfo({ ...shopSendInfo, location, address });
   };
+
+  const handleStatusChange = (status: TShopStatus) => {
+    WebApp.showConfirm(t('AreYouSure'), (confirmed) => {
+      if (confirmed) {
+        console.log(status);
+        updateShopStatus(
+          shopData.data.id,
+          status,
+          () => {
+            message.success(t("StatusUpdated"));
+            setStatusModal(false);
+          }
+        );
+      }
+    })
+  }
 
   const handleDelete = () => {
     WebApp?.showPopup(
@@ -233,6 +255,7 @@ const Shop = () => {
           {
             label: (
               <Input
+                disabled={true}
                 value={
                   shopSendInfo?.phoneNumber ||
                   WebApp?.initDataUnsafe?.user?.phone
@@ -274,9 +297,16 @@ const Shop = () => {
         list={[
           {
             label: (
-              <div style={{ color: "var(--ant-color-primary" }}>
-                {t("Username")}
-              </div>
+              <>
+                <div style={{ color: "var(--ant-color-primary" }}>
+                  {t("Username")}
+                </div>
+                {usernameError && (
+                  <div style={{ color: "var(--ant-error-color)", fontSize: "12px" }}>
+                    {t("UsernameShouldBeAdded")}
+                  </div>
+                )}
+              </>
             ),
             actionIcon: WebApp?.initDataUnsafe?.user?.username,
           },
@@ -322,6 +352,34 @@ const Shop = () => {
           <WorkingHours />
           <List
             list={[
+              {
+                label: "Is active",
+                actionIcon: (
+                  <div
+                    style={{ padding: "5px 0px" }}
+                  >
+                    <Switch
+                      checked={shopSendInfo?.isActive}
+                    />
+                  </div>
+                ),
+                action: () => {
+                  handleInputChange(!shopSendInfo?.isActive, "isActive", null);
+                },
+              },
+              {
+                label: (
+                  <StatusModal
+                    isOpen={statusModal}
+                    setIsOpen={setStatusModal}
+                    active={shopData?.data?.status?.id}
+                    statuses={shopStatuses ?? []}
+                    onChange={handleStatusChange}
+                  />
+                ),
+                actionIcon: <span style={{ textTransform: "capitalize", }}>{getTranslation(shopData.data?.status, "name", i18n.language)}</span>,
+                action: () => setStatusModal(true),
+              },
               {
                 label: (
                   <div style={{ color: "var(--ant-error-color)" }}>

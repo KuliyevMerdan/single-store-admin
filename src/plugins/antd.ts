@@ -13,6 +13,7 @@ type TFont = {
 };
 
 interface CustomAliasToken extends AliasToken {
+  colorPrimaryBackground: string,
   colorPrimary: string;
   primaryColor: string;
   secondaryColor: string;
@@ -69,6 +70,7 @@ const sharedTheme: ThemeConfig = {
 const lightTheme: ThemeConfig = {
   algorithm: theme.defaultAlgorithm,
   token: {
+    colorPrimaryBackground: "red",
     colorTextDisabled: "#666",
     colorBgContainer: "#FFFFFF",
     colorTextSecondary: "#676767",
@@ -99,6 +101,7 @@ const lightTheme: ThemeConfig = {
 const darkTheme: ThemeConfig = {
   algorithm: [theme.darkAlgorithm],
   token: {
+    colorPrimaryBackground: "green",
     colorTextSecondary: "#ffffff80",
     boxShadow: "0px 2px 8px 0px rgba(255, 255, 255, 0.15)",
     colorIcon: "rgba(255,255,255, 0.45)",

@@ -24,6 +24,7 @@ const Layout = () => {
     "/orders",
     "/shop",
     "/analytics",
+    "/shops"
   ];
 
   const handleBackButton = () => {

@@ -29,6 +29,7 @@ export const useUserStore = create<TStates & TActions>()(
           username: "",
           name: "",
           accessToken: "",
+          isModerator: false,
         },
         isLoading: true,
         isError: false,
@@ -60,7 +61,7 @@ export const useUserStore = create<TStates & TActions>()(
             set(
               produce((state: TStates) => {
                 state.userCredentials = {
-                  data: { userId: 0, username: "", name: "", accessToken: "" },
+                  data: { userId: 0, username: "", name: "", accessToken: "", isModerator: false },
                   isLoading: false,
                   isError: true,
                 };
@@ -72,7 +73,7 @@ export const useUserStore = create<TStates & TActions>()(
     }),
     {
       name: "userStore",
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(() => sessionStorage),
     }
   )
 );

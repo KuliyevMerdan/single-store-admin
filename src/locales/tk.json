@@ -108,6 +108,13 @@
   "Remove": "Poz",
   "OrderSettings": "Sargyt sazlamasy",
   "BotSettings": "Bot sazlamasy",
+  "Shops": "Dükanlar",
+  "AllShops": "Ähli dükanlar",
+  "Statuses": "Statuslar",
+  "NoShops": "Dükan tapylmady",
+  "AreYouSure": "Statusyny üýtgetmekçimi?",
+  "StatusUpdated": "Status üstünlikli üýtgedildi",
+  "UsernameShouldBeAdded": "Ulanyjy ady goşulmalydyr",
   "MinimumOrderPrice": "Minimum sargyt bahasy",
   "pageNotFound": "Sahypa tapylmady",
   "Home": "Esasy sahypa",
@@ -133,5 +140,19 @@
   "OrderRejectedSuccessfully": "Sargyt ret edildi",
   "OrderCompletedSuccessfully": "Sargyt tamamlandy",
   "AddressNotAvailable": "Adres tapylmady",
-  "NoProducts": "Haryt tapylmady"
+  "WorkDays": "Iş günleri",
+  "WeekDays": {
+    "1": "Duşenbe",
+    "2": "Sişenbe",
+    "3": "Çarşenbe",
+    "4": "Penşenbe",
+    "5": "Anna",
+    "6": "Şenbe",
+    "0": "Ýekşenbe"
+  },
+  "ShopClosed": "Ýapyk",
+  "ShopOpen": "Açyk",
+  "WithoutOff": "Dynç günsiz",
+  "NoProducts": "Haryt tapylmady",
+  "LocationButton": "Ýerleşýän ýeri"
 }
