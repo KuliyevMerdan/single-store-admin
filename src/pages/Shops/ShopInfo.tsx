@@ -116,7 +116,7 @@ export default function ShopInfo() {
               </div>
             ) : (
               <Image
-                src={`${imageUrl}/${shop?.imageUrl}`}
+                src={`${imageUrl}${shop?.imageUrl}`}
                 alt={shop?.shopName!}
                 fill={true}
               />
