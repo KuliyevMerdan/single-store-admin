@@ -26,7 +26,7 @@ const Image: React.FC<Props> = ({
       setImageSrc(src);
       setLoading(false);
     };
-
+    console.log("Image loaded:", loading);
     img.onerror = () => {
       setImageSrc(placeholder);
       setLoading(false);

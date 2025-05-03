@@ -24,10 +24,10 @@ export default defineConfig({
   ],
   server: {
     host: "0.0.0.0",
-    https: {
-      cert: readFileSync(resolve('./cert/exam.com+3.pem')),
-      key: readFileSync(resolve('./cert/exam.com+3-key.pem'))
-    },
+    // https: {
+    //   cert: readFileSync(resolve('./cert/exam.com+3.pem')),
+    //   key: readFileSync(resolve('./cert/exam.com+3-key.pem'))
+    // },
   },
   // build: {
   //   outDir: `ecom-admin-v${version}`, // Use the version number for the output directory
